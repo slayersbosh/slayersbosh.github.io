@@ -1,337 +1,185 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-  <head>
-  <meta charset="UTF-8">
-  <meta 
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-  <meta 
-    http-equiv="X-UA-Compatible" 
-    content="ie=edge">
-  <meta 
-    name="theme-color" 
-    content="#fff" 
-    id="theme-color">
-  <meta 
-    name="description" 
-    content="isbosh">
-  <link 
-    rel="icon" 
-    href="https://demo.theme-kaze.top/img/Kaze.png">
-  <title>2021产品同学思考总结</title>
+<html>
+<head>
+  <meta charset="utf-8">
   
-    
-      <meta 
-        property="og:title" 
-        content="2021产品同学思考总结">
-    
-    
-      <meta 
-        property="og:url" 
-        content="http://isbosh.com/2022/01/11/2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%94%B6%E5%BD%95/index.html">
-    
-    
-      <meta 
-        property="og:img" 
-        content="https://demo.theme-kaze.top/img/Kaze.png">
-    
-    
-      <meta 
-        property="og:img" 
-        content="21年很快过去了，下面刚开始产品生涯的同学总结了一些工作经验，分享一下">
-    
-    
-      <meta 
-        property="og:type" 
-        content="article">
-      <meta 
-        property="og:article:published_time" 
-        content="2022-01-11">
-      <meta 
-        property="og:article:modified_time" 
-        content="2022-02-15">
-      <meta 
-        property="og:article:author" 
-        content="bosh">
-      
-        
-          <meta 
-            property="og:article:tag" 
-            content="产品">
-        
-          <meta 
-            property="og:article:tag" 
-            content="总结">
-        
-      
-    
+  <title>2021产品同学思考总结 | isbosh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   
-  <script>
-    function loadScript(url, cb) {
-      var script = document.createElement('script');
-      script.src = url;
-      if (cb) script.onload = cb;
-      script.async = true;
-      document.body.appendChild(script);
-    }
-    function loadCSS(href, data, attr) {
-      var sheet = document.createElement('link');
-      sheet.ref = 'stylesheet';
-      sheet.href = href;
-      sheet.dataset[data] = attr;
-      document.head.appendChild(sheet);
-    }
-    function changeCSS(cssFile, data, attr) {
-      var oldlink = document.querySelector(data);
-      var newlink = document.createElement("link");
-      newlink.setAttribute("rel", "stylesheet");
-      newlink.setAttribute("href", cssFile);
-      newlink.dataset.prism = attr;
-      document.head.replaceChild(newlink, oldlink);
-    }
-  </script>
+    <link rel="alternate" href="/atom.xml" title="isbosh" type="application/atom+xml">
   
-    
   
-  <script>
-    // control reverse button
-    var reverseDarkList = {
-      dark: 'light',
-      light: 'dark'
-    };
-    var themeColor = {
-      dark: '#1c1c1e',
-      light: '#fff'
-    }
-    // get the data of css prefers-color-scheme
-    var getCssMediaQuery = function() {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    };
-    // reverse current darkmode setting function
-    var reverseDarkModeSetting = function() {
-      var setting = localStorage.getItem('user-color-scheme');
-      if(reverseDarkList[setting]) {
-        setting = reverseDarkList[setting];
-      } else if(setting === null) {
-        setting = reverseDarkList[getCssMediaQuery()];
-      } else {
-        return;
-      }
-      localStorage.setItem('user-color-scheme', setting);
-      return setting;
-    };
-    // apply current darkmode setting
-  </script>
+    <link rel="icon" href="/favicon.png">
   
-    <script>
-      var setDarkmode = function(mode) {
-      var setting = mode || localStorage.getItem('user-color-scheme');
-      if(setting === getCssMediaQuery()) {
-        document.documentElement.removeAttribute('data-user-color-scheme');
-        localStorage.removeItem('user-color-scheme');
-        document.getElementById('theme-color').content = themeColor[setting];
-        document.getElementById('theme-color').dataset.mode = setting;
-      } else if(reverseDarkList[setting]) {
-        document.documentElement.setAttribute('data-user-color-scheme', setting);
-        document.getElementById('theme-color').content = themeColor[setting];
-        document.getElementById('theme-color').dataset.mode = setting;
-      } else {
-        document.documentElement.removeAttribute('data-user-color-scheme');
-        localStorage.removeItem('user-color-scheme');
-        document.getElementById('theme-color').content = themeColor[getCssMediaQuery()];
-        document.getElementById('theme-color').dataset.mode = getCssMediaQuery();
-      }
-    };
-    setDarkmode();
+  
+  
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
     </script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS_CHTML' async></script>
   
   
-  <link rel="preload" href="//at.alicdn.com/t/font_1946621_i1kgafibvw.css" as="style" >
-  <link rel="preload" href="//at.alicdn.com/t/font_1952792_89b4ac4k4up.css" as="style" >
-  
-  
-    <link rel="preload" href="/js/lib/lightbox/baguetteBox.min.js" as="script">
-    <link rel="preload" href="/js/lib/lightbox/baguetteBox.min.css" as="style" >
-  
-  
-    <link rel="preload" href="/js/lib/lozad.min.js" as="script">
-  
-  
-  
-  
-  
-  
-  
-  <link rel="stylesheet" href="/css/main.css">
-  
-  <link rel="stylesheet" href="//at.alicdn.com/t/font_1946621_i1kgafibvw.css">
-  
-  <link rel="stylesheet" href="//at.alicdn.com/t/font_1952792_89b4ac4k4up.css">
-  
-    <link rel="stylesheet" href="/js/lib/lightbox/baguetteBox.min.css">
-  
-<meta name="generator" content="Hexo 5.4.1"></head>
+<link rel="stylesheet" href="/css/style.css">
 
-  <body>
-    <div class="wrapper">
-       
-      <nav class="navbar">
-  <div class="navbar-logo">
-    <span class="navbar-logo-main">
-      
-        <img 
-          class="navbar-logo-img"
-          width="32"
-          height="32"
-          src="https://demo.theme-kaze.top/img/Kaze.png" 
-          alt="blog logo">
-      
-      <span class="navbar-logo-dsc">isbosh</span>
-    </span>
-  </div>
-  <div class="navbar-menu">
-    
-      <a 
-        href="/" 
-        class="navbar-menu-item">
-        
-          首页
-        
-      </a>
-    
-      <a 
-        href="/archives" 
-        class="navbar-menu-item">
-        
-          归档
-        
-      </a>
-    
-      <a 
-        href="/tags" 
-        class="navbar-menu-item">
-        
-          标签
-        
-      </a>
-    
-      <a 
-        href="/categories" 
-        class="navbar-menu-item">
-        
-          分类
-        
-      </a>
-    
-      <a 
-        href="/about" 
-        class="navbar-menu-item">
-        
-          关于
-        
-      </a>
-    
-      <a 
-        href="/links" 
-        class="navbar-menu-item">
-        
-          友链
-        
-      </a>
-    
-    <a 
-      class="navbar-menu-item darknavbar" 
-      id="dark">
-      <i class="iconfont icon-weather"></i>
-    </a>
-    <a 
-      class="navbar-menu-item searchnavbar" 
-      id="search">
-      <i 
-        class="iconfont icon-search" 
-        style="font-size: 1.2rem; font-weight: 400;">
-      </i>
-    </a>
-  </div>
-</nav> 
-      
-      <div 
-        id="local-search" 
-        style="display: none">
-        <input
-          class="navbar-menu-item"
-          id="search-input"
-          placeholder="请输入搜索内容..." />
-        <div id="search-content"></div>
-      </div>
-      
-      <div class="section-wrap">
-        <div class="container">
-          <div class="columns">
-            <main class="main-column">
-<article class="card card-content">
-  <header>
-    <h1 class="post-title">
-      2021产品同学思考总结
-    </h1>
-  </header>
-  <div class="post-meta post-show-meta">
-    <time datetime="2022-01-11T01:25:00.000Z">
-      <i 
-        class="iconfont icon-calendar" 
-        style="margin-right: 2px;">
-      </i>
-      <span>2022-01-11</span>
-    </time>
-    
-      <span class="dot"></span>
-      
-        <a 
-          href="/categories/%E4%BA%A7%E5%93%81/" 
-          class="post-meta-link">
-          产品
-        </a>
-      
-    
-    
-      <span class="dot"></span>
-      <span>669 字</span>
-    
-  </div>
   
-    <div 
-      class="post-meta post-show-meta" 
-      style="margin-top: -10px;">
-      <div style="display: flex; align-items: center;">
-        <i 
-          class="iconfont icon-biaoqian" 
-          style="margin-right: 2px; font-size: 1.15rem;">
-        </i>
+  <!-- load your font here -->
+  <script src="https://use.typekit.net/rtv1yrx.js"></script>
+  <script>try{Typekit.load({ async: true });}catch(e){}</script>
+  <!-- end to load your font. -->
+
+  <style type="text/css">
+    
+
+    /* load setting */
+    #head-avator-image{
+      box-shadow: 0px 0px 0px 290px rgba(83, 207, 220, 0.7);
+    }
+    #head-title-context a{
+      color: #4d4d4d;
+      font-family: Artegra Sans Alt;
+    }
+    #head-bio-context h3{
+      color: #0061b5;
+      font-family: PT Serif;
+    }
+    #head-avator-image div{
+      background: url( /avator.jpg );
+      background-position-x: -31px;
+      background-position-y: 0px;
+    }
+    #banner{
+      background: url(/background/blur-cars-dew-125510.jpg);
+
+      -webkit-filter: blur(2px) grayscale(20%);
+      filter: blur(2px) grayscale(20%);
+
+      -webkit-background-size: cover;
+      -moz-background-size: cover;
+      background-size: cover;
+      background-repeat: no-repeat;
+      z-index: -2;
+      width:100%;
+      height:100%;
+      background-size: calc(100% + 50px);
+    }
+    #bannermask{
+      background: #ffffff;
+      opacity: 0;
+    }
+    #footer-background-mask{
+      background: url(/background/blur-cars-dew-125510.jpg);
+      background-position: bottom;
+      -webkit-background-size: cover;
+      -moz-background-size: cover;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    body{
+      background: #f2f2f2;
+    }
+    #body-mask{
+      background: ;
+    }
+    .archive-year-wrap a {
+      background: #f2f2f2;
+    }
+    #footer {
+      color: #8a8a8a;
+      background: #151719;
+    }
+    .article-entry{
+      font-family: source-han-serif-tc;
+      font-size: 19px;
+      color: #151717;
+    }
+    .index-post-title h1, .archive-post-title h1{
+      font-family: source-han-serif-tc;
+    }
+
+    .article-entry a:hover{
+      color: #29bcd0;
+    }
+
+    .img-desc, .def-font, #footer, #head-navigation a{
+      font-family: Helvetica Neue, Helvetica, Microsoft JhengHei , Arial, sans-serif;
+    }
+    
+    .pn-section{
+      color: #151719;
+      font-family: source-han-serif-tc; /* apply article text font */
+    }
+
+    .pn-section:hover{
+      background: #151719;
+      color: white;
+    }
+  </style>
+<meta name="generator" content="Hexo 5.4.1"><link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+<body>
+  <div id="body-mask"></div>
+  <div id="container">
+      <header id="header">
+    <nav id="head-navigation">
         
-          
-          <a 
-            href="/tags/%E4%BA%A7%E5%93%81/" 
-            class="post-meta-link">
-            产品
-          </a>
+            <a class="item" href="/">Home</a>
         
-          
-            <span class="dot"></span>
-          
-          <a 
-            href="/tags/%E6%80%BB%E7%BB%93/" 
-            class="post-meta-link">
-            总结
-          </a>
+            <a class="item" href="/archives">Archives</a>
         
-      </div>
+    </nav>
+    <dir class="head-container-set" id="bannermask"></dir>
+    <div class="head-container-set" id="banner"></div>
+    <div id="head-title">
+        <div id="head-avator-image">
+            <div class="avator_image_set"></div>
+        </div>
+        <div id="head-title-context"><a href="/">Is BoSh</a></div>
+        <div id="head-bio-context"><h3>理想不是装饰的领带,不是艳丽的发卡,不是透亮的头纱,更不是缀满金银珠宝的凤冠.它只是一条围巾,在这个容易结冰的年代,坚实地守护着我们脆弱的大脑和动荡的心灵。</h3></div>
     </div>
-  
-  </header>
-  <div 
-    id="section" 
-    class="post-content">
-    <h1 id="2021年产品同学的思考总结"><a href="#2021年产品同学的思考总结" class="headerlink" title="2021年产品同学的思考总结"></a>2021年产品同学的思考总结</h1><h2 id="1、产品一小步，开发一大步"><a href="#1、产品一小步，开发一大步" class="headerlink" title="1、产品一小步，开发一大步"></a><strong>1、产品一小步，开发一大步</strong></h2><p>不是所有的需求都是合理的、必要的、需要线上处理的，每一个开发都是需要成本的，一定要识别需求的使用场景和重要程度，再选择合适、合理、性价比高的方式去解决。</p>
+
+</header>
+      <div class="outer">
+        <section id="main"><article id="post-2021产品同学思考收录" class="article" itemscope itemprop="blogPost">
+    <div id="" class="index-article-content">
+        
+
+        
+            <div class="feature-tag def-font">
+                <a href="#">Ghost Story</a>
+            </div>
+        
+
+        
+            <div class="index-post-title">
+                
+                    
+                        <h1 itemprop="name">
+                            2021产品同学思考总结
+                        </h1>
+                    
+                
+            </header>
+        
+
+        <div class="author-info">
+            <p>
+                
+                Author: bosh, Date: 2022/0/11
+            </p>
+        </div>
+        <div class="content-tag-list">
+            Tags:
+            
+                <ul class="def-font article-tag-list" itemprop="keywords"><li class="def-font article-tag-list-item"><a class="def-font article-tag-list-link" href="/tags/%E4%BA%A7%E5%93%81/" rel="tag">产品</a></li><li class="def-font article-tag-list-item"><a class="def-font article-tag-list-link" href="/tags/%E6%80%BB%E7%BB%93/" rel="tag">总结</a></li></ul>
+            
+        </div>
+
+        <hr class="content-split-line content-split-range" />
+
+        
+
+        <div class="article-entry">
+            <p>21年很快过去了，下面刚开始产品生涯的同学总结了一些工作经验，分享一下</p>
+<h2 id="1、产品一小步，开发一大步"><a href="#1、产品一小步，开发一大步" class="headerlink" title="1、产品一小步，开发一大步"></a><strong>1、产品一小步，开发一大步</strong></h2><p>不是所有的需求都是合理的、必要的、需要线上处理的，每一个开发都是需要成本的，一定要识别需求的使用场景和重要程度，再选择合适、合理、性价比高的方式去解决。</p>
 <h2 id="2、产品要比业务更懂业务"><a href="#2、产品要比业务更懂业务" class="headerlink" title="2、产品要比业务更懂业务"></a><strong>2、产品要比业务更懂业务</strong></h2><p>工作中会产生很多需求，针对任何来源的需求，都要有质疑精神。质疑业务：他为啥会提出这种需求，实际场景中真的是这样的吗？质疑竞品：为什么人家会这样做的呢？他的业务模式跟我们一样吗？这样做的好处和缺点是什么呢？质疑开发设计：有些开发会偷懒，想省事，技术设计不合理。本质上你要对需求场景非常熟悉、明确，才能应对各种质疑挑战，从而不断提高公信力。</p>
 <h2 id="3、产品一定要深入细节"><a href="#3、产品一定要深入细节" class="headerlink" title="3、产品一定要深入细节"></a><strong>3、产品一定要深入细节</strong></h2><p>做C端出身的产品很容易陷入界面的交互，而忽略产品底层的架构设计，但实际上产品要多关注底层的实现，底层思考清楚了就不容易被开发糊弄，思考会更全面，也更利于产品的后续拓展。</p>
 <h2 id="4、关注同行，功能复用"><a href="#4、关注同行，功能复用" class="headerlink" title="4、关注同行，功能复用"></a><strong>4、关注同行，功能复用</strong></h2><p>平时不要局限于自己的一抹三分地，多了解了解身边产品在做什么，怎么做的，核心原理是什么。原因是后续很可能你做的产品会跟别人做过的功能相关联，这个时候你无需从头再来，可以思考现有功能是否可以复用，该如何复用。比如消费医疗结算，虽然你不知道消费医疗的财务结算该怎么做，但是现有的业务药急送、健康工坊的财务结算模式是怎么做的呢？为什么这么做呢？消费医疗是否可以复用呢？该怎么复用呢？</p>
@@ -340,375 +188,65 @@
 <h2 id="7、多看专业书籍、调研竞品、结合现状思考"><a href="#7、多看专业书籍、调研竞品、结合现状思考" class="headerlink" title="7、多看专业书籍、调研竞品、结合现状思考"></a><strong>7、多看专业书籍、调研竞品、结合现状思考</strong></h2><p>在实战中是成长最快的，但平时自己也要多积累，并且计划、有专题性质的去补充相关知识</p>
 <p>养成复盘的习惯，每一个功能上线后，都应该去复盘，不断积累学到的收获和教训</p>
 
-  </div>
-  <div>
-    
-      <div 
-        class="post-note note-warning copyright" 
-        style="margin-top: 42px">
-        <p>
-          <span style="font-weight: bold;">作者：</span><a 
-            target="_blank" 
-            rel="nofollow noopener noreferrer" 
-            href="/about">
-            bosh
-          </a>
-        </p>
-        <p>
-          <span style="font-weight: bold;">文章链接：</span><a 
-            target="_blank" 
-            rel="nofollow noopener noreferrer" 
-            href="http://isbosh.com/2022/01/11/2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%94%B6%E5%BD%95/">
-            http://isbosh.com/2022/01/11/2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%94%B6%E5%BD%95/
-          </a>
-        </p>
-        <p><span style="font-weight: bold;">版权声明：</span>本博客所有文章除特别声明外，均采用<a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC BY-NC-SA 4.0 协议</a>。转载请注明出处！</p>
-      </div>
-    
+        </div>
+
+        
+        </div>
+
+        <hr class="content-split-line" />
   </div>
 </article>
-<div class="nav">
-  
-    <div class="nav-item-prev">
-      <a 
-        href="/2022/02/15/hello-world/" 
-        class="nav-link">
-        <i class="iconfont icon-left nav-prev-icon"></i>
-        <div>
-          <div class="nav-label">上一篇</div>
-          
-            <div class="nav-title">Hello World </div>
-          
-        </div>
-      </a>
-    </div>
-  
-  
-</div>
 
-<div 
-  class="card card-content toc-card" 
-  id="mobiletoc">
-  <div class="toc-header">
-  <i 
-    class="iconfont icon-menu" 
-    style="padding-right: 2px;">
-  </i>目录
-</div>
-<ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#2021%E5%B9%B4%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E7%9A%84%E6%80%9D%E8%80%83%E6%80%BB%E7%BB%93"><span class="toc-text">2021年产品同学的思考总结</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1%E3%80%81%E4%BA%A7%E5%93%81%E4%B8%80%E5%B0%8F%E6%AD%A5%EF%BC%8C%E5%BC%80%E5%8F%91%E4%B8%80%E5%A4%A7%E6%AD%A5"><span class="toc-text">1、产品一小步，开发一大步</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2%E3%80%81%E4%BA%A7%E5%93%81%E8%A6%81%E6%AF%94%E4%B8%9A%E5%8A%A1%E6%9B%B4%E6%87%82%E4%B8%9A%E5%8A%A1"><span class="toc-text">2、产品要比业务更懂业务</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3%E3%80%81%E4%BA%A7%E5%93%81%E4%B8%80%E5%AE%9A%E8%A6%81%E6%B7%B1%E5%85%A5%E7%BB%86%E8%8A%82"><span class="toc-text">3、产品一定要深入细节</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4%E3%80%81%E5%85%B3%E6%B3%A8%E5%90%8C%E8%A1%8C%EF%BC%8C%E5%8A%9F%E8%83%BD%E5%A4%8D%E7%94%A8"><span class="toc-text">4、关注同行，功能复用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5%E3%80%81%E6%95%B0%E6%8D%AE%E6%80%9D%E7%BB%B4"><span class="toc-text">5、数据思维</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6%E3%80%81%E6%B2%9F%E9%80%9A%E5%92%8C%E8%A1%A8%E8%BF%B0"><span class="toc-text">6、沟通和表述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7%E3%80%81%E5%A4%9A%E7%9C%8B%E4%B8%93%E4%B8%9A%E4%B9%A6%E7%B1%8D%E3%80%81%E8%B0%83%E7%A0%94%E7%AB%9E%E5%93%81%E3%80%81%E7%BB%93%E5%90%88%E7%8E%B0%E7%8A%B6%E6%80%9D%E8%80%83"><span class="toc-text">7、多看专业书籍、调研竞品、结合现状思考</span></a></li></ol></li></ol>
-</div></main>
-            <aside class="left-column">
-              
-              <div class="card card-author">
+
+
+<footer>
+    <div id="content-nav">
+        <!-- Next Post and Prev Post -->
+        
+            <div class="next-prev-post-section">
                 
-  <img 
-    src="https://demo.theme-kaze.top/img/Kaze.png" 
-    class="author-img"
-    width="88"
-    height="88"
-    alt="author avatar">
-
-<p class="author-name">bosh</p>
-<p class="author-description">一个产品汪</p>
-<div class="author-message">
-  <a 
-    class="author-posts-count" 
-    href="/archives">
-    <span>2</span>
-    <span>文章</span>
-  </a>
-  <a 
-    class="author-categories-count" 
-    href="/categories">
-    <span>1</span>
-    <span>分类</span>
-  </a>
-  <a 
-    class="author-tags-count" 
-    href="/tags">
-    <span>2</span>
-    <span>标签</span>
-  </a>
-</div>
-
-              </div>
-               <div class="sticky-tablet">
-  
-  
-    <article class="display-when-two-columns spacer">
-      <div class="card card-content toc-card">
-        <div class="toc-header">
-  <i 
-    class="iconfont icon-menu" 
-    style="padding-right: 2px;">
-  </i>目录
-</div>
-<ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#2021%E5%B9%B4%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E7%9A%84%E6%80%9D%E8%80%83%E6%80%BB%E7%BB%93"><span class="toc-text">2021年产品同学的思考总结</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1%E3%80%81%E4%BA%A7%E5%93%81%E4%B8%80%E5%B0%8F%E6%AD%A5%EF%BC%8C%E5%BC%80%E5%8F%91%E4%B8%80%E5%A4%A7%E6%AD%A5"><span class="toc-text">1、产品一小步，开发一大步</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2%E3%80%81%E4%BA%A7%E5%93%81%E8%A6%81%E6%AF%94%E4%B8%9A%E5%8A%A1%E6%9B%B4%E6%87%82%E4%B8%9A%E5%8A%A1"><span class="toc-text">2、产品要比业务更懂业务</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3%E3%80%81%E4%BA%A7%E5%93%81%E4%B8%80%E5%AE%9A%E8%A6%81%E6%B7%B1%E5%85%A5%E7%BB%86%E8%8A%82"><span class="toc-text">3、产品一定要深入细节</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4%E3%80%81%E5%85%B3%E6%B3%A8%E5%90%8C%E8%A1%8C%EF%BC%8C%E5%8A%9F%E8%83%BD%E5%A4%8D%E7%94%A8"><span class="toc-text">4、关注同行，功能复用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5%E3%80%81%E6%95%B0%E6%8D%AE%E6%80%9D%E7%BB%B4"><span class="toc-text">5、数据思维</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6%E3%80%81%E6%B2%9F%E9%80%9A%E5%92%8C%E8%A1%A8%E8%BF%B0"><span class="toc-text">6、沟通和表述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7%E3%80%81%E5%A4%9A%E7%9C%8B%E4%B8%93%E4%B8%9A%E4%B9%A6%E7%B1%8D%E3%80%81%E8%B0%83%E7%A0%94%E7%AB%9E%E5%93%81%E3%80%81%E7%BB%93%E5%90%88%E7%8E%B0%E7%8A%B6%E6%80%9D%E8%80%83"><span class="toc-text">7、多看专业书籍、调研竞品、结合现状思考</span></a></li></ol></li></ol>
-      </div>
-    </article>
-  
-  
-  <article class="card card-content categories-widget">
-    <div class="categories-card">
-  <div class="categories-header">
-    <i 
-      class="iconfont icon-fenlei" 
-      style="padding-right: 2px;">
-    </i>分类
-  </div>
-  <div class="categories-list">
-    
-      <a href="/categories/%E4%BA%A7%E5%93%81/">
-        <div class="categories-list-item">
-          产品
-          <span class="categories-list-item-badge">1</span>
-        </div>
-      </a>
-    
-  </div>
-</div>
-  </article>
-  
-  <article class="card card-content tags-widget">
-    <div class="tags-card">
-  <div class="tags-header">
-    <i 
-      class="iconfont icon-biaoqian" 
-      style="padding-right: 2px;">
-    </i>热门标签
-  </div>
-  <div class="tags-list">
-    
-      <a 
-        href="/tags/%E6%80%BB%E7%BB%93/" 
-        title="总结">
-        <div class="tags-list-item">总结</div>
-      </a>
-    
-      <a 
-        href="/tags/%E4%BA%A7%E5%93%81/" 
-        title="产品">
-        <div class="tags-list-item">产品</div>
-      </a>
-    
-  </div>
-</div>
-  </article>
-  
-  
-</div>
-            </aside>
-            <aside class="right-column">
-              <div class="sticky-widescreen">
-  
-  
-    <article class="card card-content toc-card">
-      <div class="toc-header">
-  <i 
-    class="iconfont icon-menu" 
-    style="padding-right: 2px;">
-  </i>目录
-</div>
-<ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#2021%E5%B9%B4%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E7%9A%84%E6%80%9D%E8%80%83%E6%80%BB%E7%BB%93"><span class="toc-text">2021年产品同学的思考总结</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1%E3%80%81%E4%BA%A7%E5%93%81%E4%B8%80%E5%B0%8F%E6%AD%A5%EF%BC%8C%E5%BC%80%E5%8F%91%E4%B8%80%E5%A4%A7%E6%AD%A5"><span class="toc-text">1、产品一小步，开发一大步</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2%E3%80%81%E4%BA%A7%E5%93%81%E8%A6%81%E6%AF%94%E4%B8%9A%E5%8A%A1%E6%9B%B4%E6%87%82%E4%B8%9A%E5%8A%A1"><span class="toc-text">2、产品要比业务更懂业务</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3%E3%80%81%E4%BA%A7%E5%93%81%E4%B8%80%E5%AE%9A%E8%A6%81%E6%B7%B1%E5%85%A5%E7%BB%86%E8%8A%82"><span class="toc-text">3、产品一定要深入细节</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4%E3%80%81%E5%85%B3%E6%B3%A8%E5%90%8C%E8%A1%8C%EF%BC%8C%E5%8A%9F%E8%83%BD%E5%A4%8D%E7%94%A8"><span class="toc-text">4、关注同行，功能复用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5%E3%80%81%E6%95%B0%E6%8D%AE%E6%80%9D%E7%BB%B4"><span class="toc-text">5、数据思维</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6%E3%80%81%E6%B2%9F%E9%80%9A%E5%92%8C%E8%A1%A8%E8%BF%B0"><span class="toc-text">6、沟通和表述</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7%E3%80%81%E5%A4%9A%E7%9C%8B%E4%B8%93%E4%B8%9A%E4%B9%A6%E7%B1%8D%E3%80%81%E8%B0%83%E7%A0%94%E7%AB%9E%E5%93%81%E3%80%81%E7%BB%93%E5%90%88%E7%8E%B0%E7%8A%B6%E6%80%9D%E8%80%83"><span class="toc-text">7、多看专业书籍、调研竞品、结合现状思考</span></a></li></ol></li></ol>
-    </article>
-  
-  
-  <article class="card card-content">
-    <div class="recent-posts-card">
-  <div class="recent-posts-header">
-    <i 
-      class="iconfont icon-wenzhang_huaban" 
-      style="padding-right: 2px;">
-    </i>最近文章
-  </div>
-  <div class="recent-posts-list">
-    
-      <div class="recent-posts-item">
-        <div class="recent-posts-item-title">2022-02-15</div>
-        <a href="/2022/02/15/hello-world/"><div class="recent-posts-item-content">Hello World</div></a>
-      </div>
-    
-      <div class="recent-posts-item">
-        <div class="recent-posts-item-title">2022-01-11</div>
-        <a href="/2022/01/11/2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%94%B6%E5%BD%95/"><div class="recent-posts-item-content">2021产品同学思考总结</div></a>
-      </div>
-    
-  </div>
-</div>
-  </article>
-  
-  
-</div>
-            </aside>
-          </div>
-        </div>
-      </div>
+                    <a href="/2022/02/15/hello-world/" id="prev-page" class="pn-section">
+                        <h2 id="prev-page-title">Prev:</h2>
+                        <p class="styled-border">
+                            ←
+                            Hello World
+                            
+                        </p>
+                    </a>
+                
+                
+                    <a href="#"></a>
+                
+            </div>
+            
     </div>
-     
-    <footer class="footer">
-  <div class="footer-container">
-    <div>
-      <div class="footer-dsc">
-        <span>
-          Copyright ©
-          
-            2020 -
-          
-          2022
-        </span>
-        &nbsp;
-        <a 
-          href="/" 
-          class="footer-link">
-          isbosh
-        </a>
+</footer>
+
+
+</section>
       </div>
+  </div>
+
+  <div id="footer-background-mask">
+    <div id="footer-background"></div>
+  </div>
+
+  <footer id="footer">
+  <div class="outer footer-box">
+    <div id="footer-info" class="inner">
+      &copy; 2022 bosh<br>
+      Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
     </div>
+  </div>
+</footer>
+  
 
-    
-      <div class="footer-dsc">
-        
-          Powered by
-          <a 
-            href="https://hexo.io/" 
-            class="footer-link" 
-            target="_blank" 
-            rel="nofollow noopener noreferrer">
-            &nbsp;Hexo
-          </a>
-        
-        
-          <span>&nbsp;|&nbsp;</span>
-        
-        
-          Theme -
-          <a 
-            href="https://github.com/theme-kaze" 
-            class="footer-link" 
-            target="_blank"
-            rel="nofollow noopener noreferrer">
-            &nbsp;Kaze
-          </a>
-        
-      </div>
-    
-    
-    
-    
-      <div class="footer-dsc">
-        
-          本站总访问量<span id="busuanzi_value_site_pv"></span>次
-        
-        
-          <span>&nbsp;|&nbsp;</span>
-        
-        
-          本站总访客数<span id="busuanzi_value_site_uv"></span>次
-        
-      </div>
-      
-    
-</footer> 
-    
-  <a 
-    role="button" 
-    id="scrollbutton" 
-    class="basebutton" 
-    aria-label="回到顶部">
-    <i class="iconfont icon-arrowleft button-icon"></i>
-  </a>
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
 
-<a 
-  role="button" 
-  id="menubutton"
-  aria-label="menu button"
-  class="basebutton">
-  <i class="iconfont icon-menu button-icon"></i>
-</a>
-<a 
-  role="button" 
-  id="popbutton" 
-  class="basebutton" 
-  aria-label="控制中心">
-  <i class="iconfont icon-expand button-icon"></i>
-</a>
-<a 
-  role="button" 
-  id="darkbutton" 
-  class="basebutton darkwidget" 
-  aria-label="夜色模式">
-  <i class="iconfont icon-weather button-icon"></i>
-</a>
-<a 
-  role="button" 
-  id="searchbutton" 
-  class="basebutton searchwidget" 
-  aria-label="搜索">
-  <i class="iconfont icon-search button-icon"></i>
-</a> 
-     
-     
-     
-      <script>
-  var addImgLayout = function () {
-    var img = document.querySelectorAll('.post-content img')
-    var i
-    for (i = 0; i < img.length; i++) {
-      var wrapper = document.createElement('a')
-      wrapper.setAttribute('href', img[i].getAttribute('data-src'))
-      wrapper.setAttribute('aria-label', 'illustration')
-      wrapper.style.cssText =
-        'width: 100%; display: flex; justify-content: center;'
-      if (img[i].alt) wrapper.dataset.caption = img[i].alt
-      wrapper.dataset.nolink = true
-      img[i].before(wrapper)
-      wrapper.append(img[i])
-      var divWrap = document.createElement('div')
-      divWrap.classList.add('gallery')
-      wrapper.before(divWrap)
-      divWrap.append(wrapper)
-    }
-    baguetteBox.run('.gallery')
-  }
-</script>
-<script>
-  loadScript(
-    "/js/lib/lightbox/baguetteBox.min.js",
-    addImgLayout
-  )
-</script>
- 
-     
-     
-    <script src="/js/main.js"></script> 
-    
-      <script> 
-        loadScript('/js/lib/busuanzi.min.js') 
-      </script>
-     
-    
-      <script>
-        var addLazyload = function () {
-          var observer = lozad('.lozad', {
-            load: function (el) {
-              el.srcset = el.getAttribute('data-src')
-            },
-            loaded: function (el) {
-              el.classList.add('loaded')
-            },
-          })
-          observer.observe()
-        }
-      </script>
-      <script>
-        loadScript('/js/lib/lozad.min.js', addLazyload)
-      </script>
-     
-    
-    
-      <script>
-        setTimeout(() => {localSearch("search.json")}, 0)
-      </script>
-    
-  </body>
+
+
+
+  <script src="/js/effect.js"></script>
+  
+</body>
 </html>
