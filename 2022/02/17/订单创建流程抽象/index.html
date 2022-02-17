@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>isbosh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="title: 项目汇报总结经验汇总date: 2022-2-17 09:25:00author: boshexcerpt: 最近在进行订单下单流程的梳理，想要通过订单中台的架构调整，可以抽象订单下单主流程，不同业务部门可以通过自己的包去实现各业务独特的逻辑，而且不会干扰到主流程，减少相互干扰，降低复杂度comments: truecategories:    - 产品tags:    - 产品">
+<meta property="og:type" content="article">
+<meta property="og:title" content="isbosh">
+<meta property="og:url" content="https://isbosh.com/2022/02/17/%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E6%B5%81%E7%A8%8B%E6%8A%BD%E8%B1%A1/index.html">
+<meta property="og:site_name" content="isbosh">
+<meta property="og:description" content="title: 项目汇报总结经验汇总date: 2022-2-17 09:25:00author: boshexcerpt: 最近在进行订单下单流程的梳理，想要通过订单中台的架构调整，可以抽象订单下单主流程，不同业务部门可以通过自己的包去实现各业务独特的逻辑，而且不会干扰到主流程，减少相互干扰，降低复杂度comments: truecategories:    - 产品tags:    - 产品">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2022-02-17T08:19:33.340Z">
+<meta property="article:modified_time" content="2022-02-17T09:36:24.000Z">
+<meta property="article:author" content="bosh">
+<meta property="article:tag" content="PM">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="isbosh" type="application/atom+xml">
+  
+  <link rel="icon" href="/css/images/favicon.ico">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+
+  
+<script src="/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/css/bootstrap.css" >
+  <link rel="stylesheet" href="/css/fashion.css" >
+  <link rel="stylesheet" href="/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 5.4.1"><link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/" title="isbosh" rel="home"> isbosh </a>
+            
+          </h1>
+          
+          
+            <div class="site-description">分析 实践 成长</div>
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/categories">分类</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="tags"> <a class="" href="/tags">标签</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="about"> <a class="" href="/about">关于</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-订单创建流程抽象" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+    <div class="article-meta">
+      
+	<a href="/2022/02/17/%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E6%B5%81%E7%A8%8B%E6%8A%BD%E8%B1%A1/" class="article-date">
+	  <time datetime="2022-02-17T08:19:33.340Z" itemprop="datePublished">二月 17, 2022</time>
+	</a>
+
+       
+      
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <hr>
+<p>title: 项目汇报总结经验汇总<br>date: 2022-2-17 09:25:00<br>author: bosh<br>excerpt: 最近在进行订单下单流程的梳理，想要通过订单中台的架构调整，可以抽象订单下单主流程，不同业务部门可以通过自己的包去实现各业务独特的逻辑，而且不会干扰到主流程，减少相互干扰，降低复杂度<br>comments: true<br>categories:<br>    - 产品<br>tags:<br>    - 产品<br>    - 订单<br>photos:<br>    - images/000133051_piclink.jpg</p>
+<blockquote>
+<p>最近在进行订单下单流程的梳理，想要通过订单中台的架构调整，可以抽象订单下单主流程，不同业务部门可以通过自己的包去实现各业务独特的逻辑，而且不会干扰到主流程，减少相互干扰，降低复杂度</p>
+</blockquote>
+<ol>
+<li><p>初始化下单参数到上下文 <em>默认已实现</em></p>
+</li>
+<li><p>确定订单类型（可扩展）<em>默认已实现</em><br>方法 ： OrderCreateInitTypeAbilityExt</p>
+</li>
+<li><p>确定订单来源（可扩展）<em>默认已实现</em><br>方法 ： OrderCreateInitSourceAbilityExt</p>
+</li>
+<li><p>重新将下单参数放入上下文<br>主要是将上面的确定的订单来源和 订单类型 放入上下文。<br>方法 ：OrderCreateSetCxtAbilityExt</p>
+</li>
+<li><p>创建订单具体步骤（可扩展）<em>默认已实现</em><br>根据自己的业务订单类型 可以 DIY 执行的步骤和顺序。<br>方法 ： OrderCreateStepsAbilityExt<br> 5.1. 检验必填参数（可扩展）<em>默认已实现</em><br> 方法 ： OrderCreateVrpStepsAbilityExt</p>
+<pre><code> 5.1.1. 校验订单类型 *默认已实现*
+ 5.1.2. 校验的商品类型 *默认已实现*
+ 5.1.3. 校验ID（可扩展）
+ 主要是用户ID + 门店ID+ 连锁ID 
+ 方法 ： OrderCreateVidAbilityExt
+ 5.1.4. 校验门店（可扩展）*默认已实现*
+ 方法 ： OrderCreateVstoreAbilityExt 
+ 5.1.5. 校验商品信息  *需自己扩展*
+ 方法 ： OrderCreateVitemsAbilityExt 
+ 5.1.6. 校验活动信息 *默认已实现*
+ 主要是校验了拼团活动 方法 ： ValidActivityStepAbilityEx
+</code></pre>
+<p> 5.2. 检验特有参数（可扩展） <em>需自己扩展</em><br> 可根据在自己的业务进行新增校验 方法 ： OrderCreateVspAbilityExt<br> 5.3. 创建订单前置操作（可扩展） <em>需自己扩展</em><br> 订单创建前置操作。在消费医疗的订单类型时候，需要提前将商品 对应的三方相关的 预约信息拿到。<br> 方法 ： PreOperationAbilityExt<br> 5.4. 添加预售卡/省钱卡（可扩展）<em>默认已实现</em><br> 药急送订单下单的时候选择了预付卡的时候需要异步创建一个预付卡的订单。 已实现省钱卡<br> 方法：ProcessPreSaleCardAbilityExt<br> 5.5. 添加事务补偿（可扩展）<br> 添加MQ 5分钟后 如果有异常的话 补偿。进行退 积分、优惠券等，在创建订单的过程中每进行一步 会添加到Redis 中。 方法 ： CompensationAbilityExt<br> 5.6. 设置订单基本信息 <em>默认已实现</em></p>
+<pre><code> 5.6.1. 设置OrderBase信息（可扩展）
+ 方法 ： SetOrderBaseAbilityExt 
+ **注意：可以通过 orderCreateBaseInfoClient.toOrderBase 拿到基本信息，再进行update。如果订单存在 PreOrderId，需要 换成 orderCreateBaseInfoClient.toOrderBaseByStoreId**
+ 5.6.2. 设置OrderDetail信息（可扩展）
+ 方法 ： SetOrderDetailAbilityExt 
+ **注意：可以通过 orderCreateBaseInfoClient.toOrderDetailList 拿到基本信息，在进行update**
+ 5.6.3. 设置拓展信息（可扩展）
+ 比如：OrderO2oInfo、OrderPointsInfo、OrderPosInfo、OrderExtendInfo。 方法 ： SetOrderExtendAbilityExt 
+ **注意：同上 orderCreateBaseInfoClient.toOrderO2oInfo orderCreateBaseInfoClient.toOrderPointsInfo orderCreateBaseInfoClient.toOrderPosInfo orderCreateBaseInfoClient.toOrderExtendInfo**
+</code></pre>
+<p> 5.7. 确认订单支付金额（可扩展）<em>默认已实现</em><br> 方法 ： ConfirmPayAmountAbilityExt<br> <strong>注意：如果 校验金额中有特殊的金额计算，可扩展右边的信息。</strong><br> 计算公式 ：真实的商品金额 - 优惠券抵扣 - 促销抵扣金额 + 配送费（自提默认为：0）</p>
+<pre><code>     5.7.1. 计算运费（可扩展）
+     方法 ： CalculateExpressFeeAbilityExt 
+     5.7.2. 计算商品总金额（可扩展）
+     方法 ： CalculateTotalAmountAbilityExt 
+     5.7.3. 计算商品原价总金额（可扩展）
+     方法 ： CalculateTotalOriginalAmountAbilityExt 
+     5.7.4. 计算优惠券抵扣总金额（可扩展）
+     方法 ：CalculateCouponAmountAbilityExt 
+     5.7.5. 计算促销抵扣总金额（可扩展）
+     方法 ： CalculatePromotionAmountAbilityExt 
+     **注意：互医订单和云POS订单 需要重写**
+     5.7.6. 计算实付金额（可扩展）
+     方法 ： CalculateRealPayAmountAbilityExt 
+</code></pre>
+<p> 5.8. 垫付金额支付（可扩展） <em>需自己扩展</em><br>  <strong>注意：如果实现了，需要在自定义异常回滚那里退了</strong><br>  方法 ： AdvancePaymentAbilityExt<br> 5.9. 储值卡支付（可扩展） <em>需自己扩展</em><br> <strong>注意：如果实现了，需要在自定义异常回滚那里退了</strong><br> 方法 ： PayPreCardAbilityExt<br> 5.10. 扣积分（可扩展）<em>默认已实现</em><br> 可扩展 方法 ： PayPointsAbility<br> <strong>注意：默认实现已判断 下单有积分就扣，没有不扣</strong><br> 5.11. 锁优惠券（可扩展）<em>默认已实现</em><br> 方法 ： LockCouponAbilityExt  锁优惠券<br> 5.12. 锁库存（可扩展）<em>默认已实现</em><br> 方法 ： LockStockAbilityExt  已完成锁库存中心库存<br> <strong>注意：如果自己扩展 通用的锁库存方法可调 stockInfoClient.lockStockByCenter</strong><br> 5.13. 分摊优惠券金额（可扩展）<em>需自己扩展</em><br> 方法 ：SeparateCouponAmountAbilityExt<br> <strong>注意：云pos 、挂单 有用到</strong><br> 5.14. 保存基本信息步骤  <em>默认已实现</em></p>
+<pre><code> 5.14.1. 保存OrderBase
+ 如果想改保存的具体信息，去5.6.1修改。记得放上下文
+ 5.14.2. 保存OrderDetail
+ 如果想改具体信息，去5.6.2修改。记得放上下文
+ 5.14.3. 保存订单拓展信息
+ 已实现 OrderO2oInfo、OrderPointsInfo、OrderPosInfo、OrderExtendInfo。 如果想改具体信息，去5.6.3修改。记得放上下文
+</code></pre>
+<p> 5.15. 应用活动（可扩展） <em>默认已实现</em><br> 方法 ：ApplyActivityAbilityExt<br> 5.16. 预售卡/省钱卡 后置操作（可扩展）<em>默认已实现</em><br> 方法 ：AfterProcessPreSaleCardAbilityExt<br> 5.17. 创建订单后置操作步骤（可扩展）<br> 方法 ： OrderCreateApoStepsAbilityExt 默认步骤：</p>
+</li>
+<li><p>异常自定义回滚（可扩展）<em>需自己扩展</em><br>可根据业务需求自行扩展 方法 ： SpecificRollBackAbilityExt</p>
+</li>
+<li><p>异常事务回滚步骤 （可扩展）<em>默认已实现</em><br>优惠券、库存的回退<br>方法 ： TransactionCompensationAbilityExt</p>
+<ol>
+<li>回滚优惠券<br>可扩展 方法： UnlockCouponAbilityExt</li>
+<li>回滚库存<br>可扩展 方法： UnlockStockAbilityExt</li>
+</ol>
+</li>
+</ol>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+      
+      
+        
+	<section id="comments" class="comment">
+	  <div id="disqus_thread">
+	  <noscript>Please enable JavaScript to view the <a target="_blank" rel="noopener" href="//disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+	  </div>
+	</section>
+
+	<script type="text/javascript">
+	var disqus_shortname = 'isbosh';
+	(function(){
+	  var dsq = document.createElement('script');
+	  dsq.type = 'text/javascript';
+	  dsq.async = true;
+	  dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+	  (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+	}());
+	(function(){
+	  var dsq = document.createElement('script');
+	  dsq.type = 'text/javascript';
+	  dsq.async = true;
+	  dsq.src = '//' + disqus_shortname + '.disqus.com/count.js';
+	  (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+	}());
+	</script>
+
+
+
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2022/02/17/20220217DDD%E8%AE%A2%E5%8D%95%E5%88%9B%E5%BB%BA%E6%B5%81%E7%A8%8B%E6%A2%B3%E7%90%86/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          (no title)
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2022/02/11/%E6%B1%87%E6%8A%A5%E7%BB%8F%E9%AA%8C/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">项目汇报总结经验汇总</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav">无</ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/categories" class="mobile-nav-link">Categories</a>
+  
+    <a href="/tags" class="mobile-nav-link">Tags</a>
+  
+    <a href="/about" class="mobile-nav-link">About</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2022 isbosh All Rights Reserved.
+        
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+  
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+<script src="/js/bootstrap.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>
