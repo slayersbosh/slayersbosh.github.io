@@ -6,179 +6,139 @@
   <title>搜索能力初探 | isbosh</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   
+  <meta name="keywords" content="产品总结" />
+  
+  
+  
+  
+  <meta name="description" content="初接触搜索，简单学习了解了一下基础的搜索能力">
+<meta property="og:type" content="article">
+<meta property="og:title" content="搜索能力初探">
+<meta property="og:url" content="https://isbosh.com/2020/05/18/%E6%90%9C%E7%B4%A2%E8%B0%83%E7%A0%94/index.html">
+<meta property="og:site_name" content="isbosh">
+<meta property="og:description" content="初接触搜索，简单学习了解了一下基础的搜索能力">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2020-05-18T01:25:00.000Z">
+<meta property="article:modified_time" content="2022-02-16T08:52:52.000Z">
+<meta property="article:author" content="bosh">
+<meta property="article:tag" content="产品">
+<meta property="article:tag" content="总结">
+<meta name="twitter:card" content="summary">
+  
     <link rel="alternate" href="/atom.xml" title="isbosh" type="application/atom+xml">
   
+  <link rel="icon" href="/css/images/favicon.ico">
   
-    <link rel="icon" href="/favicon.png">
-  
-  
-  
-    <script type="text/x-mathjax-config">
-      MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});
-    </script>
-    <script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS_CHTML' async></script>
-  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
   
 <link rel="stylesheet" href="/css/style.css">
 
+
   
-  <!-- load your font here -->
-  <script src="https://use.typekit.net/rtv1yrx.js"></script>
-  <script>try{Typekit.load({ async: true });}catch(e){}</script>
-  <!-- end to load your font. -->
+<script src="/js/jquery-3.1.1.min.js"></script>
 
-  <style type="text/css">
-    
 
-    /* load setting */
-    #head-avator-image{
-      box-shadow: 0px 0px 0px 290px rgba(83, 207, 220, 0.7);
-    }
-    #head-title-context a{
-      color: #4d4d4d;
-      font-family: Artegra Sans Alt;
-    }
-    #head-bio-context h3{
-      color: #0061b5;
-      font-family: PT Serif;
-    }
-    #head-avator-image div{
-      background: url( /avator.jpg );
-      background-position-x: -31px;
-      background-position-y: 0px;
-    }
-    #banner{
-      background: url(/background/blur-cars-dew-125510.jpg);
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/css/bootstrap.css" >
+  <link rel="stylesheet" href="/css/fashion.css" >
+  <link rel="stylesheet" href="/css/glyphs.css" >
 
-      -webkit-filter: blur(2px) grayscale(20%);
-      filter: blur(2px) grayscale(20%);
-
-      -webkit-background-size: cover;
-      -moz-background-size: cover;
-      background-size: cover;
-      background-repeat: no-repeat;
-      z-index: -2;
-      width:100%;
-      height:100%;
-      background-size: calc(100% + 50px);
-    }
-    #bannermask{
-      background: #ffffff;
-      opacity: 0;
-    }
-    #footer-background-mask{
-      background: url(/background/blur-cars-dew-125510.jpg);
-      background-position: bottom;
-      -webkit-background-size: cover;
-      -moz-background-size: cover;
-      background-size: cover;
-      background-repeat: no-repeat;
-    }
-    body{
-      background: #f2f2f2;
-    }
-    #body-mask{
-      background: ;
-    }
-    .archive-year-wrap a {
-      background: #f2f2f2;
-    }
-    #footer {
-      color: #8a8a8a;
-      background: #151719;
-    }
-    .article-entry{
-      font-family: source-han-serif-tc;
-      font-size: 19px;
-      color: #151717;
-    }
-    .index-post-title h1, .archive-post-title h1{
-      font-family: source-han-serif-tc;
-    }
-
-    .article-entry a:hover{
-      color: #29bcd0;
-    }
-
-    .img-desc, .def-font, #footer, #head-navigation a{
-      font-family: Helvetica Neue, Helvetica, Microsoft JhengHei , Arial, sans-serif;
-    }
-    
-    .pn-section{
-      color: #151719;
-      font-family: source-han-serif-tc; /* apply article text font */
-    }
-
-    .pn-section:hover{
-      background: #151719;
-      color: white;
-    }
-  </style>
 <meta name="generator" content="Hexo 5.4.1"><link rel="stylesheet" href="/css/prism-tomorrow.css" type="text/css"></head>
-<body>
-  <div id="body-mask"></div>
-  <div id="container">
-      <header id="header">
-    <nav id="head-navigation">
-        
-            <a class="item" href="/">Home</a>
-        
-            <a class="item" href="/archives">Archives</a>
-        
-    </nav>
-    <dir class="head-container-set" id="bannermask"></dir>
-    <div class="head-container-set" id="banner"></div>
-    <div id="head-title">
-        <div id="head-avator-image">
-            <div class="avator_image_set"></div>
-        </div>
-        <div id="head-title-context"><a href="/">Is BoSh</a></div>
-        <div id="head-bio-context"><h3>理想不是装饰的领带,不是艳丽的发卡,不是透亮的头纱,更不是缀满金银珠宝的凤冠.它只是一条围巾,在这个容易结冰的年代,坚实地守护着我们脆弱的大脑和动荡的心灵。</h3></div>
-    </div>
 
-</header>
-      <div class="outer">
-        <section id="main"><article id="post-搜索调研" class="article" itemscope itemprop="blogPost">
-    <div id="" class="index-article-content">
-        
 
-        
-            <div class="feature-tag def-font">
-                <a href="#">Ghost Story</a>
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/" title="isbosh" rel="home"> isbosh </a>
+            
+          </h1>
+          
+          
+            <div class="site-description">分析 实践 成长</div>
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/categories">分类</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="tags"> <a class="" href="/tags">标签</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="about"> <a class="" href="/about">关于</a> </li>
+                    
+              </ul>
             </div>
-        
+          </nav>
 
-        
-            <div class="index-post-title">
-                
-                    
-                        <h1 itemprop="name">
-                            搜索能力初探
-                        </h1>
-                    
-                
-            </header>
-        
+      </div>
+  </div>
+</header>
 
-        <div class="author-info">
-            <p>
-                
-                Author: bosh, Date: 2020/4/18
-            </p>
-        </div>
-        <div class="content-tag-list">
-            Tags:
+
+  <div id="container">
+    <div id="wrap">
             
-                <ul class="def-font article-tag-list" itemprop="keywords"><li class="def-font article-tag-list-item"><a class="def-font article-tag-list-link" href="/tags/%E4%BA%A7%E5%93%81/" rel="tag">产品</a></li><li class="def-font article-tag-list-item"><a class="def-font article-tag-list-link" href="/tags/%E6%80%BB%E7%BB%93/" rel="tag">总结</a></li></ul>
-            
-        </div>
-
-        <hr class="content-split-line content-split-range" />
-
+      <div id="content" class="outer">
         
+          <section id="main" style="float:none;"><article id="post-搜索调研" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      搜索能力初探
+    </h1>
+  
 
-        <div class="article-entry">
-            <p>初接触搜索，简单学习了解了一下基础的搜索能力</p>
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/2020/05/18/%E6%90%9C%E7%B4%A2%E8%B0%83%E7%A0%94/" class="article-date">
+	  <time datetime="2020-05-18T01:25:00.000Z" itemprop="datePublished">五月 18, 2020</time>
+	</a>
+
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/categories/%E4%BA%A7%E5%93%81/">产品</a>
+ 
+      
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>初接触搜索，简单学习了解了一下基础的搜索能力</p>
 <h2 id="搜索流程"><a href="#搜索流程" class="headerlink" title="搜索流程"></a>搜索流程</h2><h3 id="用户"><a href="#用户" class="headerlink" title="用户"></a>用户</h3><p>根据搜索的过程，可以拆解用户的搜索流程如下：搜索入口 - 搜索触发 - 内容输入 - 点击搜索 - 反馈结果。</p>
 <h3 id="实际触发流程"><a href="#实际触发流程" class="headerlink" title="实际触发流程"></a>实际触发流程</h3><ol>
 <li>query</li>
@@ -455,72 +415,172 @@
 <p>由于该系统涉及到搜索营销后台，等同于淘宝的直通车或者钻展，该系统是为电商的供应商以及开放平台商家设计的，旨在让他们在该系统上付费买广告位等，也算是电商的纯利润吧。</p>
 <p>一般该系统设置有管理员账号和商户平台账号，商家根据自身的营销节奏可以适当的进行充值购买广告位等，管理员根据平台运营规则对账号进行管理与数据统计追踪。我将在后面的文章里进行详细介绍与解读。</p>
 
-        </div>
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/categories/%E4%BA%A7%E5%93%81/">产品</a>
 
-        
-        </div>
+      
+  <span class="ico-tags"></span>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E4%BA%A7%E5%93%81/" rel="tag">产品</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%80%BB%E7%BB%93/" rel="tag">总结</a></li></ul>
 
-        <hr class="content-split-line" />
+      
+    </footer>
+    <hr class="entry-footer-hr">
   </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2022/01/11/2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%94%B6%E5%BD%95/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">上一篇</strong>
+      <div class="article-nav-title">
+        
+          2021产品同学思考总结
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2020/01/26/hello-world/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">Hello World</div>
+    </a>
+  
+</nav>
+
+  
 </article>
 
+<!-- Table of Contents -->
 
-
-<footer>
-    <div id="content-nav">
-        <!-- Next Post and Prev Post -->
-        
-            <div class="next-prev-post-section">
-                
-                    <a href="/2022/01/11/2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%94%B6%E5%BD%95/" id="prev-page" class="pn-section">
-                        <h2 id="prev-page-title">Prev:</h2>
-                        <p class="styled-border">
-                            ←
-                            2021产品同学思考总结
-                            
-                        </p>
-                    </a>
-                
-                
-                    <a href="/2020/01/26/hello-world/" id="next-page" class="pn-section">
-                        <h2 id="next-page-title">Next:</h2>
-                        <p class="styled-border">
-                            
-                            Hello World
-                            →
-                        </p>
-                    </a>
-                
-            </div>
-            
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%90%9C%E7%B4%A2%E6%B5%81%E7%A8%8B"><span class="nav-number">1.</span> <span class="nav-text">搜索流程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8%E6%88%B7"><span class="nav-number">1.1.</span> <span class="nav-text">用户</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E9%99%85%E8%A7%A6%E5%8F%91%E6%B5%81%E7%A8%8B"><span class="nav-number">1.2.</span> <span class="nav-text">实际触发流程</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AB%9E%E5%93%81%E8%8C%83%E5%9B%B4"><span class="nav-number">2.</span> <span class="nav-text">竞品范围</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A6%E5%8F%91%E5%89%8D"><span class="nav-number">3.</span> <span class="nav-text">触发前</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E7%94%A8%E7%94%A8%E6%B3%95"><span class="nav-number">3.1.</span> <span class="nav-text">常用用法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AB%9E%E5%93%81"><span class="nav-number">3.2.</span> <span class="nav-text">竞品</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="nav-number">3.3.</span> <span class="nav-text">解决方案</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A7%A6%E5%8F%91%E5%90%8E%EF%BC%8C%E8%BE%93%E5%85%A5%E5%89%8D"><span class="nav-number">4.</span> <span class="nav-text">触发后，输入前</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E7%94%A8%E6%B3%95"><span class="nav-number">4.1.</span> <span class="nav-text">常见用法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AB%9E%E5%93%81-1"><span class="nav-number">4.2.</span> <span class="nav-text">竞品</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88-1"><span class="nav-number">4.3.</span> <span class="nav-text">解决方案</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%90%9C%E7%B4%A2%E4%B8%AD"><span class="nav-number">5.</span> <span class="nav-text">搜索中</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E7%94%A8%E6%B3%95-1"><span class="nav-number">5.0.1.</span> <span class="nav-text">常见用法</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%AB%9E%E5%93%81-2"><span class="nav-number">5.0.2.</span> <span class="nav-text">竞品</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%90%9C%E7%B4%A2%E5%90%8E"><span class="nav-number">6.</span> <span class="nav-text">搜索后</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E7%94%A8%E6%B3%95-2"><span class="nav-number">6.1.</span> <span class="nav-text">常见用法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AB%9E%E5%93%81-3"><span class="nav-number">6.2.</span> <span class="nav-text">竞品</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%90%9C%E7%B4%A2%E5%86%85%E5%AE%B9"><span class="nav-number">7.</span> <span class="nav-text">搜索内容</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%8D%E7%B1%BB%E5%9E%8B"><span class="nav-number">7.1.</span> <span class="nav-text">词类型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%8D%E5%85%B3%E7%B3%BB"><span class="nav-number">7.2.</span> <span class="nav-text">词关系</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%8D%E7%BB%B4%E5%BA%A6%E7%9A%84%E7%94%A8%E6%88%B7%E7%94%BB%E5%83%8F"><span class="nav-number">7.3.</span> <span class="nav-text">词维度的用户画像</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%90%9C%E7%B4%A2%E5%9F%BA%E6%9C%AC%E7%BB%84%E6%88%90"><span class="nav-number">8.</span> <span class="nav-text">搜索基本组成</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B4%A2%E5%BC%95"><span class="nav-number">8.1.</span> <span class="nav-text">索引</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%B4%A2%E5%BC%95%E7%9A%84%E5%86%85%E5%AE%B9"><span class="nav-number">8.1.1.</span> <span class="nav-text">索引的内容</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%92%E5%BA%8F%E4%B8%8E%E6%9D%83%E9%87%8D"><span class="nav-number">8.2.</span> <span class="nav-text">排序与权重</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%95%86%E5%93%81"><span class="nav-number">8.2.1.</span> <span class="nav-text">商品</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%97%A8%E5%BA%97"><span class="nav-number">8.2.2.</span> <span class="nav-text">门店</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%90%9C%E7%B4%A2%E6%95%B0%E6%8D%AE%E6%8C%87%E6%A0%87"><span class="nav-number">8.3.</span> <span class="nav-text">搜索数据指标</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%AE%80%E7%89%88"><span class="nav-number">8.3.1.</span> <span class="nav-text">简版</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A0%87%E5%87%86%E7%89%88"><span class="nav-number">8.3.2.</span> <span class="nav-text">标准版</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%BA%E5%B7%A5%E5%B9%B2%E9%A2%84%E6%A8%A1%E5%9D%97"><span class="nav-number">9.</span> <span class="nav-text">人工干预模块</span></a></li></ol>
+    
     </div>
-</footer>
-
-
+  </aside>
 </section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/categories" class="mobile-nav-link">Categories</a>
+  
+    <a href="/tags" class="mobile-nav-link">Tags</a>
+  
+    <a href="/about" class="mobile-nav-link">About</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2022 isbosh All Rights Reserved.
+        
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
       </div>
   </div>
-
-  <div id="footer-background-mask">
-    <div id="footer-background"></div>
-  </div>
-
-  <footer id="footer">
-  <div class="outer footer-box">
-    <div id="footer-info" class="inner">
-      &copy; 2022 bosh<br>
-      Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
 </footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
   
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
 
-<script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
-
-
-
-
-  <script src="/js/effect.js"></script>
   
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+<script src="/js/bootstrap.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
 </body>
 </html>
