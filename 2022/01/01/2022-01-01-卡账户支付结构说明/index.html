@@ -3,22 +3,26 @@
 <head>
   <meta charset="utf-8">
   
-  <title>卡账户支付结构说明 | isbosh</title>
+  <title>卡账户支付结构设计说明 | isbosh</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   
+  <meta name="keywords" content="支付架构" />
   
   
   
-  <meta name="description" content="卡账户支付结构说明   二月 23, 2022  产品      &amp;lt;img src&#x3D;’images&#x2F;card_account.png’,style&#x3D;’width:100%’&amp;gt;  产品    产品账户   Please enable JavaScript to view the comments powered by Disqus.    下一篇   范志毅最火的采访">
+  
+  <meta name="description" content="卡账户支付结构设计说明 梳理现有卡账户支付的完整结构，包括账户体系、购买记录、支付流水和对账流程。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="卡账户支付结构说明">
+<meta property="og:title" content="卡账户支付结构设计说明">
 <meta property="og:url" content="https://isbosh.com/2022/01/01/2022-01-01-%E5%8D%A1%E8%B4%A6%E6%88%B7%E6%94%AF%E4%BB%98%E7%BB%93%E6%9E%84%E8%AF%B4%E6%98%8E/index.html">
 <meta property="og:site_name" content="isbosh">
-<meta property="og:description" content="卡账户支付结构说明   二月 23, 2022  产品      &amp;lt;img src&#x3D;’images&#x2F;card_account.png’,style&#x3D;’width:100%’&amp;gt;  产品    产品账户   Please enable JavaScript to view the comments powered by Disqus.    下一篇   范志毅最火的采访">
+<meta property="og:description" content="卡账户支付结构设计说明 梳理现有卡账户支付的完整结构，包括账户体系、购买记录、支付流水和对账流程。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-12-31T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-12T02:14:37.659Z">
+<meta property="article:modified_time" content="2026-12-12T08:49:35.577Z">
 <meta property="article:author" content="bosh">
+<meta property="article:tag" content="支付">
+<meta property="article:tag" content="架构">
 <meta name="twitter:card" content="summary">
   
     <link rel="alternate" href="/atom.xml" title="isbosh" type="application/atom+xml">
@@ -130,7 +134,7 @@
         
   
     <h1 class="thumb" class="article-title" itemprop="name">
-      卡账户支付结构说明
+      卡账户支付结构设计说明
     </h1>
   
 
@@ -142,7 +146,10 @@
 	  <time datetime="2021-12-31T16:00:00.000Z" itemprop="datePublished">一月 1, 2022</time>
 	</a>
 
-       
+      
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/categories/%E4%BA%A7%E5%93%81/">产品</a>
+ 
       
 	<span id="busuanzi_container_page_pv">
 	  本文总阅读量<span id="busuanzi_value_page_pv"></span>次
@@ -151,27 +158,64 @@
     </div>
     <div class="article-entry" itemprop="articleBody">
       
-        <p>卡账户支付结构说明</p>
-<pre><code>  二月 23, 2022
+        <h1 id="卡账户支付结构设计说明"><a href="#卡账户支付结构设计说明" class="headerlink" title="卡账户支付结构设计说明"></a>卡账户支付结构设计说明</h1><blockquote>
+<p>梳理现有卡账户支付的完整结构，包括账户体系、购买记录、支付流水和对账流程。</p>
+</blockquote>
+<span id="more"></span>
 
-产品
+<h2 id="架构概览"><a href="#架构概览" class="headerlink" title="架构概览"></a>架构概览</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">用户 → 卡账户 ←→ 购买记录</span><br><span class="line">       ↓</span><br><span class="line">    支付流水 ←→ 对账流水</span><br></pre></td></tr></table></figure>
 
-    &amp;lt;img src=’images/card_account.png’,style=’width:100%’&amp;gt;
-
-产品
-</code></pre>
-<p>  产品账户</p>
-<pre><code>  Please enable JavaScript to view the comments powered by Disqus.
-
-  下一篇
-  范志毅最火的采访
-</code></pre>
+<h2 id="核心组件说明"><a href="#核心组件说明" class="headerlink" title="核心组件说明"></a>核心组件说明</h2><h3 id="1-账户体系-Card-Account"><a href="#1-账户体系-Card-Account" class="headerlink" title="1. 账户体系 (Card Account)"></a>1. 账户体系 (Card Account)</h3><p><strong>定义</strong>：用户的预付卡或储值账户，用于存储余额和交易权限。</p>
+<p><strong>关键字段</strong>：</p>
+<ul>
+<li><code>account_id</code>: 唯一标识符</li>
+<li><code>user_id</code>: 关联用户ID  </li>
+<li><code>balance</code>: 当前余额</li>
+<li><code>status</code>: 账户状态（active&#x2F;frozen&#x2F;closed）</li>
+</ul>
+<h3 id="2-购买记录-Purchase-Record"><a href="#2-购买记录-Purchase-Record" class="headerlink" title="2. 购买记录 (Purchase Record)"></a>2. 购买记录 (Purchase Record)</h3><p><strong>定义</strong>：记录用户购买卡或充值的交易历史。</p>
+<p><strong>关键字段</strong>：</p>
+<ul>
+<li><code>purchase_id</code>: 购买单号</li>
+<li><code>amount</code>: 购买金额</li>
+<li><code>channel</code>: 支付渠道（微信&#x2F;支付宝&#x2F;银行卡）</li>
+<li><code>status</code>: 支付状态（pending&#x2F;success&#x2F;failed）</li>
+</ul>
+<h3 id="3-支付流水-Payment-Transaction"><a href="#3-支付流水-Payment-Transaction" class="headerlink" title="3. 支付流水 (Payment Transaction)"></a>3. 支付流水 (Payment Transaction)</h3><p><strong>定义</strong>：使用卡账户进行消费时的扣款记录。</p>
+<p><strong>关键字段</strong>：</p>
+<ul>
+<li><code>transaction_id</code>: 交易流水号</li>
+<li><code>order_id</code>: 关联订单</li>
+<li><code>amount</code>: 扣款金额</li>
+<li><code>timestamp</code>: 交易时间</li>
+</ul>
+<h3 id="4-对账流水-Reconciliation-Record"><a href="#4-对账流水-Reconciliation-Record" class="headerlink" title="4. 对账流水 (Reconciliation Record)"></a>4. 对账流水 (Reconciliation Record)</h3><p><strong>定义</strong>：用于财务对账的明细记录，确保资金流与信息流一致。</p>
+<h2 id="关键设计原则"><a href="#关键设计原则" class="headerlink" title="关键设计原则"></a>关键设计原则</h2><h3 id="幂等性保证"><a href="#幂等性保证" class="headerlink" title="幂等性保证"></a>幂等性保证</h3><ul>
+<li>每笔交易必须有唯一ID</li>
+<li>重复请求应返回相同结果而非重复扣款</li>
+</ul>
+<h3 id="事务一致性"><a href="#事务一致性" class="headerlink" title="事务一致性"></a>事务一致性</h3><ul>
+<li>账户余额变更和流水记录必须在同一事务中完成</li>
+<li>失败时回滚所有操作</li>
+</ul>
+<h3 id="异步处理"><a href="#异步处理" class="headerlink" title="异步处理"></a>异步处理</h3><ul>
+<li>支付回调采用异步通知机制</li>
+<li>使用消息队列确保可靠性</li>
+</ul>
+<hr>
+<p><em>文档版本: v1.0 | 最后更新: 2022-01</em></p>
 
       
     </div>
     <footer class="entry-meta entry-footer">
       
+	<span class="ico-folder"></span>
+    <a class="article-category-link" href="/categories/%E4%BA%A7%E5%93%81/">产品</a>
+
       
+  <span class="ico-tags"></span>
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%94%AF%E4%BB%98/" rel="tag">支付</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%9E%B6%E6%9E%84/" rel="tag">架构</a></li></ul>
+
       
         
 	<div id="comment">
@@ -205,19 +249,19 @@
     
 <nav id="article-nav">
   
-    <a href="/2022/01/01/2022-01-01-%E5%88%9B%E5%BB%BA%E8%AE%A2%E5%8D%95%E4%B8%9A%E5%8A%A1%E5%86%85%E5%AE%B9/" id="article-nav-newer" class="article-nav-link-wrap">
+    <a href="/2022/01/01/2022-01-01-isbosh/" id="article-nav-newer" class="article-nav-link-wrap">
       <strong class="article-nav-caption">上一篇</strong>
       <div class="article-nav-title">
         
-          创建订单业务内容
+          isbosh
         
       </div>
     </a>
   
   
-    <a href="/2022/01/01/2022-01-01-%E6%90%9C%E7%B4%A2%E8%83%BD%E5%8A%9B%E5%88%9D%E6%8E%A2/" id="article-nav-older" class="article-nav-link-wrap">
+    <a href="/2022/01/01/2022-01-01-%E5%88%9B%E5%BB%BA%E8%AE%A2%E5%8D%95%E4%B8%9A%E5%8A%A1%E5%86%85%E5%AE%B9/" id="article-nav-older" class="article-nav-link-wrap">
       <strong class="article-nav-caption">下一篇</strong>
-      <div class="article-nav-title">搜索能力初探</div>
+      <div class="article-nav-title">创建订单业务内容</div>
     </a>
   
 </nav>
@@ -231,7 +275,7 @@
     <div id="toc" class="toc-article">
     <strong class="toc-title">文章目录</strong>
     
-      <ol class="nav">无</ol>
+      <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%8D%A1%E8%B4%A6%E6%88%B7%E6%94%AF%E4%BB%98%E7%BB%93%E6%9E%84%E8%AE%BE%E8%AE%A1%E8%AF%B4%E6%98%8E"><span class="nav-number">1.</span> <span class="nav-text">卡账户支付结构设计说明</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88"><span class="nav-number">1.1.</span> <span class="nav-text">架构概览</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A0%B8%E5%BF%83%E7%BB%84%E4%BB%B6%E8%AF%B4%E6%98%8E"><span class="nav-number">1.2.</span> <span class="nav-text">核心组件说明</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%B4%A6%E6%88%B7%E4%BD%93%E7%B3%BB-Card-Account"><span class="nav-number">1.2.1.</span> <span class="nav-text">1. 账户体系 (Card Account)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%B4%AD%E4%B9%B0%E8%AE%B0%E5%BD%95-Purchase-Record"><span class="nav-number">1.2.2.</span> <span class="nav-text">2. 购买记录 (Purchase Record)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%94%AF%E4%BB%98%E6%B5%81%E6%B0%B4-Payment-Transaction"><span class="nav-number">1.2.3.</span> <span class="nav-text">3. 支付流水 (Payment Transaction)</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%AF%B9%E8%B4%A6%E6%B5%81%E6%B0%B4-Reconciliation-Record"><span class="nav-number">1.2.4.</span> <span class="nav-text">4. 对账流水 (Reconciliation Record)</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E8%AE%BE%E8%AE%A1%E5%8E%9F%E5%88%99"><span class="nav-number">1.3.</span> <span class="nav-text">关键设计原则</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B9%82%E7%AD%89%E6%80%A7%E4%BF%9D%E8%AF%81"><span class="nav-number">1.3.1.</span> <span class="nav-text">幂等性保证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BA%8B%E5%8A%A1%E4%B8%80%E8%87%B4%E6%80%A7"><span class="nav-number">1.3.2.</span> <span class="nav-text">事务一致性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%82%E6%AD%A5%E5%A4%84%E7%90%86"><span class="nav-number">1.3.3.</span> <span class="nav-text">异步处理</span></a></li></ol></li></ol></li></ol>
     
     </div>
   </aside>
