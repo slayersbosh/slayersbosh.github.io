@@ -66,86 +66,7 @@
   <link rel="stylesheet" href="/css/fashion.css" >
   <link rel="stylesheet" href="/css/glyphs.css" >
 
-<meta name="generator" content="Hexo 8.1.2"><style type="text/css">
-/* CRITICAL: Article detail page text colors */
-article, .post { color: #ffffff !important; }
-article p, article h1, article h2, article h3 { color: #ffffff !important; }
-article a { color: #FFA028 !important; }
-</style><style type="text/css">
-/* CRITICAL FIXES FOR ARTICLE DETAIL PAGES */
-
-/* 1. Body and wrap backgrounds MUST be black */
-body { background: #000000 !important; color: #ffffff !important; }
-#wrap { background: #000000 !important; }
-
-/* 2. All article text must be white/light */
-article, .post, .article-entry { 
-  background: transparent !important;
-  color: #ffffff !important; 
-}
-
-article p, article h1, article h2, article h3, article h4, article h5, article h6 {
-  color: #ffffff !important;
-}
-
-article li, article td, article th {
-  color: #ffffff !important;
-}
-
-/* 3. Links - Bloomberg amber */
-article a {
-  color: #FFA028 !important;
-}
-
-article a:hover {
-  color: #4af6c3 !important;
-}
-
-/* 4. Code blocks */
-article pre, article code {
-  background: #0d1117 !important;
-  color: #4af6c3 !important;
-}
-
-/* 5. Remove any white backgrounds from any element */
-[style*="background: #fff"],
-[style*="background-color: #fff"],  
-[style*="background: white"] {
-  background: #000000 !important;
-}
-
-/* 6. Specific fix for livere-comment widget */
-livere-comment {
-  background: transparent !important;
-}
-
-/* 7. Entry summary and metadata */
-.entry-summary, .article-meta {
-  color: #cccccc !important;
-}
-
-/* 8. Ensure all child elements inherit properly */
-article * {
-  color: inherit !important;
-}
-
-
-/* SPECIFIC FIX: Livere comment widget */
-livere-comment {
-  background: transparent !important;
-  color: #ffffff !important;
-}
-
-/* Also fix any potential child elements */
-livere-comment * {
-  color: inherit !important;
-}
-
-/* Generic fix for unknown white elements */
-div[style*="background"], section[style*="background"] {
-  background: transparent !important;
-}
-</style></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 
 
 
@@ -263,13 +184,13 @@ div[style*="background"], section[style*="background"] {
 		   (function(d, s) {
 		       var j, e = d.getElementsByTagName(s)[0];
 
-// 		       if (typeof LivereTower === 'function') { return; }
-// 
-// 		       j = d.createElement(s);
-// j.src = 'https://cdn-city.livere.com/js/embed.dist.js';
-// 		       j.async = true;
-// 
-// 		       e.parentNode.insertBefore(j, e);
+		       if (typeof LivereTower === 'function') { return; }
+
+		       j = d.createElement(s);
+		       j.src = 'https://cdn-city.livere.com/js/embed.dist.js';
+		       j.async = true;
+
+		       e.parentNode.insertBefore(j, e);
 		   })(document, 'script');
 		</script>
 		<noscript>为正常使用来必力评论功能请激活JavaScript</noscript>
@@ -287,19 +208,19 @@ div[style*="background"], section[style*="background"] {
     
 <nav id="article-nav">
   
-    <a href="/2026/12/12/2026-12-12-defense-mechanisms-research/" id="article-nav-newer" class="article-nav-link-wrap">
+    <a href="/2022/01/01/2022-01-01-%E9%A1%B9%E7%9B%AE%E6%B1%87%E6%8A%A5%E6%80%BB%E7%BB%93%E7%BB%8F%E9%AA%8C%E6%B1%87%E6%80%BB/" id="article-nav-newer" class="article-nav-link-wrap">
       <strong class="article-nav-caption">上一篇</strong>
       <div class="article-nav-title">
         
-          异性对话中的防御性抵抗心理研究汇总
+          项目汇报总结经验汇总
         
       </div>
     </a>
   
   
-    <a href="/2022/01/01/2022-01-01-2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%80%BB%E7%BB%93/" id="article-nav-older" class="article-nav-link-wrap">
+    <a href="/2022/01/01/2022-01-01-%E5%8D%A1%E8%B4%A6%E6%88%B7%E6%94%AF%E4%BB%98%E7%BB%93%E6%9E%84%E8%AF%B4%E6%98%8E/" id="article-nav-older" class="article-nav-link-wrap">
       <strong class="article-nav-caption">下一篇</strong>
-      <div class="article-nav-title">2021年产品经理工作总结与反思</div>
+      <div class="article-nav-title">卡账户支付结构设计说明</div>
     </a>
   
 </nav>
@@ -448,48 +369,5 @@ div[style*="background"], section[style*="background"] {
 
   <a id="rocket" href="#top" class=""></a>
   <script type="text/javascript" src="/js/totop.js" async=""></script>
-<script type="text/javascript">
-// AGGRESSIVE FIX: Remove or hide livere-comment widget completely
-document.addEventListener('DOMContentLoaded', function() {
-  const livereElements = document.querySelectorAll('livere-comment');
-  
-  // Strategy 1: Try to set inline styles with highest priority
-  livereElements.forEach(function(el) {
-    el.setAttribute('style', 'background: transparent !important; color: #fff !important; display: block;');
-    
-    // Also try removing any child elements that might have white bg
-    const children = el.querySelectorAll('*');
-    children.forEach(function(child) {
-      child.style.setProperty('background', 'transparent', 'important');
-    });
-  });
-  
-  // Strategy 2: If still white after 500ms, hide the entire element
-  setTimeout(function() {
-    livereElements.forEach(function(el) {
-      const bg = window.getComputedStyle(el).backgroundColor;
-      
-      if (bg && bg.includes('255, 255, 255')) {
-        console.log('Livere still white, hiding it...');
-        el.style.display = 'none';
-      }
-    });
-  }, 500);
-  
-  // Strategy 3: Override with CSS rule injection as fallback
-  const style = document.createElement('style');
-  style.textContent = `
-    livere-comment { 
-      background: transparent !important; 
-      color: #ffffff !important;
-      display: block !important;
-    }
-    
-    /* Nuclear option: if it's still white, hide it */
-    livere-comment[style*="255"] {
-      display: none !important;
-    }
-  `;
-  document.head.appendChild(style);
-});</script></body>
+</body>
 </html>
