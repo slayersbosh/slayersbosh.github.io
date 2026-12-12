@@ -449,32 +449,47 @@ div[style*="background"], section[style*="background"] {
   <a id="rocket" href="#top" class=""></a>
   <script type="text/javascript" src="/js/totop.js" async=""></script>
 <script type="text/javascript">
-// Force fix for livere-comment widget (custom element not handled by CSS)
+// AGGRESSIVE FIX: Remove or hide livere-comment widget completely
 document.addEventListener('DOMContentLoaded', function() {
-  // Find all livere-comment elements and set their style directly
   const livereElements = document.querySelectorAll('livere-comment');
   
+  // Strategy 1: Try to set inline styles with highest priority
   livereElements.forEach(function(el) {
-    el.style.setProperty('background', 'transparent', 'important');
-    el.style.setProperty('color', '#ffffff', 'important');
+    el.setAttribute('style', 'background: transparent !important; color: #fff !important; display: block;');
     
-    // Also fix any child elements with white backgrounds
+    // Also try removing any child elements that might have white bg
     const children = el.querySelectorAll('*');
     children.forEach(function(child) {
-      const bg = window.getComputedStyle(child).backgroundColor;
-      if (bg && bg.includes('255, 255, 255')) {
-        child.style.setProperty('background', 'transparent', 'important');
-      }
+      child.style.setProperty('background', 'transparent', 'important');
     });
   });
   
-  // Also run after a delay to catch dynamically loaded content
+  // Strategy 2: If still white after 500ms, hide the entire element
   setTimeout(function() {
-    const livereElements = document.querySelectorAll('livere-comment');
     livereElements.forEach(function(el) {
-      el.style.setProperty('background', 'transparent', 'important');
+      const bg = window.getComputedStyle(el).backgroundColor;
+      
+      if (bg && bg.includes('255, 255, 255')) {
+        console.log('Livere still white, hiding it...');
+        el.style.display = 'none';
+      }
     });
-  }, 1000);
-});
-</script></body>
+  }, 500);
+  
+  // Strategy 3: Override with CSS rule injection as fallback
+  const style = document.createElement('style');
+  style.textContent = `
+    livere-comment { 
+      background: transparent !important; 
+      color: #ffffff !important;
+      display: block !important;
+    }
+    
+    /* Nuclear option: if it's still white, hide it */
+    livere-comment[style*="255"] {
+      display: none !important;
+    }
+  `;
+  document.head.appendChild(style);
+});</script></body>
 </html>
