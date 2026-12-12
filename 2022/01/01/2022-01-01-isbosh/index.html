@@ -71,6 +71,63 @@
 article, .post { color: #ffffff !important; }
 article p, article h1, article h2, article h3 { color: #ffffff !important; }
 article a { color: #FFA028 !important; }
+</style><style type="text/css">
+/* CRITICAL FIXES FOR ARTICLE DETAIL PAGES */
+
+/* 1. Body and wrap backgrounds MUST be black */
+body { background: #000000 !important; color: #ffffff !important; }
+#wrap { background: #000000 !important; }
+
+/* 2. All article text must be white/light */
+article, .post, .article-entry { 
+  background: transparent !important;
+  color: #ffffff !important; 
+}
+
+article p, article h1, article h2, article h3, article h4, article h5, article h6 {
+  color: #ffffff !important;
+}
+
+article li, article td, article th {
+  color: #ffffff !important;
+}
+
+/* 3. Links - Bloomberg amber */
+article a {
+  color: #FFA028 !important;
+}
+
+article a:hover {
+  color: #4af6c3 !important;
+}
+
+/* 4. Code blocks */
+article pre, article code {
+  background: #0d1117 !important;
+  color: #4af6c3 !important;
+}
+
+/* 5. Remove any white backgrounds from any element */
+[style*="background: #fff"],
+[style*="background-color: #fff"],  
+[style*="background: white"] {
+  background: #000000 !important;
+}
+
+/* 6. Specific fix for livere-comment widget */
+livere-comment {
+  background: transparent !important;
+}
+
+/* 7. Entry summary and metadata */
+.entry-summary, .article-meta {
+  color: #cccccc !important;
+}
+
+/* 8. Ensure all child elements inherit properly */
+article * {
+  color: inherit !important;
+}
 </style></head>
 
 
