@@ -128,6 +128,23 @@ livere-comment {
 article * {
   color: inherit !important;
 }
+
+
+/* SPECIFIC FIX: Livere comment widget */
+livere-comment {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+/* Also fix any potential child elements */
+livere-comment * {
+  color: inherit !important;
+}
+
+/* Generic fix for unknown white elements */
+div[style*="background"], section[style*="background"] {
+  background: transparent !important;
+}
 </style></head>
 
 
