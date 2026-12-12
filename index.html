@@ -66,6 +66,69 @@
 [style*="background-color: #f7f7f7"] {
   background: #1a1a1a !important;
 }
+
+
+/* CRITICAL: Article detail page text colors */
+article p, article h1, article h2, article h3, article h4, article h5, article h6,
+.post p, .post h1, .post h2, .post h3, .post h4, .post h5, .post h6 {
+  color: #ffffff !important;
+}
+
+/* All text inside articles should be white/light */
+article *, .post * {
+  color: inherit !important;
+}
+
+/* Specific elements that might have hardcoded dark colors */
+.entry-summary, .article-entry, [itemprop="articleBody"] {
+  color: #ffffff !important;
+}
+
+/* Lists and tables */
+article ul li, article ol li, article td, article th {
+  color: #ffffff !important;
+}
+
+/* Blockquotes */
+article blockquote {
+  color: #cccccc !important;
+  border-left-color: #FFA028 !important;
+}
+
+/* Strong/emphasis */
+article strong, article b, article em {
+  color: #4af6c3 !important; /* Green for emphasis */
+}
+
+/* Links within articles (override default dark link color) */
+article a, .post a {
+  color: #FFA028 !important; /* Amber for links */
+}
+
+article a:hover, .post a:hover {
+  color: #4af6c3 !important; /* Green on hover */
+}
+
+/* Code blocks - ensure readable */
+article pre, article code {
+  background: #0d1117 !important;
+  color: #4af6c3 !important;
+}
+
+/* Tables */
+article table {
+  color: #ffffff !important;
+}
+
+article table th {
+  background: #1a1a1a !important;
+  color: #FFA028 !important;
+}
+
+article table td {
+  background: transparent !important;
+  color: #ffffff !important;
+}
 </style>
 
   
