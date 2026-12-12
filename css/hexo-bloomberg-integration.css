@@ -172,3 +172,39 @@ pre {
 .bb-text-blue { color: var(--bb-blue); }
 .bb-bg-dark { background: var(--bb-bg-secondary); }
 .bb-border { border-color: var(--bb-border); }
+/* === FINAL FIX: Override remaining white elements === */
+
+/* Main wrap container */
+#wrap {
+  background: #000000 !important;
+}
+
+/* Search inputs */
+.search-field,
+.ins-search-input,
+input[type="text"],
+input[type="search"] {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+/* Ensure all containers inherit dark theme */
+#container,
+#content,
+#main,
+.article-inner {
+  background: transparent !important;
+}
+
+/* Any remaining white backgrounds in content area */
+.post-inner,
+.article-entry {
+  background: #1a1a1a !important;
+}
+
+/* Fix text contrast on dark backgrounds */
+#wrap * {
+  color: inherit;
+}
+
