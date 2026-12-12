@@ -1,0 +1,174 @@
+/**
+ * Bloomberg Dark Theme — Hexo Integration
+ * 
+ * 使用方法:
+ * 1. 将此文件复制到 themes/<your-theme>/source/css/bloomberg-dark.css
+ * 2. 在主题布局文件中引入: <%- css('css/bloomberg-dark') %>
+ * 3. 或在 _config.yml 中设置 custom_css
+ */
+
+/* Import the main theme variables and base styles */
+@import url('bloomberg-dark-theme.css');
+
+/* === Hexo-Specific Overrides === */
+
+/* Header/Navbar */
+.header-inner,
+.site-nav-toggle,
+.site-nav {
+  background: var(--bb-bg-primary) !important;
+}
+
+.header {
+  border-bottom: 2px solid var(--bb-amber);
+}
+
+.brand {
+  color: var(--bb-amber) !important;
+  font-family: var(--bb-font-mono);
+  font-weight: 700;
+}
+
+/* Main Content */
+.main-inner,
+.content-wrap {
+  background: var(--bb-bg-primary);
+}
+
+/* Posts */
+.post {
+  background: var(--bb-card-bg);
+  border: 1px solid var(--bb-card-border);
+  border-radius: var(--bb-card-radius);
+  margin-bottom: 1.5rem;
+}
+
+.post-title {
+  color: var(--bb-amber) !important;
+  font-family: var(--bb-font-mono);
+}
+
+.post-meta {
+  color: var(--bb-text-muted);
+}
+
+/* Sidebar */
+.sidebar,
+.sidebar-toggle {
+  background: var(--bb-bg-secondary);
+  border-color: var(--bb-border);
+}
+
+.sidebar-nav a {
+  color: var(--bb-text-secondary);
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  color: var(--bb-amber);
+}
+
+/* Footer */
+.footer,
+.site-footer {
+  background: var(--bb-bg-secondary);
+  border-top: 1px solid var(--bb-border);
+  color: var(--bb-text-muted);
+}
+
+/* Code Blocks */
+figure.highlight,
+code,
+pre {
+  background: var(--bb-code-bg) !important;
+  border-color: var(--bb-border);
+}
+
+/* Pagination */
+.pagination .prev,
+.pagination .next,
+.page-number {
+  background: var(--bb-bg-secondary);
+  color: var(--bb-text-secondary);
+  border-color: var(--bb-border);
+}
+
+.pagination .page-number.current {
+  background: var(--bb-amber);
+  color: var(--bb-bg-primary);
+}
+
+/* Search */
+.search-input,
+.local-search-input {
+  background: var(--bb-bg-tertiary);
+  border-color: var(--bb-border);
+  color: var(--bb-text-primary);
+}
+
+/* Tags/Categories */
+.tag,
+.category,
+.tag-cloud a {
+  background: var(--bb-bg-tertiary);
+  color: var(--bb-amber);
+  border-color: var(--bb-border);
+}
+
+.tag:hover,
+.category:hover {
+  background: var(--bb-amber);
+  color: var(--bb-bg-primary);
+}
+
+/* Back to Top */
+.back-to-top {
+  background: var(--bb-amber);
+  color: var(--bb-bg-primary);
+}
+
+/* Reading Progress Bar */
+.reading-progress-bar {
+  background: var(--bb-amber);
+}
+
+/* === NexT Theme Specific === */
+.main-inner { padding-top: 2rem; }
+
+ posts-expand {
+   background: transparent;
+ }
+
+.header-inner {
+   padding: 1rem 0;
+ }
+
+.site-brand-container {
+   background: var(--bb-bg-primary);
+}
+
+/* === Butterfly Theme Specific === */
+#page-header {
+  background: var(--bb-bg-primary);
+}
+
+#nav {
+  background: var(--bb-bg-secondary);
+}
+
+#sidebar-search {
+  background: var(--bb-bg-tertiary);
+}
+
+.recent-post,
+.comment-buzz {
+  background: var(--bb-card-bg);
+}
+
+/* === General Utility Classes === */
+.bb-text-amber { color: var(--bb-amber); }
+.bb-text-green { color: var(--bb-green); }
+.bb-text-red { color: var(--bb-red); }
+.bb-text-blue { color: var(--bb-blue); }
+.bb-bg-dark { background: var(--bb-bg-secondary); }
+.bb-border { border-color: var(--bb-border); }

@@ -1,0 +1,286 @@
+/**
+ * Bloomberg Terminal Dark Theme
+ * 
+ * A professional dark theme inspired by Bloomberg Terminal's classic aesthetic.
+ * Features: pure black background, amber accent colors, green/red for market data.
+ */
+
+:root {
+  /* === Base Colors === */
+  --bb-bg-primary: #000000;
+  --bb-bg-secondary: #1a1a1a;
+  --bb-bg-tertiary: #242424;
+  --bb-border: #333333;
+  
+  /* === Text Colors === */
+  --bb-text-primary: #ffffff;
+  --bb-text-secondary: #b0b0b0;
+  --bb-text-muted: #666666;
+  
+  /* === Bloomberg Signature Colors === */
+  --bb-amber: #FFA028;           /* Primary brand / links */
+  --bb-amber-hover: #ffb84d;     /* Hover state */
+  --bb-amber-dim: #cc7a1f;       /* Dimmed/secondary amber */
+  
+  --bb-green: #4af6c3;           /* Up / Positive / Success */
+  --bb-green-dim: #2d9d7a;
+  --bb-red: #ff433d;             /* Down / Negative / Error */
+  --bb-red-dim: #c23530;
+  
+  --bb-blue: #0068ff;            /* Info / Buttons / Links */
+  --bb-blue-hover: #0052cc;
+  
+  /* === Code Blocks === */
+  --bb-code-bg: #0d1117;
+  --bb-code-keyword: #ff433d;
+  --bb-code-string: #4af6c3;
+  --bb-code-comment: #6a737d;
+  --bb-code-function: #FFA028;
+  
+  /* === Component Tokens === */
+  --bb-card-bg: var(--bb-bg-secondary);
+  --bb-card-border: var(--bb-border);
+  --bb-card-radius: 4px;
+  
+  /* === Typography === */
+  --bb-font-mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --bb-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* === Global Reset & Base === */
+html {
+  background: var(--bb-bg-primary);
+}
+
+body {
+  background: var(--bb-bg-primary);
+  color: var(--bb-text-primary);
+  font-family: var(--bb-font-sans);
+  line-height: 1.6;
+}
+
+/* === Typography === */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--bb-text-primary);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1 { border-bottom: 2px solid var(--bb-amber); padding-bottom: 0.3em; }
+h2 { border-bottom: 1px solid var(--bb-border); padding-bottom: 0.25em; }
+
+a {
+  color: var(--bb-amber);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--bb-amber-hover);
+}
+
+code, pre, kbd {
+  font-family: var(--bb-font-mono);
+}
+
+code {
+  background: var(--bb-bg-tertiary);
+  color: var(--bb-amber);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--bb-code-bg);
+  border: 1px solid var(--bb-border);
+  border-radius: var(--bb-card-radius);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* === Layout Components === */
+.bloomberg-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.bloomberg-card {
+  background: var(--bb-card-bg);
+  border: 1px solid var(--bb-card-border);
+  border-radius: var(--bb-card-radius);
+  padding: 1rem;
+}
+
+.bloomberg-header {
+  background: var(--bb-bg-primary);
+  border-bottom: 2px solid var(--bb-amber);
+  padding: 0.75rem 0;
+}
+
+.bloomberg-sidebar {
+  background: var(--bb-bg-secondary);
+  border-right: 1px solid var(--bb-border);
+}
+
+/* === Navigation === */
+.bloomberg-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.bloomberg-nav a {
+  color: var(--bb-text-secondary);
+  font-weight: 500;
+}
+
+.bloomberg-nav a:hover,
+.bloomberg-nav a.active {
+  color: var(--bb-amber);
+}
+
+/* === Buttons === */
+.bb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bb-btn-primary {
+  background: var(--bb-blue);
+  color: white;
+}
+
+.bb-btn-primary:hover {
+  background: var(--bb-blue-hover);
+}
+
+.bb-btn-secondary {
+  background: transparent;
+  color: var(--bb-amber);
+  border: 1px solid var(--bb-amber);
+}
+
+.bb-btn-secondary:hover {
+  background: var(--bb-amber);
+  color: var(--bb-bg-primary);
+}
+
+/* === Market Data Display === */
+.bb-price-up { color: var(--bb-green); }
+.bb-price-down { color: var(--bb-red); }
+.bb-price-neutral { color: var(--bb-text-secondary); }
+
+.bb-ticker {
+  font-family: var(--bb-font-mono);
+  font-size: 0.85em;
+}
+
+.bb-data-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bb-border);
+}
+
+/* === Forms === */
+.bb-input {
+  background: var(--bb-bg-tertiary);
+  border: 1px solid var(--bb-border);
+  color: var(--bb-text-primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.bb-input:focus {
+  outline: none;
+  border-color: var(--bb-amber);
+}
+
+/* === Tables === */
+.bb-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bb-table th {
+  background: var(--bb-bg-secondary);
+  color: var(--bb-text-secondary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 2px solid var(--bb-border);
+}
+
+.bb-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--bb-border);
+}
+
+.bb-table tr:hover {
+  background: var(--bb-bg-tertiary);
+}
+
+/* === Status Badges === */
+.bb-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.bb-badge-success { background: var(--bb-green); color: var(--bb-bg-primary); }
+.bb-badge-error { background: var(--bb-red); color: white; }
+.bb-badge-warning { background: var(--bb-amber); color: var(--bb-bg-primary); }
+.bb-badge-info { background: var(--bb-blue); color: white; }
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bb-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bb-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bb-text-muted);
+}
+
+/* === Selection === */
+::selection {
+  background: var(--bb-amber);
+  color: var(--bb-bg-primary);
+}
+
+/* === Syntax Highlighting (Prism-compatible) === */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--bb-code-comment); }
+.token.punctuation { color: var(--bb-text-secondary); }
+.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol { color: var(--bb-amber); }
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin { color: var(--bb-green); }
+.token.operator, .token.entity, .token.url { color: var(--bb-text-primary); }
+.token.atrule, .token.attr-value, .token.keyword { color: var(--bb-code-keyword); }
+.token.function, .token.class-name { color: var(--bb-code-function); }
+.token.regex, .token.important, .token.variable { color: var(--bb-green); }
