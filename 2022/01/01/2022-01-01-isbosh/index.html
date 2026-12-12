@@ -448,5 +448,33 @@ div[style*="background"], section[style*="background"] {
 
   <a id="rocket" href="#top" class=""></a>
   <script type="text/javascript" src="/js/totop.js" async=""></script>
-</body>
+<script type="text/javascript">
+// Force fix for livere-comment widget (custom element not handled by CSS)
+document.addEventListener('DOMContentLoaded', function() {
+  // Find all livere-comment elements and set their style directly
+  const livereElements = document.querySelectorAll('livere-comment');
+  
+  livereElements.forEach(function(el) {
+    el.style.setProperty('background', 'transparent', 'important');
+    el.style.setProperty('color', '#ffffff', 'important');
+    
+    // Also fix any child elements with white backgrounds
+    const children = el.querySelectorAll('*');
+    children.forEach(function(child) {
+      const bg = window.getComputedStyle(child).backgroundColor;
+      if (bg && bg.includes('255, 255, 255')) {
+        child.style.setProperty('background', 'transparent', 'important');
+      }
+    });
+  });
+  
+  // Also run after a delay to catch dynamically loaded content
+  setTimeout(function() {
+    const livereElements = document.querySelectorAll('livere-comment');
+    livereElements.forEach(function(el) {
+      el.style.setProperty('background', 'transparent', 'important');
+    });
+  }, 1000);
+});
+</script></body>
 </html>
