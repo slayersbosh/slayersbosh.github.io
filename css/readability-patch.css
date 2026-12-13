@@ -1,384 +1,126 @@
-/**
- * Bloomberg Dark Theme — Readability & Typography Patch (v2)
- * 
- * Fixes dark-theme contrast issues:
- * - #wrap white background override
- * - Article text color (was #333 on dark bg)
- * - Blockquote light backgrounds
- * - Table borders & header colors  
- * - Code block text visibility
- * - TOC sidebar readability
- * - Search widget dark styling
- * 
- * Chinese typography optimization included.
- */
+/* Bloomberg Dark Theme Readability Patch v3 - Simplified */
 
-/* === 1. Fix #wrap white background (the main culprit) === */
-#wrap {
-  background: var(--bb-bg-primary) !important;
+#wrap { background: #000 !important; }
+
+.article, .article-entry, .article-entry p, .article-entry li, 
+.article-entry td, .article-entry th, .post-body { 
+  color: #fff !important; 
 }
 
-/* === 2. Article content text colors (was #333 dark-on-dark) === */
-.article,
-.article-entry,
-.article-entry p,
-.article-entry li,
-.article-entry td,
-.article-entry th,
-.post-body {
-  color: var(--bb-text-primary) !important;
+.article-entry h1, .article-entry h2, .article-entry h3, 
+.article-entry h4, .article-entry h5, .article-entry h6 { 
+  color: #fff !important; 
 }
 
-/* Headings in articles */
-.article-entry h1,
-.article-entry h2,
-.article-entry h3,
-.article-entry h4,
-.article-entry h5,
-.article-entry h6 {
-  color: var(--bb-text-primary) !important;
+.article-meta, .article-date, .article-category { 
+  color: #b0b0b0 !important; 
 }
 
-/* Article meta/date/category (was #999/#a6a6a6) */
-.article-meta,
-.article-date,
-.article-category {
-  color: var(--bb-text-secondary) !important;
-}
+.article-meta a { color: #cc7a1f !important; }
 
-.article-meta a {
-  color: var(--bb-amber-dim) !important;
-}
+.article-title, .article-title a { color: #FFA028 !important; }
+.article-title a:hover { color: #ffb84d !important; }
 
-/* Article title (was #555) */
-.article-title,
-.article-title a {
-  color: var(--bb-amber) !important;
-}
-
-.article-title a:hover {
-  color: var(--bb-amber-hover) !important;
-}
-
-/* === 3. Blockquote fix (was light bg #f3f5f9 with dark text) === */
 .article-entry blockquote {
-  background: var(--bb-bg-secondary) !important;
-  border-left: 3px solid var(--bb-amber) !important;
-  color: var(--bb-text-secondary) !important;
+  background: #1a1a1a !important;
+  border-left: 3px solid #FFA028 !important;
+  color: #b0b0b0 !important;
   padding: 1em 1.2em !important;
-  margin: 1.4em 0 !important;
 }
 
-.article-entry blockquote p {
-  color: var(--bb-text-secondary) !important;
-}
+.article-entry blockquote p { color: #b0b0b0 !important; }
 
-.article-entry blockquote:before,
-.article-entry blockquote:after {
-  color: var(--bb-amber-dim) !important;
-}
-
-/* === 4. Table readability === */
 .article-entry table th {
-  background: var(--bb-bg-secondary) !important;
-  color: var(--bb-text-primary) !important;
-  border-bottom: 2px solid var(--bb-border) !important;
+  background: #1a1a1a !important;
+  color: #fff !important;
+  border-bottom: 2px solid #333 !important;
 }
 
 .article-entry table td {
-  border-bottom: 1px solid var(--bb-border) !important;
-  color: var(--bb-text-secondary) !important;
+  border-bottom: 1px solid #333 !important;
+  color: #b0b0b0 !important;
 }
 
-/* === 5. Code blocks text visibility === */
-.article-entry code,
-.article-entry pre {
-  color: var(--bb-text-primary) !important;
-}
+.article-entry code, .article-entry pre { color: #fff !important; }
 
-.article-entry pre code {
-  color: inherit !important;
-}
-
-/* Inline code amber accent */
-.article-entry p code,
-.article-entry li code {
-  background: var(--bb-bg-tertiary) !important;
-  color: var(--bb-amber) !important;
+.article-entry p code, .article-entry li code {
+  background: #242424 !important;
+  color: #FFA028 !important;
   padding: 0.2em 0.4em !important;
-  border-radius: 3px !important;
 }
 
-/* === 6. TOC sidebar readability === */
-.toc-article {
-  border-left-color: var(--bb-border) !important;
+.toc-article { border-left-color: #333 !important; }
+.toc-title { color: #fff !important; }
+.nav-link, #toc a { color: #b0b0b0 !important; }
+.nav-link:hover, #toc a:hover { color: #FFA028 !important; }
+
+.search-field, input[type="search"], input[type="text"] {
+  background: #242424 !important;
+  color: #fff !important;
+  border: 1px solid #333 !important;
 }
 
-.toc-title {
-  color: var(--bb-text-primary) !important;
-}
+.article-footer { border-top-color: #333 !important; color: #666 !important; }
+.article-footer a { color: #b0b0b0 !important; }
+.article-footer a:hover { color: #FFA028 !important; }
 
-.nav-link,
-#toc a {
-  color: var(--bb-text-secondary) !important;
-}
+.ico-tags:before, .ico-folder:before { color: #cc7a1f !important; }
 
-.nav-link:hover,
-#toc a:hover {
-  color: var(--bb-amber) !important;
-}
+#page-nav, .pagination { background: #1a1a1a !important; border-color: #333 !important; }
+#page-nav a, #page-nav span, .pagination a { color: #b0b0b0 !important; }
+#page-nav a:hover { background: #FFA028 !important; color: #000 !important; }
 
-.nav .active > a {
-  color: var(--bb-amber) !important;
-}
+.archive-year, .archive-tag, .archive-category { color: #b0b0b0 !important; }
+.archive-article-title { color: #fff !important; border-left-color: #333 !important; }
+.archive-article-title:hover { color: #FFA028 !important; }
+.archive-article-date { color: #666 !important; }
 
-/* === 7. Search widget dark styling === */
-.search-field,
-input[type="search"],
-input[type="text"] {
-  background: var(--bb-bg-tertiary) !important;
-  color: var(--bb-text-primary) !important;
-  border: 1px solid var(--bb-border) !important;
-}
+.article-nav-link-wrap { color: #b0b0b0 !important; }
+.article-nav-caption { color: #666 !important; }
 
-.search-field:focus,
-input:focus {
-  outline: none !important;
-  border-color: var(--bb-amber) !important;
-}
+.article-entry hr, .entry-footer-hr { border-color: #333 !important; }
 
-/* === 8. Article footer/tags === */
-.article-footer {
-  border-top-color: var(--bb-border) !important;
-  color: var(--bb-text-muted) !important;
-}
+.article-entry { font-size: 15px !important; line-height: 1.8 !important; letter-spacing: 0.02em !important; }
+.article-entry p { margin: 1.2em 0 !important; }
 
-.article-footer a {
-  color: var(--bb-text-secondary) !important;
-}
-
-.article-footer a:hover {
-  color: var(--bb-amber) !important;
-}
-
-.ico-tags:before,
-.ico-folder:before {
-  color: var(--bb-amber-dim) !important;
-}
-
-/* === 9. Pagination (#page-nav was white bg) === */
-#page-nav,
-.pagination {
-  background: var(--bb-bg-secondary) !important;
-  border-color: var(--bb-border) !important;
-}
-
-#page-nav a,
-#page-nav span,
-.pagination a {
-  color: var(--bb-text-secondary) !important;
-}
-
-#page-nav a:hover {
-  background: var(--bb-amber) !important;
-  color: var(--bb-bg-primary) !important;
-}
-
-/* === 10. Archive pages === */
-.archive-year,
-.archive-tag,
-.archive-category {
-  color: var(--bb-text-secondary) !important;
-}
-
-.archive-article-title {
-  color: var(--bb-text-primary) !important;
-  border-left-color: var(--bb-border) !important;
-}
-
-.archive-article-title:hover {
-  color: var(--bb-amber) !important;
-}
-
-.archive-article-date {
-  color: var(--bb-text-muted) !important;
-}
-
-/* Archives tags/category blockquotes */
-.archives-tags-wrap blockquote,
-.archives-category-wrap blockquote {
-  background: var(--bb-bg-secondary) !important;
-  color: var(--bb-text-primary) !important;
-}
-
-/* === 11. Article nav (prev/next post links) === */
-.article-nav-link-wrap {
-  color: var(--bb-text-secondary) !important;
-}
-
-.article-nav-caption {
-  color: var(--bb-text-muted) !important;
-}
-
-/* === 12. Horizontal rules === */
-.article-entry hr,
-.entry-footer-hr {
-  border-color: var(--bb-border) !important;
-}
-
-/* === 13. Chinese typography optimization === */
-.article-entry {
-  font-size: 15px !important;
-  line-height: 1.8 !important;
-  letter-spacing: 0.02em !important;
-}
-
-.article-entry p {
-  margin: 1.2em 0 !important;
-}
-
-/* Better Chinese font stack */
-body,
-.article-entry {
+body, .article-entry {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", 
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", 
     "WenQuanYi Micro Hei", Roboto, sans-serif !important;
 }
 
-/* === 14. Link colors inside articles === */
-.article-entry a {
-  color: var(--bb-amber) !important;
-  text-decoration: none !important;
+.article-entry a { color: #FFA028 !important; text-decoration: none !important; }
+.article-entry a:hover { color: #ffb84d !important; text-decoration: underline !important; }
+
+.article-entry strong { color: #fff !important; font-weight: 600 !important; }
+.article-entry em { color: #b0b0b0 !important; }
+
+.sidebar, .widget { background: #1a1a1a !important; color: #b0b0b0 !important; }
+.widget a { color: #b0b0b0 !important; }
+.widget a:hover { color: #FFA028 !important; }
+
+.mobile-nav-link { color: #b0b0b0 !important; }
+.mobile-nav-link:hover { color: #FFA028 !important; }
+
+.article-share-box { background: #1a1a1a !important; border: 1px solid #333 !important; }
+.article-share-input { background: #242424 !important; color: #fff !important; border-color: #333 !important; }
+
+.article-gallery { background: #000 !important; }
+
+::selection { background: #FFA028 !important; color: #000 !important; }
+
+#articleInner, .post { 
+  background: #1a1a1a !important; 
+  border: 1px solid #333 !important; 
+  border-radius: 4px !important; 
 }
 
-.article-entry a:hover {
-  color: var(--bb-amber-hover) !important;
-  text-decoration: underline !important;
-}
+.site-branding a { color: #FFA028 !important; }
+.site-header { background: #000 !important; }
 
-/* === 15. Strong/emphasis colors === */
-.article-entry strong {
-  color: var(--bb-text-primary) !important;
-  font-weight: 600 !important;
-}
+.site-footer, .footer { background: #1a1a1a !important; border-top-color: #333 !important; }
+.site-info, .site-credit { color: #666 !important; }
+.site-credit a { color: #cc7a1f !important; }
 
-.article-entry em {
-  color: var(--bb-text-secondary) !important;
-}
-
-/* === 16. Sidebar widgets (if any visible) === */
-.sidebar,
-.widget {
-  background: var(--bb-bg-secondary) !important;
-  color: var(--bb-text-secondary) !important;
-}
-
-.widget a {
-  color: var(--bb-text-secondary) !important;
-}
-
-.widget a:hover {
-  color: var(--bb-amber) !important;
-}
-
-/* === 17. Mobile nav fix === */
-.mobile-nav-link {
-  color: var(--bb-text-secondary) !important;
-}
-
-.mobile-nav-link:hover {
-  color: var(--bb-amber) !important;
-}
-
-/* === 18. Article share box (was white bg) === */
-.article-share-box {
-  background: var(--bb-bg-secondary) !important;
-  border: 1px solid var(--bb-border) !important;
-}
-
-.article-share-input {
-  background: var(--bb-bg-tertiary) !important;
-  color: var(--bb-text-primary) !important;
-  border-color: var(--bb-border) !important;
-}
-
-/* === 19. Gallery background === */
-.article-gallery {
-  background: var(--bb-bg-primary) !important;
-}
-
-/* === 20. Selection colors (already in base theme, ensure consistency) === */
-::selection {
-  background: var(--bb-amber) !important;
-  color: var(--bb-bg-primary) !important;
-}
-
-/* === 21. Scrollbar (dark theme) === */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bb-bg-secondary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--bb-border);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--bb-text-muted);
-}
-
-/* === 22. Post inner container (card style) === */
-#articleInner,
-.post {
-  background: var(--bb-bg-secondary) !important;
-  border: 1px solid var(--bb-border) !important;
-  border-radius: 4px !important;
-}
-
-/* === 23. Header site branding === */
-.site-branding a {
-  color: var(--bb-amber) !important;
-}
-
-.site-header {
-  background: var(--bb-bg-primary) !important;
-}
-
-/* === 24. Footer consistency === */
-.site-footer,
-.footer {
-  background: var(--bb-bg-secondary) !important;
-  border-top-color: var(--bb-border) !important;
-}
-
-.site-info,
-.site-credit {
-  color: var(--bb-text-muted) !important;
-}
-
-.site-credit a {
-  color: var(--bb-amber-dim) !important;
-}
-
-/* === 25. Fix any remaining white backgrounds === */
-[style*="background: #fff"],
-[style*="background-color: #fff"],
-[style*="background: white"] {
-  background: var(--bb-bg-secondary) !important;
-}
-
-/* MathJax overlay fix (if used) */
-.MathJax_Message {
-  background: var(--bb-bg-secondary) !important;
-  color: var(--bb-text-primary) !important;
-}
-
-.MathJax_Zoom {
-  background: var(--bb-bg-secondary) !important;
-  border-color: var(--bb-border) !important;
-}
+.MathJax_Message { background: #1a1a1a !important; color: #fff !important; }
+.MathJax_Zoom { background: #1a1a1a !important; border-color: #333 !important; }
