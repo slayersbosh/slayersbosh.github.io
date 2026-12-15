@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  <title>[译] Harness、Loop、Graph：每一层修什么，又弄坏什么 | isbosh</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  
+  
+  <meta name="description" content="Agent 并不自主，你就是它的循环。Harness、Loop、Graph 不是三件工具，而是一架七级梯子——每层存在，是因为下一层以更隐蔽的方式坏掉。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[译] Harness、Loop、Graph：每一层修什么，又弄坏什么">
+<meta property="og:url" content="https://isbosh.com/2026/12/15/2026-12-15-%E8%AF%91--harness-loop-graph-%E6%AF%8F%E4%B8%80%E5%B1%82%E4%BF%AE%E4%BB%80%E4%B9%88-%E5%8F%88%E5%BC%84%E5%9D%8F%E4%BB%80%E4%B9%88/index.html">
+<meta property="og:site_name" content="isbosh">
+<meta property="og:description" content="Agent 并不自主，你就是它的循环。Harness、Loop、Graph 不是三件工具，而是一架七级梯子——每层存在，是因为下一层以更隐蔽的方式坏掉。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-15T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T04:17:11.460Z">
+<meta property="article:author" content="bosh">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="isbosh" type="application/atom+xml">
+  
+  <link rel="icon" href="/css/images/favicon.ico">
+  
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Montserrat:700" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,400italic" rel="stylesheet" type="text/css">
+  <link href="//cdn.bootcss.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet">
+  <style type="text/css">
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/9749f0/00000000000000000001008f/27/l?subset_id=2&fvd=n5) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/90cf9f/000000000000000000010091/27/l?subset_id=2&fvd=n7) format("woff2");font-weight:500;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/8a5494/000000000000000000013365/27/l?subset_id=2&fvd=n4) format("woff2");font-weight:lighter;font-style:normal;}
+    @font-face{font-family:futura-pt;src:url(https://use.typekit.net/af/d337d8/000000000000000000010095/27/l?subset_id=2&fvd=i4) format("woff2");font-weight:400;font-style:italic;}</style>
+    
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Yanone+Kaffeesatz%3A200%2C300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+
+  <link rel="stylesheet" id="athemes-headings-fonts-css" href="//fonts.googleapis.com/css?family=Oswald%3A300%2C400%2C700&amp;ver=4.6.1" type="text/css" media="all">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+
+  <!-- Bloomberg Dark Theme Override -->
+  
+<link rel="stylesheet" href="/css/bloomberg-dark-theme.css">
+
+  
+<link rel="stylesheet" href="/css/hexo-bloomberg-integration.css">
+
+  
+<link rel="stylesheet" href="/css/readability-patch.css">
+
+  
+  <!-- Force override: ensure dark theme wins -->
+  <style type="text/css">
+    body { background: #000000 !important; color: #ffffff !important; }
+    .header, .site-header, .main-wrap { background: #000000 !important; }
+    a { color: #FFA028 !important; }
+    a:hover { color: #ffb84d !important; }
+  </style>
+
+  
+<script src="/js/jquery-3.1.1.min.js"></script>
+
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="/css/bootstrap.css" >
+  <link rel="stylesheet" href="/css/fashion.css" >
+  <link rel="stylesheet" href="/css/glyphs.css" >
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+
+  <body data-spy="scroll" data-target="#toc" data-offset="50">
+
+
+  
+
+
+<header id="allheader" class="site-header" role="banner" 
+   >
+  <div class="clearfix container">
+      <div class="site-branding">
+
+          <h1 class="site-title">
+            
+              <a href="/" title="isbosh" rel="home"> isbosh </a>
+            
+          </h1>
+          
+          
+            <div class="site-description">分析 实践 成长</div>
+          
+            
+          <nav id="main-navigation" class="main-navigation" role="navigation">
+            <a class="nav-open">Menu</a>
+            <a class="nav-close">Close</a>
+
+            <div class="clearfix sf-menu">
+              <ul id="main-nav" class="menu sf-js-enabled sf-arrows"  style="touch-action: pan-y;">
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="/"> <a class="" href="/">首页</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="archives"> <a class="" href="/archives">归档</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="categories"> <a class="" href="/categories">分类</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="tags"> <a class="" href="/tags">标签</a> </li>
+                    
+                      <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-1663" linktext="about"> <a class="" href="/about">关于</a> </li>
+                    
+              </ul>
+            </div>
+          </nav>
+
+      </div>
+  </div>
+</header>
+
+
+  <div id="container">
+    <div id="wrap">
+            
+      <div id="content" class="outer">
+        
+          <section id="main" style="float:none;"><article id="post-2026-12-15-译--harness-loop-graph-每一层修什么-又弄坏什么" style="width: 66%; float:left;" class="article article-type-post" itemscope itemprop="blogPost" >
+  <div id="articleInner" class="clearfix post-1016 post type-post status-publish format-standard has-post-thumbnail hentry category-template-2 category-uncategorized tag-codex tag-edge-case tag-featured-image tag-image tag-template">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="thumb" class="article-title" itemprop="name">
+      [译] Harness、Loop、Graph：每一层修什么，又弄坏什么
+    </h1>
+  
+
+      </header>
+    
+    <div class="article-meta">
+      
+	<a href="/2026/12/15/2026-12-15-%E8%AF%91--harness-loop-graph-%E6%AF%8F%E4%B8%80%E5%B1%82%E4%BF%AE%E4%BB%80%E4%B9%88-%E5%8F%88%E5%BC%84%E5%9D%8F%E4%BB%80%E4%B9%88/" class="article-date">
+	  <time datetime="2026-12-15T04:00:00.000Z" itemprop="datePublished">十二月 15, 2026</time>
+	</a>
+
+       
+      
+	<span id="busuanzi_container_page_pv">
+	  本文总阅读量<span id="busuanzi_value_page_pv"></span>次
+	</span>
+
+    </div>
+    <div class="article-entry" itemprop="articleBody">
+      
+        <p>原文：@m4lkxx《Harness, Loops, Graphs: What Each Layer Fixes and What It Breaks》（2026-10-25）｜译文由 Hermes 翻译</p>
+<p>你的 agent 并不自主。<br>你就是它的循环。<br>它写，你读。<br>它说”完成了”，你去检查。<br>它弄坏了东西，你去解释坏在哪。<br>然后你再敲一次键盘。</p>
+<p>几乎每一套”自主”配置，都是一个人默默干着系统本该干的三份活：</p>
+<ul>
+<li>给模型一个干活的地方</li>
+<li>告诉它对不对</li>
+<li>决定接下来发生什么</li>
+</ul>
+<p>这三份活有名字：<strong>Harness（框架）、Loop（循环）、Graph（图）</strong>。</p>
+<p>大多数文章把它们像货架上的三件工具一样并排摆着，这正是它们让人困惑的原因。它们不是一张菜单——<strong>它们是一架梯子</strong>。每一层之所以存在，是因为下面一层会以某种特定、可预测的方式坏掉。</p>
+<p>下面是 7 个层级：每一层加了什么、修了什么，以及把你推向下一层的确切故障。全文用同一个例子贯穿：一份 bug 报告进来，agent 要修复它并开一个 PR。</p>
+<h2 id="30-秒地图"><a href="#30-秒地图" class="headerlink" title="30 秒地图"></a>30 秒地图</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">HARNESS = agent「能」做什么   → 环境</span><br><span class="line">LOOP    = 什么是「真的」      → 证据</span><br><span class="line">GRAPH   = 接下来「发生什么」  → 权限</span><br></pre></td></tr></table></figure>
+
+<p>以及你要爬的梯子：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">L0  chat                你就是全部</span><br><span class="line">L1  harness: hands      它能行动</span><br><span class="line">L2  harness: memory     它能续上</span><br><span class="line">L3  loop: the check     它能把&quot;错&quot;大声说出来</span><br><span class="line">L4  loop: feedback      它能从错里爬出来</span><br><span class="line">L5  graph: shape        工作有正确的形状</span><br><span class="line">L6  graph: gates        错误保持渺小</span><br><span class="line">L7  learning            同一个错误不再回来</span><br></pre></td></tr></table></figure>
+
+<h2 id="Level-0：聊天"><a href="#Level-0：聊天" class="headerlink" title="Level 0：聊天"></a>Level 0：聊天</h2><ul>
+<li>你粘贴 bug 报告。</li>
+<li>模型给出一个修复建议。</li>
+<li>你把它抄进编辑器，跑测试，把报错粘回去，再问一次。</li>
+</ul>
+<p>看看谁在干什么：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">HARNESS  你   你的手在跑代码</span><br><span class="line">LOOP     你   你的眼睛判断有没有效</span><br><span class="line">GRAPH    你   你的脑子决定下一步</span><br></pre></td></tr></table></figure>
+
+<p>模型是这个系统里唯一没干苦力的部分。它是一个非常聪明的函数，而你是围绕它的整个程序。对一次性问题这没问题；<strong>对任何你要做第二遍的事，这是灾难</strong>。</p>
+<p><strong>坏在哪：你。</strong> 你在三份活上同时都是瓶颈。</p>
+<h2 id="Level-1：Harness-——-给它手"><a href="#Level-1：Harness-——-给它手" class="headerlink" title="Level 1：Harness —— 给它手"></a>Level 1：Harness —— 给它手</h2><p>第一个修法很显然：让 agent 触碰世界。Shell、文件访问、测试运行器、Git，需要时再加浏览器。我知道的最干净的 harness 定义是：<strong>把模型从你的架构图里抠掉，图上剩下的 Everything 都是 harness。</strong></p>
+<p>现在 agent 自己读仓库、改文件、跑测试，不再复制粘贴。</p>
+<p>但注意 harness 到底是什么——它不是”更多工具”。你每加一个工具，就是给模型多一个可能选错的机会。<strong>十个窄的、有文档的工具，胜过四十个互相重叠的。</strong> 给 agent 能完成任务的最小环境。</p>
+<p><strong>坏在哪：它无记忆、无墙地行动。</strong> 四十分钟后，上下文塞满测试日志，被压缩后 agent 忘了自己试过哪个修法，于是又试一遍。而且它对一切都有写权限——包括那个它绝不能碰的配置文件。</p>
+<h2 id="Level-2：Harness-——-记忆与墙"><a href="#Level-2：Harness-——-记忆与墙" class="headerlink" title="Level 2：Harness —— 记忆与墙"></a>Level 2：Harness —— 记忆与墙</h2><p>缺两样东西：比上下文窗口活得更久的状态，以及不依赖模型”自觉”的限制。</p>
+<p><strong>记忆住在模型之外：</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">PROGRESS.md</span><br><span class="line">  goal   修 #482：登录重定向死循环</span><br><span class="line">  tried  重排 auth middleware → 还是红</span><br><span class="line">  known  只在 session cookie 过期时出现</span><br><span class="line">  next   检查 auth/refresh.py</span><br><span class="line">  never  碰 migrations/</span><br></pre></td></tr></table></figure>
+
+<p>再加上 git commit 当检查点、产物用引用传递而不是粘贴全文。上下文窗口是内存，harness 是磁盘。<strong>模型会忘，文件不会。</strong></p>
+<p>**墙是即使模型出错也依然生效的一切：**最小权限、隔离的 worktree 或沙箱、命令白名单、硬性 token 与时间预算。墙不是指令——“请别碰 migrations”是个愿望；agent 没有的权限才是墙。</p>
+<p>现在 agent 能干一小时活，崩溃后能续上，且毁不掉任何重要的东西。</p>
+<p><strong>坏在哪：它收尾时说</strong>“修好了！所有测试现在应该能过”。<strong>应该。</strong> Harness 让 agent 有能力，系统里没有任何东西让它正确。<strong>一个没有校验的能干 agent，只是让你更自信地错得更快的方式。</strong></p>
+<h2 id="Level-3：Loop-——-一个能失败的检查"><a href="#Level-3：Loop-——-一个能失败的检查" class="headerlink" title="Level 3：Loop —— 一个能失败的检查"></a>Level 3：Loop —— 一个能失败的检查</h2><p>循环是四个动作：产出、检查、纠正、重复。所有人都盯着”重复”，<strong>唯一要紧的是”检查”</strong>。没有真正能失败的检查，”重复”只意味着”重复错误”。</p>
+<p>证据不平等，按难以伪造的程度排序：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">最强  确定性    测试 exit 0、schema 校验、构建通过</span><br><span class="line">      可观察    trace：它真跑了测试，还是只嘴上说跑了？</span><br><span class="line">      独立      另一个上下文、另一份 prompt 的 reviewer</span><br><span class="line">最弱  自述      &quot;我很确定&quot;、&quot;看起来不错&quot;、&quot;没有报错&quot;</span><br></pre></td></tr></table></figure>
+
+<p>规则：<strong>一个检查的强度，等于它所接受的最弱证据。</strong> 如果你的循环接受”模型说它做完了”，那不管有多少步，你的循环就是自述。</p>
+<p>现在在 agent 写任何代码之前，先为这个 bug 写检查：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">GREEN 的条件：</span><br><span class="line">  新测试复现 #482，且在当前代码上失败</span><br><span class="line">  修复后同一测试通过</span><br><span class="line">  全量套件为绿</span><br><span class="line">  diff 只碰 auth/</span><br></pre></td></tr></table></figure>
+
+<p>看第一行：<strong>修复前就已经通过的测试证明不了任何事。</strong> 检查必须能失败，而且你应该亲眼看它失败一次。这里有个隐藏红利：<strong>如果你写不出检查，说明你还没理解任务。写检查就是写规格。</strong></p>
+<p><strong>坏在哪：agent 失败、重试，用同样的方式失败六次。</strong> 因为”红”不是反馈，是判决。</p>
+<h2 id="Level-4：Loop-——-会收敛的反馈"><a href="#Level-4：Loop-——-会收敛的反馈" class="headerlink" title="Level 4：Loop —— 会收敛的反馈"></a>Level 4：Loop —— 会收敛的反馈</h2><p>判决说”错”。反馈说”<strong>这里错、这种错法、而且你已经试过那个了</strong>“。最简形态是 agent 的预期与世界的实际之间的差距：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">FAILED    test_expired_session_redirect</span><br><span class="line">EXPECTED  302 -&gt; /login</span><br><span class="line">SAW       302 -&gt; /dashboard   (auth/refresh.py:61)</span><br><span class="line">FENCE     只限 auth/refresh.py</span><br><span class="line">DEAD ENDS middleware reorder（死路，勿再试）</span><br></pre></td></tr></table></figure>
+
+<p>EXPECTED 与 SAW 把红灯变成方向；FENCE 把下一次尝试圈在一个文件里；DEAD ENDS 是循环本身的记忆，让第 3 次尝试不会悄悄变回第 1 次。</p>
+<p>然后是出口。没有出口的循环不是坚持，是成本泄漏：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">EXIT 条件：</span><br><span class="line">  green                 → 完成</span><br><span class="line">  同样的 SAW 出现两次   → 停下并升级</span><br><span class="line">  budget spent          → 停下并升级</span><br></pre></td></tr></table></figure>
+
+<p>中间那条规则最重要：<strong>当 agent 两次拿到一模一样的结果，它已经停止从这个循环里学习。</strong> 更多尝试不会有用，因为缺的不是努力，而是 agent 看不到的东西，或者一个被框错的任务。<strong>循环能修工作，修不了问题。</strong></p>
+<p><strong>坏在哪：工作变得优秀，一个单元接一个单元。</strong> 但真正的工单说的是：修登录死循环、检查另外两个服务是否用同一个 refresh helper、更新文档。于是 agent 在一根线上、一个上下文里干完：先修，再审计 billing，再审计 admin，再写文档。admin 审计照着 billing 审计的结论复读。<strong>每一步都对，整体又慢又串行，还只装着一个观点。</strong> 再怎么调循环都没用——问题不在任何一步之内，而在步与步之间。</p>
+<h2 id="Level-5：Graph-——-工作的形状"><a href="#Level-5：Graph-——-工作的形状" class="headerlink" title="Level 5：Graph —— 工作的形状"></a>Level 5：Graph —— 工作的形状</h2><p>图是三样东西：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">NODE   一件有界的事：一个输入进，一个输出出</span><br><span class="line">EDGE   真实依赖：这个输出喂那个输入</span><br><span class="line">STATE  在节点之间存活的东西</span><br></pre></td></tr></table></figure>
+
+<p>工作流里大多数箭头不是依赖，是<strong>习惯</strong>——某人碰巧想到这些步骤的顺序。对每条箭头做”提前开始测试”：<strong>如果 B 在 A 完成前就开始，会坏什么？</strong> 答案是”什么都不坏”，那这条箭头就是习惯，为它等待的每一秒都是浪费。billing 审计在修复落地前就开始？不坏。PR 在修复落地前开？会坏。那条箭头是真的。</p>
+<p>我们的工单重构成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">                     -&gt; FIX auth/refresh.py ------\</span><br><span class="line">ISSUE #482 -&gt; SCOPE -&gt; -&gt; AUDIT billing -----------&gt; MERGE -&gt; GATE -&gt; PR</span><br><span class="line">                     -&gt; AUDIT admin --------------/</span><br><span class="line">                     -&gt; UPDATE docs --------------/</span><br></pre></td></tr></table></figure>
+
+<p>几个决定图是否真有用的选择：</p>
+<ul>
+<li><strong>在会分开失败的地方切分。</strong> 两块能因不同原因坏掉，就是两个节点；总是一起坏，就是一块。</li>
+<li><strong>给每个 worker 自己的房间。</strong> 四个 agent 挤在一个共享上下文里不是团队，是一个 agent 戴四顶帽子，第一个写下的观点变成所有人的观点。</li>
+<li><strong>问”同样答案”问题。</strong> 如果某步看到同样输入就该给出同样输出，那是代码（合并、排序、去重、计数）。模型留给”不同答案也可能对”的步骤。</li>
+<li><strong>把闸门放在工作离开节点处，</strong> 而不是最末尾——那时每个错误已经和一切混在一起了。</li>
+</ul>
+<p>两层如何配合：<strong>循环问”这块对吗”，图问”这些块对不对”。</strong> 两个都要。上面每个 FIX 和 AUDIT 节点内部都跑自己的 Level 4 循环。</p>
+<p><strong>坏在哪：两样，都是新的。</strong> 一个审计失败，整批重跑——三个好结果回来时变了，不是变好，只是变了，现在全要重新检查。而且通过闸门的一切以同样速度前进：文档里的一个 typo 和 auth flow 的改动得到完全相同的待遇。</p>
+<h2 id="Level-6：Graph-——-闸门与回退路径"><a href="#Level-6：Graph-——-闸门与回退路径" class="headerlink" title="Level 6：Graph —— 闸门与回退路径"></a>Level 6：Graph —— 闸门与回退路径</h2><p><strong>冻结通过的东西。</strong> 节点输出一旦过闸，就变只读，下游不得重开。有东西失败时，只重跑失败的节点（带着它的反馈），冻结结果原样不动。<strong>每次重跑好的工作都是重新弄坏它的一次新机会，而你什么也换不来。</strong></p>
+<p><strong>按撤销的代价设闸。</strong> 自信是模型给自己打分。更好的问题：如果这错了，收回它要多少代价？</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">一键撤销   revert 一个 commit        文档、测试、单个函数      green 即上线</span><br><span class="line">可清理撤销 修复它碰过的东西           共享 helper、schema、auth  green + trace + 第二意见</span><br><span class="line">无法撤销   已经发生了                 migrations、删除、已发邮件、$   人来签字</span><br></pre></td></tr></table></figure>
+
+<p>最后一档根本不附分数：不是 0.95，不是 0.99。<strong>没有数字可供模型超越，也就没什么可争的。</strong> 前两档里按梯子顺序读证据：测试、trace、第二意见，模型自己的自信排最末。模型给变更打标签，<strong>代码决定标签解锁什么</strong>：模型可以说”这碰到 auth”，但”auth”意味着一次还是两次审批，写在代码里，在运行开始前。</p>
+<p><strong>只在无法撤销的地方花你的注意力。</strong> 你是图里最贵、最慢的节点。把自己放在错误无法收回的位置，别的地方都不要。本例中：文档变更自己上线，auth 修复在 PR 上等一次审批，你根本不读审计——除非它们意见相左。</p>
+<p><strong>坏在哪：它工作了。</strong> 然后下周，同一类 bug 又来了。agent 做出同样的错误初尝试，烧掉同样的两次重试，落在同一个修法上。系统很快，但跨运行没有记忆。<strong>你在付钱让它把同一课学两遍。</strong></p>
+<h2 id="Level-7：系统在学习，且在每一层"><a href="#Level-7：系统在学习，且在每一层" class="headerlink" title="Level 7：系统在学习，且在每一层"></a>Level 7：系统在学习，且在每一层</h2><p>大多数人到了这里，加一条反馈边回到 planner 就停了。但<strong>每个失败都属于某一层，教训只有落在拥有它的层上才会留存：</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">失败                                  教训变成              层</span><br><span class="line">agent 看不到生产日志                  只读日志工具          HARNESS</span><br><span class="line">重试了上周的死路                      never 清单里的一条    HARNESS（记忆）</span><br><span class="line">&quot;修好了&quot;却没有复现测试                新增必备检查          LOOP</span><br><span class="line">billing 与 admin 审计重叠            新增切分规则          GRAPH</span><br></pre></td></tr></table></figure>
+
+<p>教训放错层就变成建议：”注意别重复工作”写进 prompt 是个愿望；splitter 里的一条切分规则才是结构。<strong>教训是约束，不是记录</strong>——你不会把上周的日志喂进下周的运行，你喂它的是那些日志教会你的那条规则。</p>
+<p>Level 7 的测试很简单：<strong>同一类失败永远不会让你付两次账。</strong></p>
+<h2 id="你在哪一层？"><a href="#你在哪一层？" class="headerlink" title="你在哪一层？"></a>你在哪一层？</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">症状                                      缺的层</span><br><span class="line">你在 chat 和终端之间复制粘贴              L1 harness: hands</span><br><span class="line">agent 重试它试过的老办法                  L2 harness: memory</span><br><span class="line">&quot;完成&quot;在你检查前毫无意义                  L3 loop: the check</span><br><span class="line">重试在同一错误上烧预算                    L4 loop: feedback</span><br><span class="line">每一步都对，整体很慢                      L5 graph: shape</span><br><span class="line">一个失败意味着返工，处处需要你            L6 graph: gates</span><br><span class="line">同一个错误每周都出现                      L7 learning</span><br></pre></td></tr></table></figure>
+
+<p>从顶往下找你的第一个症状。<strong>那就是你的下一层，不是再往后那一层。</strong></p>
+<h2 id="怎么爬"><a href="#怎么爬" class="headerlink" title="怎么爬"></a>怎么爬</h2><ul>
+<li><strong>不能跳级。</strong> 十个没有检查的 agent 不会给你十倍产出，只会给你十倍清理。没有 harness 的完美循环没地方跑测试。</li>
+<li><strong>但你从中间开始设计。</strong> 建任何东西之前，先在纸上写出 Level 3 的检查。说得清 green 意味着什么，你就知道 harness 需要哪些工具来证明它、图该把闸门放哪。说不清，任何层都救不了你。</li>
+<li><strong>不必爬到顶。</strong> 大多数任务在 Level 4 就完成了。<strong>只有当当前层的失败代价超过搭建下一层的成本时，才往上爬。</strong></li>
+</ul>
+<h2 id="短版"><a href="#短版" class="headerlink" title="短版"></a>短版</h2><ul>
+<li>Harness 让 agent <strong>能干</strong></li>
+<li>Loop 让它<strong>诚实</strong></li>
+<li>Graph 让它<strong>有条理</strong></li>
+<li>Learning 让它<strong>比昨天更好</strong></li>
+</ul>
+<p>跳过一层，你就成为那块缺失的零件。目标从来不是一个不需要你的 agent，而是一个<strong>只需要你一次、且放在正确位置的系统</strong>。</p>
+<p>觉得有用的话，收藏起来，留给你的 agent 说”现在应该能过”的那一天。</p>
+
+      
+    </div>
+    <footer class="entry-meta entry-footer">
+      
+      
+      
+        
+	<div id="comment">
+		<!-- 来必力City版安装代码 -->
+		<div id="lv-container" data-id="city" data-uid="MTAyMC8yOTQ4MS82MDQ5">
+		<script type="text/javascript">
+		   (function(d, s) {
+		       var j, e = d.getElementsByTagName(s)[0];
+
+		       if (typeof LivereTower === 'function') { return; }
+
+		       j = d.createElement(s);
+		       j.src = 'https://cdn-city.livere.com/js/embed.dist.js';
+		       j.async = true;
+
+		       e.parentNode.insertBefore(j, e);
+		   })(document, 'script');
+		</script>
+		<noscript>为正常使用来必力评论功能请激活JavaScript</noscript>
+		</div>
+		<!-- City版安装代码已完成 -->
+	</div>
+
+
+
+      
+    </footer>
+    <hr class="entry-footer-hr">
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/12/13/2026-12-13-%E8%AF%91--1800-%E4%B8%87%E9%98%85%E8%AF%BB%E7%A5%9E%E6%96%87-%E9%87%8D%E5%A4%8D%E5%A6%82%E4%BD%95%E6%82%84%E6%82%84%E6%94%B9%E5%86%99%E4%BD%A0%E7%9A%84%E5%A4%A7%E8%84%91%E4%B8%8E%E5%91%BD%E8%BF%90/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">下一篇</strong>
+      <div class="article-nav-title">[译] 1800 万阅读神文：重复如何悄悄改写你的大脑与命运</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+<!-- Table of Contents -->
+
+  <aside id="sidebar">
+    <div id="toc" class="toc-article">
+    <strong class="toc-title">文章目录</strong>
+    
+      <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#30-%E7%A7%92%E5%9C%B0%E5%9B%BE"><span class="nav-number">1.</span> <span class="nav-text">30 秒地图</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Level-0%EF%BC%9A%E8%81%8A%E5%A4%A9"><span class="nav-number">2.</span> <span class="nav-text">Level 0：聊天</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Level-1%EF%BC%9AHarness-%E2%80%94%E2%80%94-%E7%BB%99%E5%AE%83%E6%89%8B"><span class="nav-number">3.</span> <span class="nav-text">Level 1：Harness —— 给它手</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Level-2%EF%BC%9AHarness-%E2%80%94%E2%80%94-%E8%AE%B0%E5%BF%86%E4%B8%8E%E5%A2%99"><span class="nav-number">4.</span> <span class="nav-text">Level 2：Harness —— 记忆与墙</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Level-3%EF%BC%9ALoop-%E2%80%94%E2%80%94-%E4%B8%80%E4%B8%AA%E8%83%BD%E5%A4%B1%E8%B4%A5%E7%9A%84%E6%A3%80%E6%9F%A5"><span class="nav-number">5.</span> <span class="nav-text">Level 3：Loop —— 一个能失败的检查</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Level-4%EF%BC%9ALoop-%E2%80%94%E2%80%94-%E4%BC%9A%E6%94%B6%E6%95%9B%E7%9A%84%E5%8F%8D%E9%A6%88"><span class="nav-number">6.</span> <span class="nav-text">Level 4：Loop —— 会收敛的反馈</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Level-5%EF%BC%9AGraph-%E2%80%94%E2%80%94-%E5%B7%A5%E4%BD%9C%E7%9A%84%E5%BD%A2%E7%8A%B6"><span class="nav-number">7.</span> <span class="nav-text">Level 5：Graph —— 工作的形状</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Level-6%EF%BC%9AGraph-%E2%80%94%E2%80%94-%E9%97%B8%E9%97%A8%E4%B8%8E%E5%9B%9E%E9%80%80%E8%B7%AF%E5%BE%84"><span class="nav-number">8.</span> <span class="nav-text">Level 6：Graph —— 闸门与回退路径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Level-7%EF%BC%9A%E7%B3%BB%E7%BB%9F%E5%9C%A8%E5%AD%A6%E4%B9%A0%EF%BC%8C%E4%B8%94%E5%9C%A8%E6%AF%8F%E4%B8%80%E5%B1%82"><span class="nav-number">9.</span> <span class="nav-text">Level 7：系统在学习，且在每一层</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%A0%E5%9C%A8%E5%93%AA%E4%B8%80%E5%B1%82%EF%BC%9F"><span class="nav-number">10.</span> <span class="nav-text">你在哪一层？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E7%88%AC"><span class="nav-number">11.</span> <span class="nav-text">怎么爬</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9F%AD%E7%89%88"><span class="nav-number">12.</span> <span class="nav-text">短版</span></a></li></ol>
+    
+    </div>
+  </aside>
+</section>
+        
+      </div>
+
+    </div>
+    <!-- <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+    <a href="/categories" class="mobile-nav-link">Categories</a>
+  
+    <a href="/tags" class="mobile-nav-link">Tags</a>
+  
+    <a href="/about" class="mobile-nav-link">About</a>
+  
+</nav> -->
+    <footer id="footer" class="site-footer">
+  
+
+  <div class="clearfix container">
+      <div class="site-info">
+	      &copy; 2026 isbosh All Rights Reserved.
+        
+            <span id="busuanzi_container_site_uv">
+              本站访客数<span id="busuanzi_value_site_uv"></span>人次  
+              本站总访问量<span id="busuanzi_value_site_pv"></span>次
+            </span>
+          
+      </div>
+      <div class="site-credit">
+        Theme by <a href="https://github.com/iTimeTraveler/hexo-theme-hipaper" target="_blank">hipaper</a>
+      </div>
+  </div>
+</footer>
+
+
+<!-- min height -->
+
+<script>
+    var wrapdiv = document.getElementById("wrap");
+    var contentdiv = document.getElementById("content");
+
+    wrapdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+    contentdiv.style.minHeight = document.body.offsetHeight - document.getElementById("allheader").offsetHeight - document.getElementById("footer").offsetHeight + "px";
+
+
+    <!-- headerblur min height -->
+    
+    
+</script>
+    
+<div style="display: none;">
+  <script src="https://s11.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+</div>
+
+<!-- mathjax config similar to math.stackexchange -->
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+      tex2jax: {
+        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    });
+</script>
+
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Queue(function() {
+        var all = MathJax.Hub.getAllJax(), i;
+        for(i=0; i < all.length; i += 1) {
+            all[i].SourceElement().parentNode.className += ' has-jax';
+        }
+    });
+</script>
+
+<script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+
+
+  
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+  
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+<script src="/js/bootstrap.js"></script>
+
+
+<script src="/js/main.js"></script>
+
+
+
+
+
+
+
+
+  <div style="display: none;">
+    <script src="https://s95.cnzz.com/z_stat.php?id=1260716016&web_id=1260716016" language="JavaScript"></script>
+  </div>
+
+
+
+	<script async src="//dn-lbstatics.qbox.me/busuanzi/2.3/busuanzi.pure.mini.js">
+	</script>
+
+
+
+
+
+
+  </div>
+
+  <a id="rocket" href="#top" class=""></a>
+  <script type="text/javascript" src="/js/totop.js" async=""></script>
+</body>
+</html>
