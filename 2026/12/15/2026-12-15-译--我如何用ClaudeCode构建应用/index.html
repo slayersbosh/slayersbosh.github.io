@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 8.1.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"isbosh.com","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="Addy Osmani 用 Claude Code 做了一个圣诞滑雪板游戏 Shred The Halls，并借此分享 10 条终端&#x2F;桌面、本地&#x2F;云端的使用技巧：野心要大、给 Claude 自我验证的回路、在工件中做决策、让子代理互相辩论、用 TLA+ 检查状态机、合上笔记本去睡觉。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[译] 我如何用 Claude Code 构建应用">
+<meta property="og:url" content="https://isbosh.com/2026/12/15/2026-12-15-%E8%AF%91--%E6%88%91%E5%A6%82%E4%BD%95%E7%94%A8ClaudeCode%E6%9E%84%E5%BB%BA%E5%BA%94%E7%94%A8/index.html">
+<meta property="og:site_name" content="isbosh">
+<meta property="og:description" content="Addy Osmani 用 Claude Code 做了一个圣诞滑雪板游戏 Shred The Halls，并借此分享 10 条终端&#x2F;桌面、本地&#x2F;云端的使用技巧：野心要大、给 Claude 自我验证的回路、在工件中做决策、让子代理互相辩论、用 TLA+ 检查状态机、合上笔记本去睡觉。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjAkvybEAAvRat.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjB3hWasAApsHw.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZj8Ibfa4AAB3CC.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjB-_AbIAAAJRj.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjCFFfboAATZND.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjCTU-asAAi8_r.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjCaPGa8AA5Q0P.png">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjCfBtbAAAZuBa.png">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjCoDPaEAA-VSp.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjCs86bUAAWlFm.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjDAGXbYAACgaw.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjDFrsawAAjaSX.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjDKh-bIAAZAxM.png">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjDZaPbsAAcD-w.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjD1-aboAAFaJQ.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZjD-kqbIAArMm2.png">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZkA0z4asAAdSbK.png">
+<meta property="article:published_time" content="2026-12-15T14:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T17:15:37.151Z">
+<meta property="article:author" content="bosh">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pbs.twimg.com/media/HZjAkvybEAAvRat.jpg">
+
+<link rel="canonical" href="https://isbosh.com/2026/12/15/2026-12-15-%E8%AF%91--%E6%88%91%E5%A6%82%E4%BD%95%E7%94%A8ClaudeCode%E6%9E%84%E5%BB%BA%E5%BA%94%E7%94%A8/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>[译] 我如何用 Claude Code 构建应用 | isbosh</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">isbosh</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">subtitle</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://isbosh.com/2026/12/15/2026-12-15-%E8%AF%91--%E6%88%91%E5%A6%82%E4%BD%95%E7%94%A8ClaudeCode%E6%9E%84%E5%BB%BA%E5%BA%94%E7%94%A8/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="bosh">
+      <meta itemprop="description" content="分析 实践 成长">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="isbosh">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [译] 我如何用 Claude Code 构建应用
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-12-15 22:00:00" itemprop="dateCreated datePublished" datetime="2026-12-15T22:00:00+08:00">2026-12-15</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-16 01:15:37" itemprop="dateModified" datetime="2026-12-16T01:15:37+08:00">2026-12-16</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <blockquote>
+<p>原文：@addyosmani · 2026-12-15 · <a target="_blank" rel="noopener" href="https://x.com/addyosmani/status/2132737146096353512">https://x.com/addyosmani/status/2132737146096353512</a></p>
+</blockquote>
+<p><strong>TL;DR：野心要大。</strong> 选那个你认为对 Claude 来说太大的任务，把全部需求提出来。然后给 Claude 一条验证自己工作的途径——比如让它运行应用、亲自试玩。当 Claude 卡住时，问它缺了什么、把缺口补上，这样下次它就能走得更远、不需要你插手。</p>
+<p>我刚刚用 Claude Code 做了一个圣诞滑雪板游戏，叫 Shred The Halls。我想借这个机会，带你走一遍我用 Claude 构建应用的方式之一。希望其中一些建议对你有帮助。</p>
+<p><video src="https://video.twimg.com/amplify_video/2132677263560994816/vid/avc1/1920x816/P1o3WdsDrZjSlv" controls width="100%"></video></p>
+<p><em>（视频：游戏演示。若无法播放，<a target="_blank" rel="noopener" href="https://x.com/addyosmani/status/2132737146096353512">看原文</a>）</em></p>
+
+<p>游戏里，你扮演 Claude Code 的吉祥物 Clawd，从阳光明媚的山顶一路滑下：跳过一列行驶的火车、滑过冰洞，最后降落在极光下的村庄里——全部在一个浏览器标签页内完成。</p>
+<p><img src="https://pbs.twimg.com/media/HZjAkvybEAAvRat.jpg" alt="游戏截图"></p>
+<p>对我来说这个游戏最妙的部分是：Claude 给自己赋予了”玩它”的能力。这是我验证回路的一部分。</p>
+<p>在这篇文章的制作过程中，它自动跑了 36 次速降，总共约 10 秒，发现四个骑手中有一个只要按住上箭头就能赢得比赛。搁以前，这种问题得我自己发现、再发第二条消息去修。</p>
+<p>如果一个会话每五分钟就要你提示一次，你最多同时跑两三个；如果一天只需要几次，你可以同时跑几十个。所以每次我真的需要插手时，我会问自己：”Claude 缺了什么？”并尽量在下一次把这个缺口补上。</p>
+<p>以下是给终端版和桌面版、本地和云端的 10 条技巧。我会用这个 side project 作为例子，因为里面的一切都可以分享。我们团队每个人的工作流略有不同，请各取所需。</p>
+<h2 id="1-野心要大，把整个构建都要过来"><a href="#1-野心要大，把整个构建都要过来" class="headerlink" title="1. 野心要大，把整个构建都要过来"></a>1. 野心要大，把整个构建都要过来</h2><p>大多数人只向 Claude 要它实际能力的很小一部分。</p>
+<p>我以前写过关于对 agent 更有野心的文章。模型较弱的时候，我们学会了把工作拆成小块——这个习惯留下来了。Shred The Halls 有四个骑手、三种模式、三公里的山道。但我不想为此来回沟通 50 次，我会以这样一段话开场：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Build a 3D Christmas snowboarding game where I can ride as Clawd.</span><br><span class="line">Start on a sunny summit and finish in a village under the northern</span><br><span class="line">lights. Carving should feel fast and big jumps should feel huge. It</span><br><span class="line">has to work on my phone. Play it yourself, then cut me a trailer.</span><br><span class="line"></span><br><span class="line">Keep in mind that I need this to have an incredibly high bar for</span><br><span class="line">detail and quality. I want the sound effects and the music to be</span><br><span class="line">amazing.</span><br></pre></td></tr></table></figure>
+
+<p>注意：没有提到任何框架或物理引擎。</p>
+<p>提示词只描述”玩起来的感觉”，而感觉是许多小决策的集合。当你从最大的跳台飞出时，游戏会减速到大约一半、镜头拉远、音乐变闷。当你向 Claude 描述你的优先级时，它就能自己做这类决策。同样的技巧可以用在十年老代码库上：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Checkout feels slow on cheap Android phones. Find out why and get it</span><br><span class="line">under two seconds without changing the payments API. Send me a</span><br><span class="line">recording of before and after.</span><br></pre></td></tr></table></figure>
+
+<p>我喜欢要求”发一段录屏”，因为这逼着 Claude 去实际使用应用来录制。</p>
+<p>比如 Shred The Halls 的预告片用的就是游戏本身的物理和渲染器——所以不真的跳过那列火车，就录不出那个镜头。</p>
+<p>我也会尽量要求超出你认为可能的范围。做 Shred The Halls 时，我告诉 Claude：做完之后，把游戏再提升 5-10 倍。对你觉得”不错但还能更好”的东西试试这句：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">this page is fast, but I think there&#x27;s a 10x speedup we&#x27;ve missed. Go</span><br><span class="line">find it. Don&#x27;t change the core functionality of the app and show me</span><br><span class="line">the before/after timings</span><br></pre></td></tr></table></figure>
+
+<p>还写不出第一段话？让 Claude 采访你、把答案整理出来。你答不上来的问题，正是它动手之前值得梳理清楚的。</p>
+<p>注：真正好的游戏需要刻意设计——角色&#x2F;世界&#x2F;关卡设计，尤其当你希望它值得玩第二遍时。这里的思路与之兼容，只是取决于你愿意投入多少前期时间来改善结果。</p>
+<h2 id="2-跟一个-Claude-说话，让它去指挥其他-Claude"><a href="#2-跟一个-Claude-说话，让它去指挥其他-Claude" class="headerlink" title="2. 跟一个 Claude 说话，让它去指挥其他 Claude"></a>2. 跟一个 Claude 说话，让它去指挥其他 Claude</h2><p>构建更复杂的东西时，把它放进一个 Claude project（项目）。项目是一个带协调者（coordinator）的长运行会话。协调者把任务分发给线程，每条线程都是一个完整的 Claude Code 会话，默认跑在独立的云端机器上。它读取各线程的报告，随时响应你。</p>
+<p>这允许你更”chaotic”一点。举个例子：你可以把游戏跑几遍、发现问题（比如雪崩卡顿、极光太暗），然后决定修法（比如你想不想和自己的 ghost 比），把这些放进同一条提示词。之后发现烟花掉帧时，协调者会自己弄清楚该更新谁。</p>
+<p><img src="https://pbs.twimg.com/media/HZjB3hWasAApsHw.jpg" alt="项目界面"></p>
+<p>项目的 instructions 可以定义 Claude 什么时候该打断你：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">If it&#x27;s easy to undo, just make the call and let me know what it was.</span><br><span class="line">If you want to change the save format, or merge, ask me first and say what you&#x27;d pick. Anything touching the same files, like board physics, stays in the same thread. Commit and push as you go, and leave me a build I can try.</span><br></pre></td></tr></table></figure>
+
+<p>项目 available 于桌面、网页和移动端。在终端里，你可以让单个会话表现得相当像一个项目：”你是 orchestrator。把每个任务交给一个后台子代理，各自在自己的 git worktree 里，然后检查它们交回来的东西。”</p>
+<h2 id="3-把应用构建成-Claude-能用的样子"><a href="#3-把应用构建成-Claude-能用的样子" class="headerlink" title="3. 把应用构建成 Claude 能用的样子"></a>3. 把应用构建成 Claude 能用的样子</h2><p>如果这篇文章你只吸收一条技巧，吸收这条。Shred The Halls 有种子随机数、可单步的时钟、以及从对手骑手那里复制来的自动驾驶。这意味着 Claude 可以把任何骑手放在山上任何位置、暂停在任何一帧。</p>
+<p><img src="https://pbs.twimg.com/media/HZj8Ibfa4AAB3CC.jpg" alt="验证工具"></p>
+<p>它还能在不真正渲染任何东西的情况下”玩”，从而在 10 秒内完成 36 次运行——约一小时的滑雪量。这让它可以测试骑手×模式的每一种组合，三种玩法各有验证方式：</p>
+<p><img src="https://pbs.twimg.com/media/HZjB-_AbIAAAJRj.jpg" alt="测试矩阵"></p>
+<p>你的应用可能需要种子数据库、测试用户、以及链接到每个冷门状态的方式。在做下一个功能之前，让 Claude 把这些建好，这样之后所有会话都能受益。在桌面版上，Claude 可以在 Browser 面板里验证改动；在终端里试试 <code>/verify</code>。</p>
+<p>要固化”怎么启动你的应用”，创建一个叫 verify 的 skill，放进 <code>.claude/skills/</code>。对这个游戏来说就是：怎么启动、选哪个骑手、跳到 Santa’s Leap。Claude 知道在提交改动前使用 verify skill。</p>
+<p>一旦 Claude 能测量某些东西，你就可以给它一个目标：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/goal no rider can win the race by only holding the up arrow, and the</span><br><span class="line">autopilot still wins with all four. No edits to board handling or the test. Print the standings each round. Or stop after 25 turns.</span><br></pre></td></tr></table></figure>
+
+<p>设定目标后，第二个模型会在每轮结束时检查，目标未达成就把 Claude 打回去。那个模型只能看到对话内容，所以务必让 Claude 打印证据。你还需要定义”什么不能变”——因为最简单的漏洞是：把比赛改成赢不了。</p>
+<p>还有：别让 Claude 碰测试。如果一个改动可以修改评判它的检查，那这个检查就废了。</p>
+<p><img src="https://pbs.twimg.com/media/HZjCFFfboAATZND.jpg" alt="目标验证"></p>
+<h2 id="4-在工件（artifact）里做决策"><a href="#4-在工件（artifact）里做决策" class="headerlink" title="4. 在工件（artifact）里做决策"></a>4. 在工件（artifact）里做决策</h2><p>一份计划不会告诉我镜头该在 Clawd 身后 3.4 米还是 7 米。我在板上试一下只要五秒钟。</p>
+<p>所以每当出现审美类的问题，要一个 artifact——一个 Claude 从终端或桌面发布到私密链接的实时页面。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Make an artifact with three cameras for Aurora Woods. Add sliders</span><br><span class="line">for anything you had to guess, and a button that copies my choices</span><br><span class="line">as a prompt.</span><br></pre></td></tr></table></figure>
+
+<p>有些工件可以长期存在——你在构建过程中让 Claude 自动更新它们；有些则是一次性的，用来快速决策。</p>
+<p><img src="https://pbs.twimg.com/media/HZjCTU-asAAi8_r.jpg" alt="artifact 示例"></p>
+<p>我的同事 Felix Rieseberg 重新设计网站时，做了大约 25 个原型，又对喜欢的几个各要了 5 个变体。整个项目用了约 60 条线程，而大部分工作是在手机上完成的。</p>
+<p>你仍然必须自己玩。Claude 能告诉你”某个键能跑赢雪崩”，但那是不是太容易、还是恰好适合圣诞早晨的五岁小孩，得你来定。</p>
+<p>对全新的应用，要一个可以点击走过主要界面 UX 的页面，改到你喜欢为止，然后让 Claude 照着它构建真正的版本。</p>
+<h2 id="5-让子代理互相辩论"><a href="#5-让子代理互相辩论" class="headerlink" title="5. 让子代理互相辩论"></a>5. 让子代理互相辩论</h2><p>我不需要 agent 的组织架构图。Claude 能处理工作拆分，单个 agent 往往就足够把活干完。这篇文章的全部 playtest 是在一个没有子代理的会话里跑的。当你确实想用多个时，考虑给每个多少上下文：</p>
+<ul>
+<li><p><strong>如果是 side task，给它全部上下文。</strong> 终端里 <code>/subtask</code> 会启动一个了解你整个对话的子代理并返回结果。或者想试更陡的 halfpipe，用 <code>/fork</code> 把对话克隆到新会话。</p>
+</li>
+<li><p><strong>如果是 review，几乎什么都不给。</strong> 一个全新的子代理不知道你的代码为什么该这么写——所以把应用喂给它，让它去弄坏它。一个从没见过我构建对话的 Claude 发现：按 V 切换到 Wide 之后，暂停菜单仍显示”Chase camera”。<code>/code-review</code> 会在 diff 上做这件事。只是别让它无限进行下去——我们自己的某个 PR 一夜之间经历了五十多轮 review + fix，直到作者叫停。如果三轮之后它还在发现问题，停下来重新审视方法。</p>
+</li>
+<li><p><strong>如果是大扫除，只给它一片。</strong> “Use a workflow” 会让 Claude 写一个脚本来调度 agent，从而让山脚的村庄和山顶得到同样多的关注。（Pro 版在 <code>/config</code> 里打开 Dynamic workflows。）</p>
+</li>
+</ul>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Use a workflow to stress test all nine zones of the mountain: land</span><br><span class="line">upside down, hit rails sideways, pause in midair. Delegate each finding</span><br><span class="line">to a new agent that attempts to disprove it. Output only findings that</span><br><span class="line">can be reproduced.</span><br></pre></td></tr></table></figure>
+
+<p>最后两句要保留，否则你的下午会耗在一堆”看似合理”的 bug 报告验证上。</p>
+<p><img src="https://pbs.twimg.com/media/HZjCaPGa8AA5Q0P.png" alt="workflow 结果"></p>
+<h2 id="6-用-TLA-对准你的状态机"><a href="#6-用-TLA-对准你的状态机" class="headerlink" title="6. 用 TLA+ 对准你的状态机"></a>6. 用 TLA+ 对准你的状态机</h2><p>有些 bug 只在一种从没人试过的特定事件顺序下出现。</p>
+<p>用 TLA+，你定义系统的状态，模型检查器探索所有可能的顺序。我们大多数人没时间学 TLA+，但现在可以让 Claude 替你写。</p>
+<p>创造了 Claude Code 的 Boris Cherny 对 Claude Agent SDK 做过类似的事——用证明语言 Lean。几条简短提示词换来 16 个修 bug 的 PR。</p>
+<p>这篇文章里，Claude 用 TLA+ 检查了 Shred The Halls。它发现”完成一局”和”保存成绩”之间有个缺口，写了一个 18 行的模型、其中一条规则：完成的局总是计分。检查器用四步打破了这条规则。</p>
+<p><img src="https://pbs.twimg.com/media/HZjCfBtbAAAZuBa.png" alt="TLA+ 模型"></p>
+<p>玩家完成后，分数保存前有三秒的庆祝动画。如果在这期间暂停并按 Restart，分数就被删掉。在浏览器里，Claude 复现了它：以 496,682 分获胜，结果个人最佳记录变成零。</p>
+<p><img src="https://pbs.twimg.com/media/HZjCoDPaEAA-VSp.jpg" alt="bug 复现"></p>
+<p>一行就能修好。这个 bug 在 36 次测试运行中都没出现，因为自动驾驶从不会不耐烦。如果你写的是自动保存、重试或同步这类东西：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Model the sync logic in TLA+. State the invariants in English.</span><br><span class="line">Reproduce each counterexample in the actual implementation, and only then fix it.</span><br></pre></td></tr></table></figure>
+
+<p>顺序问题用 TLA+，对”对所有输入都成立”的性质用 Lean（比如连击倍数永不超过 10、退款永不超过扣款）。用任何一个，你测的都是代码的模型——所以它可能是错的。读规则、要求复现。</p>
+<p>不想碰 TLA+ 的话，property test 是让 agent 保持诚实的好办法。写一条你认为不可能失败的说法（”完成的局总是计分”），用 fast-check 或 Hypothesis 这类库生成上千个输入去证明它失败——包括暂停和重启。</p>
+<h2 id="7-合上笔记本"><a href="#7-合上笔记本" class="headerlink" title="7. 合上笔记本"></a>7. 合上笔记本</h2><p>Shred The Halls 的预告片是 17 个镜头、1,400 帧，一帧一帧画出来的。没人需要守在旁边看。这篇文章的所有 playtest 都跑在云端。</p>
+<p>云端会话的好处：你合上笔记本它还在跑，你可以从任何地方回复它。我很喜欢能出门在外、用手机继续推进游戏。趁你还能对已构建的东西做出反应时继续干；等你知道”完成”意味着什么了，就可以移交出去。</p>
+<p><img src="https://pbs.twimg.com/media/HZjCs86bUAAWlFm.jpg" alt="云端会话"></p>
+<p>如果你的电脑保持唤醒，本地开发也可以暂时走开。</p>
+<p><img src="https://pbs.twimg.com/media/HZjDAGXbYAACgaw.jpg" alt="保持唤醒"></p>
+<p><img src="https://pbs.twimg.com/media/HZjDFrsawAAjaSX.jpg" alt="手机远程"></p>
+<p>机器接上之后，同一个项目可以同时用两种环境。比如某个任务需要你的 VPN 或模拟器来验证触摸输入，你可以要求它的线程跑在你的机器上。</p>
+<p>走开之前，务必保护主分支、设好 auto mode。云端项目的线程不会应用你仓库的 hooks 或权限规则——所以把必要检查放进 CI，并最小化共享的 secret 数量。配置起点见 Claude Code best practices。</p>
+<p>本地会话还可以更进一步：给任何”无法挽回”的操作加 deny 规则，比如丢弃未提交的改动。Claude Code 会在 auto mode 之前先检查这些规则。</p>
+<h2 id="8-把本地会话当作收件箱"><a href="#8-把本地会话当作收件箱" class="headerlink" title="8. 把本地会话当作收件箱"></a>8. 把本地会话当作收件箱</h2><p>有时最好跑在本地。在我没有 GPU 的云端会话里，Shred The Halls 每帧渲染要一秒到三秒。截图够用，但它告诉我不了雪崩跑得顺不顺。</p>
+<p>终端里运行 <code>claude agents</code> 可以查看所有后台会话的列表；也可以直接输入一个任务启动新会话——它会先进一个新的 worktree 再动手。</p>
+<p><img src="https://pbs.twimg.com/media/HZjDKh-bIAAZAxM.png" alt="agents 列表"></p>
+<p>在桌面应用里，Claude 可以读取并给你的其他本地桌面会话发消息。你可以问其中一个：”我的哪些会话需要我？ghost rider 和配速改动快要冲突了吗？”然后 Option-click（Windows&#x2F;Linux 是 Alt-click）一个会话，在分屏视图中打开它。</p>
+<p><img src="https://pbs.twimg.com/media/HZjDZaPbsAAcD-w.jpg" alt="会话分屏"></p>
+<p>让本地体验更好的几个技巧：</p>
+<ul>
+<li><p>把开发用的 <code>.env</code> 文件列入 <code>.worktreeinclude</code>，这样新 worktree 创建时就有它。</p>
+</li>
+<li><p>让 Claude 给每个 worktree 分配自己的端口和数据库，防止一个会话乐滋滋地在另一个会话里验证雪崩。</p>
+</li>
+<li><p>如果你想让新 worktree 基于你未推送的 commit 而不是远端默认分支，把 <code>worktree.baseRef</code> 设为 “head”。</p>
+</li>
+<li><p>在你信任的仓库里，可以用 <code>/ship</code> 结束一个前台终端会话：Claude 会创建 PR、review、对抗 CI 失败和评论，直到可以合并。</p>
+</li>
+</ul>
+<p>我仍然希望由人来阅读或验证（通过 Claude 的证据）任何有风险的东西，以及任何会被其他代码效仿的模式。</p>
+<p><img src="https://pbs.twimg.com/media/HZjD1-aboAAFaJQ.jpg" alt="人工把关"></p>
+<h2 id="9-让它-compact"><a href="#9-让它-compact" class="headerlink" title="9. 让它 compact"></a>9. 让它 compact</h2><p>对话变长时，Claude 会用一个摘要替换它并继续工作。在当前的 1M token 模型上，这默认发生在约 40 万 token 处——我建议别去动它。</p>
+<p>摘要的问题是会丢掉一些细节——不过大多数情况下这没什么关系。所以问自己：一个新会话能否从磁盘上的内容恢复？我有一次意外测试了这一点：给 Shred The Halls 做 playtest 的那个会话拥有全部游戏文件、却没有我们的对话记录，它几分钟内就上路了。</p>
+<p>它无法恢复的是<strong>理由</strong>。游戏用 <code>clawdmus</code> 这个名字保存，没人记录过为什么。但如果你把它清理成与标题一致的名字，所有玩家的已解锁滑板就都没了。根目录的 CLAUDE.md 在每次 compact 后都会重新加载，所以我在那里面留一条笔记：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">On long tasks, keep a NOTES.md with the goal, what we decided and why, what didn&#x27;t work, and what&#x27;s next. Go read it after you compact.</span><br><span class="line">Don&#x27;t rename the clawdmus save key. Existing saves depend on it.</span><br></pre></td></tr></table></figure>
+
+<p>这些笔记在你转到云端时、以及周一回来时都会帮到你。如果想从根上避免一团糟：用 <code>/btw</code> 处理 side 问题，用 <code>/rewind</code> 撤销一次偏航而不是跟它争论。你也可以告诉 Claude 接下来打算做什么：<code>/compact keep the carving and camera decisions, the trailer is next.</code></p>
+<p>有时偏航太长、撤不回来了。那我就把构建扔掉：让 Claude 写下你学到的东西，用一个更好的第一段话开新会话。</p>
+<h2 id="10-让-Claude-构建你的配置"><a href="#10-让-Claude-构建你的配置" class="headerlink" title="10. 让 Claude 构建你的配置"></a>10. 让 Claude 构建你的配置</h2><p>当你发现自己在希望 Claude Code 能做某件额外的事时，描述它、要一个 mod。Mod 在终端和桌面版都有效。</p>
+<p>比如我让 Claude 做了 Blast Radius（暂停危险命令并展示它会改什么），以及 Token Weather（我的上下文窗口天气预报）。（是的，我知道我刚说过”让它 compact”。我只是喜欢在上山之前知道天气。）</p>
+<p><img src="https://pbs.twimg.com/media/HZjD-kqbIAArMm2.png" alt="mods"></p>
+<p>同一件事做多了，就自动化。同一个问题纠正过两次？写一条 lint 规则。bug 溜过去了？问哪个检查本该拦住它，然后让 Claude 把修复和那个检查一起加上。你在反复发同一条提示词？用定时任务——你连第一条提示词都不用发了。这是给 Shred The Halls 的 ski patrol（巡逻队）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">/schedule every night, ride Shred The Halls with every rider in every</span><br><span class="line">mode. If anyone gets stuck or a high score doesn&#x27;t save, open a PR</span><br><span class="line">with a repro and a fix. Otherwise stop.</span><br></pre></td></tr></table></figure>
+
+<p>Claude 不会把每个修复都做对。如果早上醒来看到一个你不会合并的 PR，把 Claude 缺的东西加进上面那条提示词——这样第二天晚上它就知道。新模型发布时，跑 <code>/doctor prompt-audit</code> 找出配置里可以删掉的旧指令。</p>
+<h2 id="今晚就试试"><a href="#今晚就试试" class="headerlink" title="今晚就试试"></a>今晚就试试</h2><p>野心要大！选那个你一直拖延的、更大的任务。</p>
+<p>给它一段话长的说明，要一个演示视频，然后去睡觉。早上弄清楚你想发的第二条消息是什么，并问 Claude：它本来需要什么才能自己走到那一步？</p>
+<p><img src="https://pbs.twimg.com/media/HZkA0z4asAAdSbK.png" alt="今晚就试"></p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/15/2026-12-15-%E8%AF%91--%E7%94%A8AI%E8%B5%9A%E9%92%B1%E7%9A%8410%E7%A7%8D%E6%9C%80%E4%BD%B3%E6%96%B9%E5%BC%8F/" rel="prev" title="[译] 用 AI 赚钱的 10 种最佳方式">
+      <i class="fa fa-chevron-left"></i> [译] 用 AI 赚钱的 10 种最佳方式
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E9%87%8E%E5%BF%83%E8%A6%81%E5%A4%A7%EF%BC%8C%E6%8A%8A%E6%95%B4%E4%B8%AA%E6%9E%84%E5%BB%BA%E9%83%BD%E8%A6%81%E8%BF%87%E6%9D%A5"><span class="nav-number">1.</span> <span class="nav-text">1. 野心要大，把整个构建都要过来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E8%B7%9F%E4%B8%80%E4%B8%AA-Claude-%E8%AF%B4%E8%AF%9D%EF%BC%8C%E8%AE%A9%E5%AE%83%E5%8E%BB%E6%8C%87%E6%8C%A5%E5%85%B6%E4%BB%96-Claude"><span class="nav-number">2.</span> <span class="nav-text">2. 跟一个 Claude 说话，让它去指挥其他 Claude</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%8A%8A%E5%BA%94%E7%94%A8%E6%9E%84%E5%BB%BA%E6%88%90-Claude-%E8%83%BD%E7%94%A8%E7%9A%84%E6%A0%B7%E5%AD%90"><span class="nav-number">3.</span> <span class="nav-text">3. 把应用构建成 Claude 能用的样子</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E5%9C%A8%E5%B7%A5%E4%BB%B6%EF%BC%88artifact%EF%BC%89%E9%87%8C%E5%81%9A%E5%86%B3%E7%AD%96"><span class="nav-number">4.</span> <span class="nav-text">4. 在工件（artifact）里做决策</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E8%AE%A9%E5%AD%90%E4%BB%A3%E7%90%86%E4%BA%92%E7%9B%B8%E8%BE%A9%E8%AE%BA"><span class="nav-number">5.</span> <span class="nav-text">5. 让子代理互相辩论</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E7%94%A8-TLA-%E5%AF%B9%E5%87%86%E4%BD%A0%E7%9A%84%E7%8A%B6%E6%80%81%E6%9C%BA"><span class="nav-number">6.</span> <span class="nav-text">6. 用 TLA+ 对准你的状态机</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#7-%E5%90%88%E4%B8%8A%E7%AC%94%E8%AE%B0%E6%9C%AC"><span class="nav-number">7.</span> <span class="nav-text">7. 合上笔记本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#8-%E6%8A%8A%E6%9C%AC%E5%9C%B0%E4%BC%9A%E8%AF%9D%E5%BD%93%E4%BD%9C%E6%94%B6%E4%BB%B6%E7%AE%B1"><span class="nav-number">8.</span> <span class="nav-text">8. 把本地会话当作收件箱</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#9-%E8%AE%A9%E5%AE%83-compact"><span class="nav-number">9.</span> <span class="nav-text">9. 让它 compact</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#10-%E8%AE%A9-Claude-%E6%9E%84%E5%BB%BA%E4%BD%A0%E7%9A%84%E9%85%8D%E7%BD%AE"><span class="nav-number">10.</span> <span class="nav-text">10. 让 Claude 构建你的配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8A%E6%99%9A%E5%B0%B1%E8%AF%95%E8%AF%95"><span class="nav-number">11.</span> <span class="nav-text">今晚就试试</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">bosh</p>
+  <div class="site-description" itemprop="description">分析 实践 成长</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">13</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">bosh</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
