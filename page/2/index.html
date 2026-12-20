@@ -148,6 +148,125 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://isbosh.com/2022/01/01/2022-01-01-%E5%88%9B%E5%BB%BA%E8%AE%A2%E5%8D%95%E4%B8%9A%E5%8A%A1%E5%86%85%E5%AE%B9/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="bosh">
+      <meta itemprop="description" content="分析 实践 成长">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="isbosh">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2022/01/01/2022-01-01-%E5%88%9B%E5%BB%BA%E8%AE%A2%E5%8D%95%E4%B8%9A%E5%8A%A1%E5%86%85%E5%AE%B9/" class="post-title-link" itemprop="url">创建订单业务内容</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2022-01-01 00:00:00" itemprop="dateCreated datePublished" datetime="2022-01-01T00:00:00+08:00">2022-01-01</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-12 16:48:28" itemprop="dateModified" datetime="2026-12-12T16:48:28+08:00">2026-12-12</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <span id="more"></span>
+
+<p>创建订单业务内容</p>
+<pre><code>  二月 17, 2022
+
+产品
+</code></pre>
+<p>订单中台订单创建业务全流程</p>
+<p>参数处理<br> 设置订单类型、订单Source、订单商品类型<br>     可扩展 方法 ：<br> 放参数到上下文<br>     可扩展 方法 ：</p>
+<p>数据准备 预制信息</p>
+<ol>
+<li>是否需要查询会员信息 </li>
+<li>是否多门店 </li>
+<li>查询商品模式（搜索 还是 商品中心）</li>
+</ol>
+<p> 连锁数据 门店数据 用户数据 门店商品数据 门店促销信息 门店优惠券信息 用户配送信息 库存信息 支付信息 收银信息 订单信息 扩展字段</p>
+<p>数据校验</p>
+<p>通用校验<br> 校验ID<br> 可扩展 方法 ：</p>
+<p> 校验门店<br> 可扩展 方法 ：</p>
+<p> 校验商品信息<br> 可扩展 方法 ：</p>
+<p> 校验活动信息<br> 可扩展 方法 ：</p>
+<p> 校验支付金额<br> <em>总金额+运费-促销折扣-优惠券折扣-其他抵扣 ？&#x3D; 前端传递支付金额</em></p>
+<ol>
+<li>计算运费<br> 可扩展 方法 ：</li>
+<li>计算商品总金额<br> 可扩展 方法 ：</li>
+<li>计算促销折扣<br> 可扩展 方法 ：</li>
+<li>计算优惠券折扣<br> 可扩展 方法 ：</li>
+<li>计算其他抵扣金额<br> 可扩展 方法 ：</li>
+</ol>
+<p>自定义校验<br> 可扩展 方法 ：</p>
+<p>开启手工事务 下单后5分钟检查下单失败且资源占用情况</p>
+<p>提交异步处理 需要异步查询、处理的</p>
+<p>锁定资源 锁定库存<br>   可扩展 方法 ：锁定优惠券   可扩展 方法 ：锁定自定义资源   可扩展 方法 ：</p>
+<p>数据组装&#x2F;存储 组装OrderBase<br>   可扩展 方法 ：组装OrderDetail   可扩展 方法 ：组装拓展信息   可扩展 方法 ：入库-主&#x2F;详   可扩展 方法 ：入库-扩展</p>
+<p>处理异步结果 可扩展 方法 ：</p>
+<p>数据分发应用活动清空购物车添加支付超时任务库存释放任务通知记录促销处理前置支付</p>
+<p>积分支付  默认已实现<br> 可扩展方法 ：</p>
+<p>储值卡支付 可扩展 方法 ：</p>
+<p>线下支付 可扩展 方法 ：</p>
+<p>0元支付</p>
+<p>自定义支付 可扩展 方法 ：</p>
+<p>  发送创建事件  自定义事件</p>
+<p>异常处理记录异常<br>解锁库存<br>解锁优惠券<br>解除手工事务<br>解锁自定义资源</p>
+<pre><code>产品
+</code></pre>
+<p>  产品订单</p>
+<pre><code>  Please enable JavaScript to view the comments powered by Disqus.
+
+  上一篇
+
+      (no title)
+
+  下一篇
+  项目汇报总结经验汇总
+</code></pre>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
     <link itemprop="mainEntityOfPage" href="https://isbosh.com/2022/01/01/2022-01-01-isbosh/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -639,7 +758,7 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">15</span>
+          <span class="site-state-item-count">16</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
@@ -648,7 +767,7 @@
         <span class="site-state-item-name">分类</span>
       </div>
       <div class="site-state-item site-state-tags">
-        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-count">14</span>
         <span class="site-state-item-name">标签</span>
       </div>
   </nav>
