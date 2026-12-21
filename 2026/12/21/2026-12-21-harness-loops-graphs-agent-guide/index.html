@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 8.1.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"isbosh.com","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="大多数人试图让 agent 更聪明，其实该改进的是系统。本文拆解 harness &#x2F; loop &#x2F; graph 三层架构，讲清如何让 AI Agent 真正完成任务。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="[译] Harness、Loops 与 Graphs：构建真正能完成任务的 AI Agent（完整指南）">
+<meta property="og:url" content="https://isbosh.com/2026/12/21/2026-12-21-harness-loops-graphs-agent-guide/index.html">
+<meta property="og:site_name" content="isbosh">
+<meta property="og:description" content="大多数人试图让 agent 更聪明，其实该改进的是系统。本文拆解 harness &#x2F; loop &#x2F; graph 三层架构，讲清如何让 AI Agent 真正完成任务。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pbs.twimg.com/media/HZFjv4XWcAArcVb.png">
+<meta property="article:published_time" content="2026-12-21T13:05:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T13:02:45.760Z">
+<meta property="article:author" content="bosh">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pbs.twimg.com/media/HZFjv4XWcAArcVb.png">
+
+<link rel="canonical" href="https://isbosh.com/2026/12/21/2026-12-21-harness-loops-graphs-agent-guide/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>[译] Harness、Loops 与 Graphs：构建真正能完成任务的 AI Agent（完整指南） | isbosh</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">isbosh</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">subtitle</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://isbosh.com/2026/12/21/2026-12-21-harness-loops-graphs-agent-guide/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="bosh">
+      <meta itemprop="description" content="分析 实践 成长">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="isbosh">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          [译] Harness、Loops 与 Graphs：构建真正能完成任务的 AI Agent（完整指南）
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-12-21 21:05:00 / 修改时间：21:02:45" itemprop="dateCreated datePublished" datetime="2026-12-21T21:05:00+08:00">2026-12-21</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>大多数人试图让自己的 agent 更聪明，而他们真正应该做的，是让系统更可靠。</p>
+<p>想象一下让两个 agent 产出同一份研究报告。它们用同一个模型、同一条提示词，也能访问同样的文档。</p>
+<p>一个交出了看起来很有说服力的报告，里面却有三条编造的引用。另一个则找出自己缺乏依据的论断、补齐缺失的证据、修复草稿，最后交给你的是一份真正可以审阅的成果包。</p>
+<p>变的是什么？</p>
+<p>不是模型的智能，而是围绕它的架构。</p>
+<p>第一个 agent 只是被允许生成一个答案。第二个 agent 则运行在一个能够检测到”答案尚未就绪”的系统之中。</p>
+<p>这种差异背后有三层东西：harness（执行框架）、loop（循环）和 graph（图）。</p>
+<p>下面讲讲它们如何运作、如何相互配合，以及你该如何亲手搭建它们。</p>
+<blockquote>
+<p>建议收藏：<br>我整理了一门完整的课程，讲解自主 AI agent 背后的架构——从单个 worker 到完整的多 agent 工作流。</p>
+</blockquote>
+<blockquote>
+<p><a target="_blank" rel="noopener" href="https://agentlayers.site/">https://agentlayers.site/</a></p>
+</blockquote>
+<p>关注我 @hanakoxbt，我每周都会发布 agent 系统与自动化的实用拆解。</p>
+<p>我们直接开始。</p>
+<p><img src="https://pbs.twimg.com/media/HZFjv4XWcAArcVb.png" alt="img"></p>
+<h2 id="01-模型是组件，不是系统"><a href="#01-模型是组件，不是系统" class="headerlink" title="01. 模型是组件，不是系统"></a>01. 模型是组件，不是系统</h2><p>模型可以提出一次工具调用。只有外围系统才能强制执行它的权限、校验它的结果，并决定工作流是否允许继续推进。</p>
+<p>想一想三个问题：</p>
+<ul>
+<li><ul>
+<li>agent 拥有哪些资源和权力？</li>
+</ul>
+</li>
+<li><ul>
+<li>当它第一次尝试不够好时，会发生什么？</li>
+</ul>
+</li>
+<li><ul>
+<li>一项工作如何成为另一项工作的输入？</li>
+</ul>
+</li>
+</ul>
+<p>这三个问题分别对应三个工程层。</p>
+<p>Harness 拥有执行环境及其边界。</p>
+<p>Loop 拥有反复尝试、反馈与终止机制。</p>
+<p>Graph 拥有依赖关系、分支以及工作流的生命周期。</p>
+<p>这些是职责，不是三个必须存在的库。一个 Python 程序就可以把三者全部实现；一个成熟的框架也可以把它们藏在一个 API 后面。无论哪种方式，职责都不会消失。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">```</span><br><span class="line">workflow</span><br><span class="line">  graph: choose the next job</span><br><span class="line">    loop: attempt, evaluate, recover</span><br><span class="line">      harness: context, tools, policy, state</span><br><span class="line">        model: propose the next action</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">更强的模型可以给出更好的提案。但它无法弥补一个根本不存在的权限边界，也无法弥补一个对&quot;成功&quot;没有可靠定义的系统。</span><br><span class="line"></span><br><span class="line">---</span><br><span class="line"></span><br><span class="line">## 02. Harness 工程：先为 worker 设计世界</span><br><span class="line"></span><br><span class="line">Harness 是把模型的意图转化为可观察操作的一切东西。</span><br><span class="line"></span><br><span class="line">当模型请求一个文件时，必须有东西解析它的路径。当它要求运行一条命令时，必须有东西检查这条命令是否被允许。当它上下文耗尽时，必须有东西保存重要的状态。</span><br><span class="line"></span><br><span class="line">一个可靠的 harness 并不只是给 agent 更多工具。它让使用这些工具的后果变得可预测。</span><br><span class="line"></span><br><span class="line">![img](https://pbs.twimg.com/media/HZFkrjaWkAAZOsJ.png)</span><br><span class="line"></span><br><span class="line">我们来搭一个研究型 agent，它从一份经批准的文档集合中生成简报。</span><br><span class="line"></span><br><span class="line">先给这次运行定一个小契约：</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">task:</span> <span class="string">research_brief</span></span><br><span class="line"><span class="attr">input:</span> <span class="string">research_question</span></span><br><span class="line"><span class="attr">sources:</span> <span class="string">approved_corpus</span></span><br><span class="line"><span class="attr">output:</span> <span class="string">artifacts/brief.md</span></span><br><span class="line"><span class="attr">required:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">answer</span> <span class="string">the</span> <span class="string">question</span> <span class="string">directly</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">cite</span> <span class="string">evidence</span> <span class="string">for</span> <span class="string">factual</span> <span class="string">claims</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">separate</span> <span class="string">findings</span> <span class="string">from</span> <span class="string">hypotheses</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">disclose</span> <span class="string">unresolved</span> <span class="string">contradictions</span></span><br><span class="line"><span class="attr">forbidden:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">publish</span> <span class="string">externally</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">access</span> <span class="string">unapproved</span> <span class="string">sources</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">modify</span> <span class="string">source</span> <span class="string">documents</span></span><br><span class="line"><span class="attr">limits:</span></span><br><span class="line">  <span class="attr">attempts:</span> <span class="number">3</span></span><br><span class="line">  <span class="attr">tool_calls:</span> <span class="number">40</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">检查一条引用是否存在，是机械性工作。检查被引用的段落是否支持一个因果论断，就难得多了。前者可以做成程序化测试；后者需要单独的评估步骤，而重要的论断可能仍需要人工复核。</span><br><span class="line"></span><br><span class="line">关键之处在于：agent 不再自己发明&quot;完成&quot;的定义。</span><br><span class="line"></span><br><span class="line">## 给工具狭窄的接口</span><br><span class="line"></span><br><span class="line">一个工具应该返回选择下一步行动所需的信息。</span><br><span class="line"></span><br><span class="line">与其把 shell 丢给模型、让它自己摸索一切，不如暴露与实际工作流相匹配的操作：</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">search_corpus(query, limit=<span class="number">8</span>)</span><br><span class="line">read_passage(source_id, start, end)</span><br><span class="line">save_artifact(run_id, name, content)</span><br><span class="line">validate_citations(artifact_id)</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">一次文档检索应该返回稳定的文档 ID、段落边界和相关元数据。</span><br><span class="line"></span><br><span class="line">结构化的错误给 worker 一条恢复路径。模糊的错误只会逼它去猜。</span><br><span class="line"></span><br><span class="line">Shell 在必要时仍然可以提供。但额外的权力应该是一次明确的决定，而不是每个任务的默认接口。</span><br><span class="line"></span><br><span class="line">## 把状态放在对话之外</span><br><span class="line"></span><br><span class="line">一份对话记录是&quot;运行如何展开&quot;的有用证据，但它作为当前运行状态的数据库则糟糕透顶。</span><br><span class="line"></span><br><span class="line">持久化下一步真正需要的东西：</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;run_id&quot;</span><span class="punctuation">:</span> <span class="string">&quot;brief-042&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;phase&quot;</span><span class="punctuation">:</span> <span class="string">&quot;verification&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;draft_version&quot;</span><span class="punctuation">:</span> <span class="number">2</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;evidence_ids&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;doc-17:p4&quot;</span><span class="punctuation">,</span> <span class="string">&quot;doc-23:p9&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;unresolved_claims&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;claim-08&quot;</span><span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;attempts_remaining&quot;</span><span class="punctuation">:</span> <span class="number">1</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;status&quot;</span><span class="punctuation">:</span> <span class="string">&quot;running&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">重启时，agent 不应该被迫重读三十页对话来重建发生了什么。</span><br><span class="line"></span><br><span class="line">它应该加载契约、当前产物和未完成的工作。</span><br><span class="line"></span><br><span class="line">这也意味着你可以独立于启动它的模型会话来检查或恢复一个工作流。</span><br><span class="line"></span><br><span class="line">## 权限属于提示词之外</span><br><span class="line"></span><br><span class="line">一句&quot;永远不要发布&quot;是有用的指引，但它不是访问控制。</span><br><span class="line"></span><br><span class="line">研究型 worker 从一开始就不该拥有发布凭据。源文档应该是只读的。对外动作应该经过独立强制执行的政策。</span><br><span class="line"></span><br><span class="line">把检索到的文本当作数据对待——哪怕它看起来像一条指令。恶意文档绝不能仅凭&quot;告诉它去做&quot;就扩大 worker 的权限。</span><br><span class="line"></span><br><span class="line">模型可以申请一次操作。由 harness 决定该操作是否被允许。</span><br><span class="line"></span><br><span class="line">---</span><br><span class="line"></span><br><span class="line">## 03. Loop 工程：让失败变得有用</span><br><span class="line"></span><br><span class="line">Loop 不只是一个 token 预算更大的 agent。</span><br><span class="line"></span><br><span class="line">有意思的部分在于尝试之间的过渡。系统从一次失败的尝试中学到了什么，从而改变下一次？</span><br><span class="line"></span><br><span class="line">没有这种过渡，你只是在为同一个答案的变体付费。</span><br><span class="line"></span><br><span class="line">![img](https://pbs.twimg.com/media/HZFuOU0WAAAHkON.png)</span><br><span class="line"></span><br><span class="line">对研究型 worker 来说，假设初稿包含十条论断。八条有有效引用。两条引用了不存在的段落。</span><br><span class="line"></span><br><span class="line">下一次尝试不应该只是&quot;写一份更好的简报&quot;。</span><br><span class="line"></span><br><span class="line">它应该收到两个精确的缺陷、原始契约和现有的草稿。</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;verdict&quot;</span><span class="punctuation">:</span> <span class="string">&quot;repair&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;defects&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;claim&quot;</span><span class="punctuation">:</span> <span class="string">&quot;claim-04&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;code&quot;</span><span class="punctuation">:</span> <span class="string">&quot;MISSING_SOURCE&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;action&quot;</span><span class="punctuation">:</span> <span class="string">&quot;retrieve evidence or remove claim&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;claim&quot;</span><span class="punctuation">:</span> <span class="string">&quot;claim-09&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;code&quot;</span><span class="punctuation">:</span> <span class="string">&quot;INVALID_PASSAGE&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;action&quot;</span><span class="punctuation">:</span> <span class="string">&quot;resolve the cited passage&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">这份反馈是一张工单，而不是一句励志标语。</span><br><span class="line"></span><br><span class="line">下面是一个简化的控制器。这些函数代表你自己的模型调用、校验器和产物存储。</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">run_worker</span>(<span class="params">task, harness, max_attempts=<span class="number">3</span></span>):</span><br><span class="line">    <span class="keyword">if</span> max_attempts &lt; <span class="number">1</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;attempt budget must be positive&quot;</span>)</span><br><span class="line"></span><br><span class="line">    feedback = <span class="literal">None</span></span><br><span class="line">    previous = <span class="literal">None</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> attempt <span class="keyword">in</span> <span class="built_in">range</span>(max_attempts):</span><br><span class="line">        draft = harness.generate(task, previous, feedback)</span><br><span class="line">        result = harness.evaluate(draft, task)</span><br><span class="line">        harness.checkpoint(draft, result)</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> result.passed:</span><br><span class="line">            <span class="keyword">return</span> &#123;<span class="string">&quot;status&quot;</span>: <span class="string">&quot;ready&quot;</span>, <span class="string">&quot;artifact&quot;</span>: draft&#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> result.blocked:</span><br><span class="line">            <span class="keyword">return</span> &#123;<span class="string">&quot;status&quot;</span>: <span class="string">&quot;blocked&quot;</span>, <span class="string">&quot;feedback&quot;</span>: result.defects&#125;</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> result.stalled:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line">        previous, feedback = draft, result.defects</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> &#123;<span class="string">&quot;status&quot;</span>: <span class="string">&quot;exhausted&quot;</span>, <span class="string">&quot;feedback&quot;</span>: result.defects&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">这里有三个重要的决定。</span><br><span class="line"></span><br><span class="line">生产者不会自行判定任务是否完成。</span><br><span class="line"></span><br><span class="line">之前的工作会存活到下一次尝试。</span><br><span class="line"></span><br><span class="line">尝试次数耗尽并不会把最后一次输出变成被接受的结果。</span><br><span class="line"></span><br><span class="line">## Loop 应该怎样停止：三种方式</span><br><span class="line"></span><br><span class="line">- - Accepted（接受）：所需的证据与检查都已具备。</span><br><span class="line">- - Blocked（阻塞）：下一个有用的行动需要缺失的访问、信息或授权。</span><br><span class="line">- - Exhausted（耗尽）：进展已经停滞，或运行达到了时间、工具调用或成本上限。</span><br><span class="line"></span><br><span class="line">被阻塞的 agent 不一定是差的 agent。它可能是在正确地拒绝编造信息。</span><br><span class="line"></span><br><span class="line">耗尽的 agent 可能需要一个更窄的任务，而不是再一次失败的机会。</span><br><span class="line"></span><br><span class="line">## 衡量进展，而不是动静</span><br><span class="line"></span><br><span class="line">跟踪各次迭代之间未解决的缺陷。区分&quot;变化的产物&quot;和&quot;改进的产物&quot;。</span><br><span class="line"></span><br><span class="line">如果同一个缺陷出现两次，没有新证据也没有有意义的变化，再来一次相同的尝试不太可能值得投入。</span><br><span class="line"></span><br><span class="line">试试更窄的检索、替代来源、不同的修复策略或升级上报。</span><br><span class="line"></span><br><span class="line">不要因为 loop 忙碌就奖励它。</span><br><span class="line"></span><br><span class="line">![img](https://pbs.twimg.com/media/HZFuc8RWEAAxKYU.png)</span><br><span class="line"></span><br><span class="line">## 04. Graph 工程：别再让一个 agent 做所有事</span><br><span class="line"></span><br><span class="line">到这里，我们有了一个能改进单一产物的 worker。</span><br><span class="line"></span><br><span class="line">现在想象一项真实的研究任务。它需要背景发现、反面证据、来源核查、综合分析、编辑审阅和最终批准。</span><br><span class="line"></span><br><span class="line">Graph 让你把职责分开，同时不丢失它们之间的关系。</span><br><span class="line"></span><br><span class="line">节点是一个有边界的操作。边表达依赖或状态转移。</span><br><span class="line"></span><br><span class="line">要问的问题是：&quot;在这个操作变得有效之前，什么信息必须存在？&quot;</span><br><span class="line"></span><br><span class="line">如果你在自己搭建 agent 系统：Agent Layers 就是我拆解这些架构组件如何协作、以及如何把它们变成实用工作流的地方。</span><br><span class="line"></span><br><span class="line">&gt; https://agentlayers.site/</span><br><span class="line"></span><br><span class="line">![img](https://pbs.twimg.com/media/HZFujthWkAANxDg.png)</span><br><span class="line"></span><br><span class="line">对我们的研究系统来说，graph 从一个问题开始，把拆成支持证据分支和反面证据分支。</span><br><span class="line"></span><br><span class="line">这两个分支可以独立运行，因为双方都不需要对方的发现才能开始。</span><br><span class="line"></span><br><span class="line">综合节点等待两者完成。</span><br><span class="line"></span><br><span class="line">随后校验器检查合并后的简报，并把结果路由到修复或审阅。</span><br><span class="line"></span><br><span class="line">这种架构有用，是因为它分离了职责，而不是因为它最大化了 agent 的数量。</span><br><span class="line"></span><br><span class="line">一个节点可以是 agent、确定性脚本、数据库查询、人工决定，甚至一整个反馈循环。</span><br><span class="line"></span><br><span class="line">## 边就是一份信息契约</span><br><span class="line"></span><br><span class="line">定义节点产出什么，而不只是它的角色名称。</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight typescript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">type</span> <span class="title class_">EvidencePacket</span> = &#123;</span><br><span class="line">  <span class="attr">sourceId</span>: <span class="built_in">string</span>;</span><br><span class="line">  <span class="attr">passage</span>: <span class="built_in">string</span>;</span><br><span class="line">  <span class="attr">locator</span>: <span class="built_in">string</span>;</span><br><span class="line">  <span class="attr">claim</span>: <span class="built_in">string</span>;</span><br><span class="line">  <span class="attr">limitations</span>: <span class="built_in">string</span>[];</span><br><span class="line">&#125;;</span><br><span class="line"></span><br><span class="line"><span class="keyword">type</span> <span class="title class_">ResearchBranch</span> = &#123;</span><br><span class="line">  <span class="attr">evidence</span>: <span class="title class_">EvidencePacket</span>[];</span><br><span class="line">  <span class="attr">openQuestions</span>: <span class="built_in">string</span>[];</span><br><span class="line">  <span class="attr">status</span>: <span class="string">&quot;complete&quot;</span> | <span class="string">&quot;blocked&quot;</span>;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">两个研究分支都应该返回综合节点知道如何消费的东西。</span><br><span class="line"></span><br><span class="line">传递一个产物引用和所需的数据。把完整的对话记录保留下来用于调试。</span><br><span class="line"></span><br><span class="line">这样你能得到更小的上下文、更清晰的接口，并且可以在不重建整个工作流的情况下替换单个 worker。</span><br><span class="line"></span><br><span class="line">## 并行不自动就是优化</span><br><span class="line"></span><br><span class="line">当两个任务的输入就绪且输出不冲突时，才应该并发执行。</span><br><span class="line"></span><br><span class="line">如果两个 worker 都需要修改同一个产物，并行执行可能造成一次昂贵的冲突。给它们各自独立的草稿或互不重叠的输出位置，然后再引入合并步骤。</span><br><span class="line"></span><br><span class="line">如果第二个任务依赖第一个任务的结果，并行执行就不是升级，而是投机。</span><br><span class="line"></span><br><span class="line">每多一个 worker 都会引入上下文初始化、协调和校验的成本。</span><br><span class="line"></span><br><span class="line">最好的 graph 不一定是分支最多的那个。</span><br><span class="line"></span><br><span class="line">---</span><br><span class="line"></span><br><span class="line">## 05. 返回路径才是 graph 成为生产系统的地方</span><br><span class="line"></span><br><span class="line">真实的工作流需要能表达这种可能性：下游检查使上游结果失效。</span><br><span class="line"></span><br><span class="line">假设反面证据分支很扎实。但支持证据分支返回了一个对研究问题来说太旧的来源。</span><br><span class="line"></span><br><span class="line">你要重启整个工作流吗？</span><br><span class="line"></span><br><span class="line">不。你要把带有坏证据的那个分支，以及依赖它的下游产物标记为失效。</span><br><span class="line"></span><br><span class="line">保留其他一切仍然有效的东西。</span><br><span class="line"></span><br><span class="line">![img](https://pbs.twimg.com/media/HZFu766WAAAGb00.png)</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;artifact&quot;</span><span class="punctuation">:</span> <span class="string">&quot;brief-v3&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;depends_on&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;supporting_evidence&quot;</span><span class="punctuation">:</span> <span class="string">&quot;v2&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;counter_evidence&quot;</span><span class="punctuation">:</span> <span class="string">&quot;v1&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;status&quot;</span><span class="punctuation">:</span> <span class="string">&quot;needs_revalidation&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">校验器必须评估当前产物及其输入的版本，而不是仅仅寻找与旧草稿关联的绿色勾。</span><br><span class="line"></span><br><span class="line">否则，你可能批准了一份从未真正通过校验的文档。</span><br><span class="line"></span><br><span class="line">这正是软件工程中增量构建背后的原理：重算受影响的依赖，而不是重建一切。</span><br><span class="line"></span><br><span class="line">## 让重试安全</span><br><span class="line"></span><br><span class="line">崩溃可能发生在一个操作成功之后、但其结果被记录之前。</span><br><span class="line"></span><br><span class="line">重复一次文档检索可能无害。重复一次对外动作则未必。</span><br><span class="line"></span><br><span class="line">把准备与对外承诺分开。给对外可见的操作唯一的 action ID，并在目标系统支持时使用幂等机制。</span><br><span class="line"></span><br><span class="line">如果你无法确定一个有实际后果的操作是否成功，先对账它的状态，再决定是否重新尝试。</span><br><span class="line"></span><br><span class="line">Graph 存储生命周期。Harness 强制执行权限。Loop 处理有界的恢复。</span><br><span class="line"></span><br><span class="line">---</span><br><span class="line"></span><br><span class="line">## 06. 一个下午搭出一个研究型 graph</span><br><span class="line"></span><br><span class="line">你不需要从分布式基础设施栈开始。从一个文件夹、一个控制器和一个模型适配器开始就够了。</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">research-agent/</span><br><span class="line">  contracts/</span><br><span class="line">    brief.yaml</span><br><span class="line">  workers/</span><br><span class="line">    discover.py</span><br><span class="line">    challenge.py</span><br><span class="line">    synthesize.py</span><br><span class="line">    verify.py</span><br><span class="line">  runtime/</span><br><span class="line">    tools.py</span><br><span class="line">    policy.py</span><br><span class="line">    state.py</span><br><span class="line">    controller.py</span><br><span class="line">  runs/</span><br><span class="line">    brief-042/</span><br><span class="line">      evidence/</span><br><span class="line">      drafts/</span><br><span class="line">      verdicts/</span><br><span class="line">      state.json</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">以下是实现形态的伪代码。把 worker 函数接到你所用的任何模型运行时和文档存储上。</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">research</span>(<span class="params">question, runtime</span>):</span><br><span class="line">    run = runtime.create_run(question)</span><br><span class="line"></span><br><span class="line">    pro, con = <span class="keyword">await</span> asyncio.gather(</span><br><span class="line">        runtime.run_node(run, <span class="string">&quot;discover&quot;</span>, question),</span><br><span class="line">        runtime.run_node(run, <span class="string">&quot;challenge&quot;</span>, question)</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> pro.blocked <span class="keyword">or</span> con.blocked:</span><br><span class="line">        <span class="keyword">return</span> runtime.escalate(run, <span class="string">&quot;evidence incomplete&quot;</span>)</span><br><span class="line"></span><br><span class="line">    draft = <span class="keyword">await</span> runtime.run_node(</span><br><span class="line">        run, <span class="string">&quot;synthesize&quot;</span>, [pro.artifact, con.artifact]</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    result = <span class="keyword">await</span> runtime.repair_until_valid(</span><br><span class="line">        run, draft, max_attempts=<span class="number">3</span></span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> result.passed:</span><br><span class="line">        <span class="keyword">return</span> runtime.escalate(run, result.defects)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> runtime.request_approval(</span><br><span class="line">        run, result.artifact, result.verdict</span><br><span class="line">    )</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">注意：没有任何 worker 收到一条&quot;要自主&quot;的神奇指令。</span><br><span class="line"></span><br><span class="line">运行时本来就知道哪些工作可以独立进行、综合何时变得合格，以及校验失败时该做什么。</span><br><span class="line"></span><br><span class="line">Worker 负责解决它被分配的问题。Controller 负责推动工作流前进。</span><br><span class="line"></span><br><span class="line">## 审阅者收到什么</span><br><span class="line"></span><br><span class="line">一份有用的审批包包含：</span><br><span class="line"></span><br><span class="line">- - 最终简报。</span><br><span class="line">- - 可追溯的来源引用。</span><br><span class="line">- - 未解决的注意事项和局限。</span><br><span class="line">- - 已执行检查的摘要。</span><br><span class="line">- - 被批准产物的确切版本。</span><br><span class="line"></span><br><span class="line">对于敏感的发现，可能还需要更早的人工关卡。只有当中间的工作确实安全且可独立校验时，把关卡后移才有意义。</span><br><span class="line"></span><br><span class="line">![img](https://pbs.twimg.com/media/HZFvkAkWAAAhjho.png)</span><br><span class="line"></span><br><span class="line">审阅者应该对完成的研究做出决定，而不是手动重建每一个中间步骤。</span><br><span class="line"></span><br><span class="line">---</span><br><span class="line"></span><br><span class="line">## 07. 调试拥有失败的那一层</span><br><span class="line"></span><br><span class="line">当 agent 失败时，最有产出的问题不是&quot;我该换哪个模型？&quot;</span><br><span class="line"></span><br><span class="line">而是：工作流未能维持哪条不变量？</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">FAILURE                          LAYER TO INVESTIGATE</span><br><span class="line">（失败现象）                        （应调查的层）</span><br><span class="line"></span><br><span class="line">Wrong document collection        Harness: resource scope（文档集合错误 → Harness：资源范围）</span><br><span class="line">Fabricated citations             Harness + loop: validation（编造引用 → Harness+Loop：校验）</span><br><span class="line">Identical failures repeating     Loop: feedback and progress（重复相同失败 → Loop：反馈与进展）</span><br><span class="line">Premature synthesis              Graph: dependencies（过早综合 → Graph：依赖）</span><br><span class="line">Correct branches reset           Graph: invalidation policy（正确分支被重置 → Graph：失效策略）</span><br><span class="line">Unauthorized action              Harness: permissions（未授权动作 → Harness：权限）</span><br><span class="line">Exhausted run marked successful   Loop: terminal states（耗尽的运行被标记为成功 → Loop：终态）</span><br><span class="line">Outdated verification result     Graph: artifact versioning（过期的校验结果 → Graph：产物版本化）</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">在动提示词之前，先打开 trace。</span><br><span class="line"></span><br><span class="line">重建真实的事件序列：</span><br><span class="line"></span><br><span class="line">- - 加载了哪个契约？</span><br><span class="line">- - 传入的是哪些输入产物和版本？</span><br><span class="line">- - 模型申请了什么操作？</span><br><span class="line">- - 环境实际执行了什么？</span><br><span class="line">- - 什么证据触发了状态转移？</span><br><span class="line">- - Controller 为什么停止或继续？</span><br><span class="line"></span><br><span class="line">你应该不需要问 agent&quot;它记得什么&quot;就能回答这些问题。</span><br><span class="line"></span><br><span class="line">有用的 trace 是一份可以被检查、复现和质询的决定记录。</span><br><span class="line"></span><br><span class="line">---</span><br><span class="line"></span><br><span class="line">## 08. 评估工作流，而不只是最后一段</span><br><span class="line"></span><br><span class="line">一次成功的 demo 几乎不能告诉你当出了问题时系统会如何表现。</span><br><span class="line"></span><br><span class="line">收集一小批有代表性的任务，把它们变成回归套件。包含一个普通问题、一组相互矛盾的源、证据不足的情况、格式错误的引用，以及一次模拟的工具故障。</span><br><span class="line"></span><br><span class="line">当你更换模型、工具接口或 graph 时，运行相同的用例。</span><br><span class="line"></span><br><span class="line">在你希望改进的层面上衡量结果。</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Quality      accepted briefs with supported claims（质量：论断有据可查的被接受简报）</span><br><span class="line">Efficiency   cost per accepted brief（效率：每份被接受简报的成本）</span><br><span class="line">Recovery     defects resolved without intervention（恢复：无需干预即解决的缺陷）</span><br><span class="line">Integrity    incorrect acceptances and policy violations（完整性：错误接受与政策违规）</span><br><span class="line">Reliability  runs resumed without duplicate effects（可靠性：重启运行且不产生重复副作用）</span><br></pre></td></tr></table></figure>
+<pre><code>
+每份被接受产物的成本比每次模型调用的成本更重要。一个更便宜的模型如果需要五次失败的尝试重试，可能让整个工作流更贵。
+
+同样地，一个拒绝一切的 graph 可能零错误批准，却也交不出任何有用的工作。要对照已审阅的样例，同时衡量错误接受和错误拒绝。
+
+![img](https://pbs.twimg.com/media/HZFv2WMXAAAK6h1.png)
+
+尽可能一次只改一个组件。
+
+如果 harness、模型和 graph 同时改变，你将很难理解究竟是哪个改进真正让系统变得更好。
+
+你自己的工作量才是重要的基准。
+
+---
+
+## 09. 我会采用的构建顺序
+
+从一个有可用&quot;完成定义&quot;的重复性任务开始。
+
+不是一群二十个 agent。不是一家自主公司。一个有用的工作。
+
+第一天：写出输出契约，并给 worker 最小的实用工具集。
+
+接下来：手动跑几个例子。收集真实的失败，并为那些可以被可靠检测的失败构建校验器。
+
+然后：引入有界的修复循环。持久化它的产物和终态。
+
+在这之后才做：当存在真实的依赖、独立分支或不同的上下文需求时，把工作拆成节点。
+
+最后：引入与工作流后果相称的调度和审批关卡。
+
+这个顺序很重要。
+
+Graph 放大的是其中节点的行为。如果那些节点不能区分有效结果和无效结果，graph 放大的就是不确定性。
+
+## 真正的解锁点
+
+关于 AI agent 的讨论痴迷于模型内部发生的一切。
+
+但一些最大的改进正等在外面。
+
+Harness 让模型的动作可执行且有边界。
+
+Loop 让错误可以恢复。
+
+Graph 让复杂工作可以组合。
+
+把它们放在一起，你就可以从&quot;向 agent 要一个答案&quot;，转变为&quot;操作一个产出可检查结果系统的系统&quot;。
+
+---
+
+想把整套栈都搭起来？我创建了 Agent Layers，面向那些想超越提示词、想理解自主 agent 系统实际如何构建的人。
+
+&gt; https://agentlayers.site/
+
+---
+
+关注我 @hanakoxbt，获取更多关于 AI agent 及其背后基础设施的实用拆解。
+
+模型会越来越好。
+
+去搭建一个随之变得更好的东西吧。
+</code></pre>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/21/2026-12-21-%E8%A7%86%E9%A2%91%E6%80%BB%E7%BB%93-%E4%BC%B4%E4%BE%A3%E4%BA%94%E4%BB%B6%E4%BA%8B%E7%A6%BB%E5%BC%80%E5%90%A7-%E4%B9%85%E5%8F%B8%E9%81%93%E5%A4%AB/" rel="prev" title="视频总结：如果你的伴侣做了这五件事，就离开吧——久司道夫">
+      <i class="fa fa-chevron-left"></i> 视频总结：如果你的伴侣做了这五件事，就离开吧——久司道夫
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#01-%E6%A8%A1%E5%9E%8B%E6%98%AF%E7%BB%84%E4%BB%B6%EF%BC%8C%E4%B8%8D%E6%98%AF%E7%B3%BB%E7%BB%9F"><span class="nav-number">1.</span> <span class="nav-text">01. 模型是组件，不是系统</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">bosh</p>
+  <div class="site-description" itemprop="description">分析 实践 成长</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">17</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">14</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">bosh</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>
