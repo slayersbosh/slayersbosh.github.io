@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 8.1.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"isbosh.com","root":"/","scheme":"Muse","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="美国家长用 AI 给儿子做私人辅导：每天 15 分钟，摸底测验→错题档案→练习纸→周测闭环，9 套提示词全公开，成绩从不理想升到全班最好。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我用AI当儿子的私人辅导老师：每天15分钟，成绩冲到全班最好（附9套提示词）">
+<meta property="og:url" content="https://isbosh.com/2026/12/24/2026-12-24-%E6%88%91%E7%94%A8ai%E5%BD%93%E5%84%BF%E5%AD%90%E7%9A%84%E7%A7%81%E4%BA%BA%E8%BE%85%E5%AF%BC%E8%80%81%E5%B8%88-%E6%AF%8F%E5%A4%A915%E5%88%86%E9%92%9F-%E6%88%90%E7%BB%A9%E5%86%B2%E5%88%B0%E5%85%A8%E7%8F%AD%E6%9C%80%E5%A5%BD-%E9%99%849%E5%A5%97%E6%8F%90%E7%A4%BA%E8%AF%8D/index.html">
+<meta property="og:site_name" content="isbosh">
+<meta property="og:description" content="美国家长用 AI 给儿子做私人辅导：每天 15 分钟，摸底测验→错题档案→练习纸→周测闭环，9 套提示词全公开，成绩从不理想升到全班最好。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pbs.twimg.com/media/HaSu8lracAA6JDh.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HaSvIuFbwAAOOtp.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HaSvUwSbYAEbb07.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HaSvg0pa4AAaHTC.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HaSvs4Va4AAE8JZ.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HaSv48naAAEjc1V.jpg">
+<meta property="og:image" content="https://pbs.twimg.com/media/HaSwFCHbMAAt4t8.png">
+<meta property="og:image" content="https://pbs.twimg.com/media/HaSwRHKawAAAHBf.png">
+<meta property="article:published_time" content="2026-12-24T10:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T03:23:23.179Z">
+<meta property="article:author" content="bosh">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://pbs.twimg.com/media/HaSu8lracAA6JDh.jpg">
+
+<link rel="canonical" href="https://isbosh.com/2026/12/24/2026-12-24-%E6%88%91%E7%94%A8ai%E5%BD%93%E5%84%BF%E5%AD%90%E7%9A%84%E7%A7%81%E4%BA%BA%E8%BE%85%E5%AF%BC%E8%80%81%E5%B8%88-%E6%AF%8F%E5%A4%A915%E5%88%86%E9%92%9F-%E6%88%90%E7%BB%A9%E5%86%B2%E5%88%B0%E5%85%A8%E7%8F%AD%E6%9C%80%E5%A5%BD-%E9%99%849%E5%A5%97%E6%8F%90%E7%A4%BA%E8%AF%8D/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>我用AI当儿子的私人辅导老师：每天15分钟，成绩冲到全班最好（附9套提示词） | isbosh</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">isbosh</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+      <p class="site-subtitle" itemprop="description">subtitle</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://isbosh.com/2026/12/24/2026-12-24-%E6%88%91%E7%94%A8ai%E5%BD%93%E5%84%BF%E5%AD%90%E7%9A%84%E7%A7%81%E4%BA%BA%E8%BE%85%E5%AF%BC%E8%80%81%E5%B8%88-%E6%AF%8F%E5%A4%A915%E5%88%86%E9%92%9F-%E6%88%90%E7%BB%A9%E5%86%B2%E5%88%B0%E5%85%A8%E7%8F%AD%E6%9C%80%E5%A5%BD-%E9%99%849%E5%A5%97%E6%8F%90%E7%A4%BA%E8%AF%8D/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="bosh">
+      <meta itemprop="description" content="分析 实践 成长">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="isbosh">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          我用AI当儿子的私人辅导老师：每天15分钟，成绩冲到全班最好（附9套提示词）
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2026-12-24 18:00:00" itemprop="dateCreated datePublished" datetime="2026-12-24T18:00:00+08:00">2026-12-24</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-26 11:23:23" itemprop="dateModified" datetime="2026-12-26T11:23:23+08:00">2026-12-26</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <blockquote>
+<p>原作者：Antonio Margheriti（<a target="_blank" rel="noopener" href="https://x.com/0xamargheriti/status/2135676651614667105">@0xAMargheriti</a>），原文发表于 X。</p>
+</blockquote>
+<blockquote>
+</blockquote>
+<ul>
+<li><p>原作者：Antonio Margheriti（<a target="_blank" rel="noopener" href="https://x.com/0xAMargheriti">@0xAMargheriti</a>）</p>
+</li>
+<li><p>原文链接：<a target="_blank" rel="noopener" href="https://x.com/0xamargheriti/status/2135676651614667105">https://x.com/0xamargheriti/status/2135676651614667105</a></p>
+</li>
+</ul>
+<p>我用 AI 给儿子辅导数学和书写，现在他拿到了全班最好的成绩。整个过程，每天只花了 15 分钟。</p>
+<p>先看这套方法的 9 步全貌：</p>
+<ol>
+<li><p>我给儿子搭了一位专属 AI 私人辅导老师。</p>
+</li>
+<li><p>先在家里给他做了两份短摸底测验。</p>
+</li>
+<li><p>把他做完的练习纸拍照或扫描发给 AI。</p>
+</li>
+<li><p>完整记录他的分数、错题，以及做题时需要过的提示。</p>
+</li>
+<li><p>每节课严格控制在 15 分钟，一次打印两张纸。</p>
+</li>
+<li><p>专门核查他在不给提示的情况下，能不能独立算对数学题。</p>
+</li>
+<li><p>把他容易写混的字母整理成专门的书写练习。</p>
+</li>
+<li><p>用每周一次的小测验决定下一周该练什么。</p>
+</li>
+<li><p>把最初的测验和最近的结果拉出来直接对比。</p>
+</li>
+</ol>
+<hr>
+<h2 id="1-我是怎么搭起这位「私人辅导老师」的"><a href="#1-我是怎么搭起这位「私人辅导老师」的" class="headerlink" title="1. 我是怎么搭起这位「私人辅导老师」的"></a>1. 我是怎么搭起这位「私人辅导老师」的</h2><p>起步门槛非常低，一个每月 20 美元的订阅方案加一款桌面应用就够了。在美国，这笔预算可以拿到带 OpenAI Codex 的 <a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/pricing">ChatGPT Plus</a>，或者带 Anthropic Claude Code 的 <a target="_blank" rel="noopener" href="https://claude.com/pricing">Claude Pro</a>。如果你想先在浏览器里免费试跑这些提示词，用 <a target="_blank" rel="noopener" href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq">ChatGPT 免费版</a> 或 <a target="_blank" rel="noopener" href="https://support.google.com/gemini/answer/14903178?hl=en">Gemini</a> 一样可以。</p>
+<p>提示词 1：搭建学习档案空间</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">请帮我搭建一个整理孩子课业练习的空间。如果你能访问我选定的本地文件夹，请直接创建一份学生档案、一份进度日志和一个存放练习纸的文件夹。如果咱们只是在网页对话里沟通，请给我几份可以直接复制使用的模板。先从询问我孩子目前在练什么内容、卡在哪些地方开始。</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="2-最开始的两份摸底测验暴露了什么"><a href="#2-最开始的两份摸底测验暴露了什么" class="headerlink" title="2. 最开始的两份摸底测验暴露了什么"></a>2. 最开始的两份摸底测验暴露了什么</h2><p>我让 AI 分别出了一份数学测验和一份母语书写测验，并且把参考答案单独分开给。结果挺出乎意料：儿子在 20 以内数字那一块做得挺好，却在一些更简单的加减法上丢了分；写字练习里，他时不时会把个别字母写反。</p>
+<p>提示词 2：生成摸底测验与家长观察清单</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">请担任我孩子的私人辅导老师。先问我孩子最近在学校学了哪些数学和书写内容，然后根据我的回答，制作两份简短、适合打印的摸底测验，并为每份测验单独提供答案。请标出每一道题考查的知识点，以及孩子做题时我应该重点观察什么。</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://pbs.twimg.com/media/HaSu8lracAA6JDh.jpg" alt="图注：摸底三步走：先告诉 AI 学校学过什么，再用短测验找出卡壳点，最后挑出一个具体错因放进下节课重点练"></p>
+<hr>
+<h2 id="3-我怎么把儿子的作业发给-AI-批改"><a href="#3-我怎么把儿子的作业发给-AI-批改" class="headerlink" title="3. 我怎么把儿子的作业发给 AI 批改"></a>3. 我怎么把儿子的作业发给 AI 批改</h2><p>儿子写完练习纸后，我随手拍照或者扫描传给 AI，哪种快就用哪种。不过只要涉及手写内容，在让 AI 打分之前，一定要先核对它识别出来的文字。试想一下，孩子明明写的是「g」，AI 给看成了「d」，最后算谁扣分？</p>
+<p>提示词 3：先逐字转写确认，再对照批改</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">请把这张照片或扫描件里孩子手写的答案原封不动转写出来，保留他原本的拼写。如果有哪个字或数字看不清，请直接告诉我题号，向我确认他写的是什么。等我核对完转写内容后，你再对照参考答案列出所有错题。</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://pbs.twimg.com/media/HaSvIuFbwAAOOtp.jpg" alt="图注：手写作业批改三步法：拍照或扫描后先让 AI 转写并人工核对字迹，确认无误再对照答案找错题"></p>
+<hr>
+<h2 id="4-进度日志里我都记了些什么"><a href="#4-进度日志里我都记了些什么" class="headerlink" title="4. 进度日志里我都记了些什么"></a>4. 进度日志里我都记了些什么</h2><p>我在电脑上建了一个很轻量的本地档案库，专门看儿子哪些地方在进步、哪些地方还需要拉一把。每次练完，AI 都会把分数、错题和我随手记下的观察写进他的学生档案。这样一来，我随时能翻出之前的练习纸，对照看看同一类题他现在还要不要提醒。另外，我还单独写了一条规则文件，要求 AI 每次备课前必须先读一遍他的学生档案。</p>
+<p>提示词 4：持续沉淀进度日志并跨天对比</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">请把今天的日期、分数、题目、孩子的作答，以及我备注的提示记录一并存入学生档案，同时保留历史记录。把不同日期里同类型的题目拉出来做对比，给我看具体例子：哪些题孩子现在已经能独立完成，哪些错误还在反复出现。如果现有记录还不够做对比，请建议下次加一道简短的核查题。</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://pbs.twimg.com/media/HaSvUwSbYAEbb07.jpg" alt="图注：学习日志三步法：完整记录日期、题目、答案与提示痕迹，跨天对比同类题，看清真正学会了什么"></p>
+<hr>
+<h2 id="5-孩子拿一张练习纸，我拿一张「家长小抄」"><a href="#5-孩子拿一张练习纸，我拿一张「家长小抄」" class="headerlink" title="5. 孩子拿一张练习纸，我拿一张「家长小抄」"></a>5. 孩子拿一张练习纸，我拿一张「家长小抄」</h2><p>儿子拿到的只有题目。我手里拿的则是参考答案，以及他卡住时我该抛出的引导问题。哪怕我一次性让 AI 生成了十页数学题，每一页也是一节独立的课。闹钟一到 15 分钟，没做完的直接留到明天，绝不拖堂。</p>
+<p>提示词 5：一次生成两份可打印 A4 PDF（15 分钟黄金切分）</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">请从学生档案里挑选一个薄弱知识点，制作两份分开的可打印 A4 PDF。一份给孩子当练习纸，留出充足的作答空白；另一份给我当教案，严格按 15 分钟切分：3 分钟我带他看一道例题、8 分钟引导练习、4 分钟让孩子独立做题并自己检查答案。在我这份教案里附上全部答案，并为每一道练习配一句引导性的提示问题。</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://pbs.twimg.com/media/HaSvg0pa4AAaHTC.jpg" alt="图注：15 分钟黄金节奏切分：3 分钟家长示范例题、8 分钟启发式共练、4 分钟孩子独立完成并自查"></p>
+<hr>
+<h2 id="6-纸上的「27」没告诉我的真相"><a href="#6-纸上的「27」没告诉我的真相" class="headerlink" title="6. 纸上的「27」没告诉我的真相"></a>6. 纸上的「27」没告诉我的真相</h2><p>有一道题是这样的：火车上有 35 个人，下去了 8 个人，还剩多少人？我手里的「小抄」给了我两句在他卡住时可以问的话：「先下多少人，车上正好剩 30 人？8 个人里还剩下几个人没下车？」</p>
+<p>不管他是自己一步算出来的，还是听了这两句提示才转过弯，最后卷子上写着的都是「27」。单看分数，你根本分辨不出来他到底有没有真学会。</p>
+<p>提示词 6：区分「独立做对」和「靠提示做对」</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">孩子刚做完 35 - 8 这道题。请先问我他是独立算出来的，还是靠提示才做对的。如果是独立完成的，请给我一个问题，引导他口头讲清楚自己的思路；如果需要过提示，请换一组数字出一道同类型的新题，依然考查退位借十减法，并把引导提示和答案单独放在我这一页上。</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://pbs.twimg.com/media/HaSvs4Va4AAE8JZ.jpg" alt="图注：做对之后别急着翻篇：独立做对就让孩子讲思路，靠提示做对就换数再练一道且先收起提示"></p>
+<hr>
+<h2 id="7-拿掉字帖后，他还能写对吗？"><a href="#7-拿掉字帖后，他还能写对吗？" class="headerlink" title="7. 拿掉字帖后，他还能写对吗？"></a>7. 拿掉字帖后，他还能写对吗？</h2><p>发现儿子老把小写字母「g」和「d」搞混后，我让 AI 专门造了几句同时包含这两个字母的句子。其中一句翻成中文大概是「达加给加比蓝莓」。第一步，我先让他用手指出哪个字母会顶到最上面的参考线，哪个字母的小尾巴会垂到底线下面。第二天，我又把容易混的「p」加了进去。到了 12 月，这三个字母在听写测验里又一起考到了。</p>
+<p>提示词 7：针对易混字母的描红、临摹与听写组合</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">孩子总是分不清小写字母「g」和「d」。请像学校作业本一样，在四线三格里展示这两个字母的标准手写体。练习纸里要包含浅色描红、独立书写空白行，以及三句适合抄写的短句。在我这一页单独加上两句用于我口头听写的新句子，再配一个帮孩子自己发现写错地方的引导问题。</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://pbs.twimg.com/media/HaSv48naAAEjc1V.jpg" alt="图注：攻克易混字母三步走：先记入档案，再通过含目标字母的短句描红抄写，最后脱离字帖听写自查"></p>
+<hr>
+<h2 id="8-什么时候复习，什么时候往前推"><a href="#8-什么时候复习，什么时候往前推" class="headerlink" title="8. 什么时候复习，什么时候往前推"></a>8. 什么时候复习，什么时候往前推</h2><p>AI 根据儿子的学生档案和进度日志，整理出了一张可检索的学习日历。我每周六会安排一次很短的周测，覆盖这一周练过的内容，同时额外加一道更难的拔高题，但拔高题单独计分。这样我既能试探他对新难度的承受力，又不会因为难题拉低他在本周基础内容上的成就感。</p>
+<p>提示词 8：周测出题与动态调难逻辑</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">请阅读学生档案，针对最近几节课的内容出一份简短的周测，再额外加一道难度更高的题目并单独计分。等我发来孩子的作答后，如果旧错误再次出现，请换一道例题并保持当前难度继续巩固；如果孩子能独立答对，请建议一个温和的小步进阶方向，并把本次结果更新进学生档案。</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://pbs.twimg.com/media/HaSwFCHbMAAt4t8.png" alt="图注：周测后的教学决策：重犯旧错就换例题稳住难度，独立过关就加一个小台阶试探进阶"></p>
+<hr>
+<h2 id="9-他的成绩发生了什么变化"><a href="#9-他的成绩发生了什么变化" class="headerlink" title="9. 他的成绩发生了什么变化"></a>9. 他的成绩发生了什么变化</h2><p>最开始，儿子连很简单的加减法都在丢分；到了最近几次居家小测，他几乎已经很少出错了。他在学校的成绩以前一直不太理想，现在稳定在「很好」，经常能拿到「优秀」。如果你也在坚持记录学习日志，可以直接用下面最后这条提示词，把孩子的进步曲线画出来。</p>
+<p>提示词 9：用进度日志生成可视化进步柱状图</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">请用记录下来的历次分数画一张柱状图。按日期先后排列所有测验，并把分数统一换算成百分比。数学和书写分开展示，在难度提升的节点做好标注，跳过缺失分数的记录。如果现有数据还不足以做公平对比，请告诉我还需要补充哪些信息。</span><br></pre></td></tr></table></figure>
+
+<p><img src="https://pbs.twimg.com/media/HaSwRHKawAAAHBf.png" alt="图注：居家小测成绩变化示意：从初期摸底的较低正确率一路爬坡至近期接近满分的稳定表现"></p>
+
+    </div>
+
+    
+    
+    
+
+      <footer class="post-footer">
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/12/24/2026-12-24-48-laws-of-power/" rel="prev" title="[译] 权力法案 48 条：世界真实运行的规则">
+      <i class="fa fa-chevron-left"></i> [译] 权力法案 48 条：世界真实运行的规则
+    </a></div>
+      <div class="post-nav-item">
+    <a href="/2026/12/25/2026-12-25-harness-loops-graphs-agent-guide/" rel="next" title="[译] Harness、Loops 与 Graphs：构建真正能完成任务的 AI Agent（完整指南）">
+      [译] Harness、Loops 与 Graphs：构建真正能完成任务的 AI Agent（完整指南） <i class="fa fa-chevron-right"></i>
+    </a></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%88%91%E6%98%AF%E6%80%8E%E4%B9%88%E6%90%AD%E8%B5%B7%E8%BF%99%E4%BD%8D%E3%80%8C%E7%A7%81%E4%BA%BA%E8%BE%85%E5%AF%BC%E8%80%81%E5%B8%88%E3%80%8D%E7%9A%84"><span class="nav-number">1.</span> <span class="nav-text">1. 我是怎么搭起这位「私人辅导老师」的</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%9C%80%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%A4%E4%BB%BD%E6%91%B8%E5%BA%95%E6%B5%8B%E9%AA%8C%E6%9A%B4%E9%9C%B2%E4%BA%86%E4%BB%80%E4%B9%88"><span class="nav-number">2.</span> <span class="nav-text">2. 最开始的两份摸底测验暴露了什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%88%91%E6%80%8E%E4%B9%88%E6%8A%8A%E5%84%BF%E5%AD%90%E7%9A%84%E4%BD%9C%E4%B8%9A%E5%8F%91%E7%BB%99-AI-%E6%89%B9%E6%94%B9"><span class="nav-number">3.</span> <span class="nav-text">3. 我怎么把儿子的作业发给 AI 批改</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E8%BF%9B%E5%BA%A6%E6%97%A5%E5%BF%97%E9%87%8C%E6%88%91%E9%83%BD%E8%AE%B0%E4%BA%86%E4%BA%9B%E4%BB%80%E4%B9%88"><span class="nav-number">4.</span> <span class="nav-text">4. 进度日志里我都记了些什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E5%AD%A9%E5%AD%90%E6%8B%BF%E4%B8%80%E5%BC%A0%E7%BB%83%E4%B9%A0%E7%BA%B8%EF%BC%8C%E6%88%91%E6%8B%BF%E4%B8%80%E5%BC%A0%E3%80%8C%E5%AE%B6%E9%95%BF%E5%B0%8F%E6%8A%84%E3%80%8D"><span class="nav-number">5.</span> <span class="nav-text">5. 孩子拿一张练习纸，我拿一张「家长小抄」</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E7%BA%B8%E4%B8%8A%E7%9A%84%E3%80%8C27%E3%80%8D%E6%B2%A1%E5%91%8A%E8%AF%89%E6%88%91%E7%9A%84%E7%9C%9F%E7%9B%B8"><span class="nav-number">6.</span> <span class="nav-text">6. 纸上的「27」没告诉我的真相</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#7-%E6%8B%BF%E6%8E%89%E5%AD%97%E5%B8%96%E5%90%8E%EF%BC%8C%E4%BB%96%E8%BF%98%E8%83%BD%E5%86%99%E5%AF%B9%E5%90%97%EF%BC%9F"><span class="nav-number">7.</span> <span class="nav-text">7. 拿掉字帖后，他还能写对吗？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#8-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%A4%8D%E4%B9%A0%EF%BC%8C%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%BE%80%E5%89%8D%E6%8E%A8"><span class="nav-number">8.</span> <span class="nav-text">8. 什么时候复习，什么时候往前推</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#9-%E4%BB%96%E7%9A%84%E6%88%90%E7%BB%A9%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88%E5%8F%98%E5%8C%96"><span class="nav-number">9.</span> <span class="nav-text">9. 他的成绩发生了什么变化</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">bosh</p>
+  <div class="site-description" itemprop="description">分析 实践 成长</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">22</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">3</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">18</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">bosh</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://muse.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/muse.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

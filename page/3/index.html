@@ -148,7 +148,7 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="https://isbosh.com/2022/01/01/2022-01-01-2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%80%BB%E7%BB%93/">
+    <link itemprop="mainEntityOfPage" href="https://isbosh.com/2022/01/01/2022-01-01-%E6%90%9C%E7%B4%A2%E8%83%BD%E5%8A%9B%E5%88%9D%E6%8E%A2/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.gif">
@@ -162,7 +162,7 @@
       <header class="post-header">
         <h2 class="post-title" itemprop="name headline">
           
-            <a href="/2022/01/01/2022-01-01-2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%80%BB%E7%BB%93/" class="post-title-link" itemprop="url">2021年产品经理工作总结与反思</a>
+            <a href="/2022/01/01/2022-01-01-%E6%90%9C%E7%B4%A2%E8%83%BD%E5%8A%9B%E5%88%9D%E6%8E%A2/" class="post-title-link" itemprop="url">搜索能力初探</a>
         </h2>
 
         <div class="post-meta">
@@ -179,17 +179,8 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-12-12 16:49:17" itemprop="dateModified" datetime="2026-12-12T16:49:17+08:00">2026-12-12</time>
+                <time title="修改时间：2026-12-12 16:48:28" itemprop="dateModified" datetime="2026-12-12T16:48:28+08:00">2026-12-12</time>
               </span>
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-folder"></i>
-              </span>
-              <span class="post-meta-item-text">分类于</span>
-                <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                  <a href="/categories/%E4%BA%A7%E5%93%81/" itemprop="url" rel="index"><span itemprop="name">产品</span></a>
-                </span>
-            </span>
 
           
 
@@ -202,17 +193,131 @@
     <div class="post-body" itemprop="articleBody">
 
       
-          <h1 id="2021年产品经理工作总结与反思"><a href="#2021年产品经理工作总结与反思" class="headerlink" title="2021年产品经理工作总结与反思"></a>2021年产品经理工作总结与反思</h1><blockquote>
-<p>回顾过去一年的产品工作，总结出以下核心经验与方法论。</p>
-</blockquote>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2022/01/01/2022-01-01-2021%E4%BA%A7%E5%93%81%E5%90%8C%E5%AD%A6%E6%80%9D%E8%80%83%E6%80%BB%E7%BB%93/#more" rel="contents">
-                阅读全文 &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
+          <span id="more"></span>
+
+<p>搜索能力初探</p>
+<pre><code>  五月 18, 2020
+
+产品
+
+    初接触搜索，简单学习了解了一下基础的搜索能力
+</code></pre>
+<p>搜索流程用户根据搜索的过程，可以拆解用户的搜索流程如下：搜索入口 - 搜索触发 - 内容输入 - 点击搜索 - 反馈结果。<br>实际触发流程<br>query<br>预处理          去除空格或的，淫秽词，极限敏感词<br>改写&#x2F;纠错     需要判断这个关键词是否有错别字（算法&#x2F;人工词库），是否命中人工改写的词库<br>*语种发现 暂时用不到<br>词性还原<br>分词<br>同义词扩展   词典以及人工维护的同义词词库用来扩展分词之后的关键词<br>匹配召回       词组匹配要优先于单词匹配，全词匹配召回<br>无&#x2F;少结果判断<br>*类目预测<br>排序算法<br>渲染呈现</p>
+<p>竞品范围阿里健康<br>阿里健康商城<br>京东健康小程序<br>叮当快药小程序<br>触发前常用用法默认搜索词: 内容前置，用户在不输入搜索词的情况下直接得到想要搜索的词<br>竞品阿里健康&amp;商城&amp;京东健康&amp;叮当快药<br>图1<br>阿里健康默认显示“搜疾病、药品、症状”<br>阿里健康商城默认显示推荐词“人参五宝茶”<br>京东健康默认显示“搜药品、滋补保健品”<br>叮当快药默认显示“搜药品、症状、品牌”<br>高济药急送默认显示“搜药品、症状、品牌”<br>商品名称关键词，类目词，品牌词，特定活动<br>解决方案默认搜索词</p>
+<p>极简版:<br>运营人工配置</p>
+<p>自动推荐版:<br>热门搜索词、热门品类、热门活动</p>
+<p>触发后，输入前常见用法搜索历史、热门搜索、搜索发现<br>竞品阿里健康&amp;京东健康&amp;叮当快药<br>图2<br>阿里健康提供了按病症找药<br>商城给出了热门推荐，没有记录历史搜索数据<br>京东健康记录了用户搜索历史，并在推荐词中加入了活动相关标签<br>叮当快药包含历史搜索、热门搜索和常用分类<br>补充了美团外卖，包含搜索发现和历史搜索，搜索发现支持换一批推荐词<br>解决方案<br>搜索历史</p>
+<p>搜索历史是假设用户使用搜索具有一定重复性。帮助用户快速检索历史需求。一般搜索词按时间先后顺序由近及远，数量过多时会进行折叠或只保留 N 个，用户有清空历史搜索词的选项。</p>
+<p>热门搜索词</p>
+<p>通过已有用户的搜索日志，进行数据分析，选择将高频 &amp; 高转化搜索词进行展现，便于用户冷启动 &#x2F; 意图冷启动进行筛选。</p>
+<p>也可运营同学的参与，如大促热门活动主题。</p>
+<p>注: 热门搜索推荐词应避免长尾，应尽量高频、宽泛、多样。</p>
+<p>搜索发现 &#x2F; 搜索词推荐</p>
+<p>这一板块使用了千人千面，更加个性化。并且很多时候有换一批的功能，可以让更多内容有曝光机会。由于有搜索历史的存在，所以搜索词在个性化的同时，应尽量避免与搜索历史栏出现语义重复，提供更有价值的搜索词，从而最大化曝光效率，并且为了防止过多推荐词带来干扰，一般搜索发现词在10 个以内。</p>
+<p>热门搜索和搜索发现一定程度上需要做语义归一化，避免浪费坑位，如“胃疼”与“胃痛”。</p>
+<p>搜索中常见用法<br>搜索词自动补全产品形态<br>关键词匹配 &#x2F; 补全 &#x2F; 联想 &#x2F; 纠错的作用主要有三个：引导、纠错和高效。<br>竞品均是前缀匹配，高济药急送为混合匹配<br>补全和联想，有数量限制不宜过多，竞品和高济药急送均是10个联想词<br>需要通过数据挖掘 (群体行为和智慧) 来给出高频恰当的搜索建议。</p>
+<p>竞品阿里健康&amp;阿里健康商城&amp;京东健康&amp;叮当快药<br>图3<br>搜索后用户搜索完成后的商品检索和排序展示过程<br>常见用法<br> 内容纠错<br>难免用户在搜索过程中有错误的输入，纠错功能可以通过算法判断后输入有误，然后展示正确搜索词的商品列表给用户，并友好地告知用户正确的搜索词，并确认是否需要搜索系统判断有误的搜索词 (确实有长尾、低频词搜索需求存在)。考虑到了整个纠错功能的容错性，减少了用户输入错误或者本身记忆错误带来的搜索问题，用户也不用再次进行搜索了。自动容错功能，将极大地提升用户体验，并提升用户的购买率。</p>
+<p>竞品阿里健康&amp;阿里健康商城&amp;京东健康&amp;叮当快药&amp;高济药急送<br>图4<br>测试流程：搜索关键词“敢冒”<br>阿里健康首页搜索，直接显示提示使用寻药平台<br>阿里健康商城自动识别搜索“感冒”<br>京东健康命中第一个商品名称中包含 “敢冒”，后面是“感冒”的搜索结果<br>叮当快药自动识别搜索“感冒”<br>药急送无命中结果</p>
+<p> 筛选器</p>
+<p>当搜索结果过多或相关度结果参差不齐时，召回的商品还是海量的，对于用户精准快速的获取商品仍然是一个不小的挑战，而排序和过滤的功能则能够很好的缓解这一情况。过滤和排序能够一定程度上帮用户调整和缩小搜索商品列表，大幅度降低用户下滑寻找商品的工作量。<br>目前筛选器是各大电商的搜索产品标配，使用频率非常高。筛选器通过传递筛选参数，搜索引擎会在原有召回基础上进行商品过滤。筛选在各大电商均做了2 类方式的展现，当筛选项维度少时，可以将</p>
+
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://isbosh.com/2022/01/01/2022-01-01-%E9%A1%B9%E7%9B%AE%E6%B1%87%E6%8A%A5%E6%80%BB%E7%BB%93%E7%BB%8F%E9%AA%8C%E6%B1%87%E6%80%BB/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="bosh">
+      <meta itemprop="description" content="分析 实践 成长">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="isbosh">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2022/01/01/2022-01-01-%E9%A1%B9%E7%9B%AE%E6%B1%87%E6%8A%A5%E6%80%BB%E7%BB%93%E7%BB%8F%E9%AA%8C%E6%B1%87%E6%80%BB/" class="post-title-link" itemprop="url">项目汇报总结经验汇总</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+
+              <time title="创建时间：2022-01-01 00:00:00" itemprop="dateCreated datePublished" datetime="2022-01-01T00:00:00+08:00">2022-01-01</time>
+            </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">更新于</span>
+                <time title="修改时间：2026-12-12 16:48:28" itemprop="dateModified" datetime="2026-12-12T16:48:28+08:00">2026-12-12</time>
+              </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          <span id="more"></span>
+
+<p>项目汇报总结经验汇总</p>
+<pre><code>  二月 11, 2022
+
+产品
+</code></pre>
+<p>确定核心受众和核心诉求，调整汇报侧重点<br>先框架后细节<br>悬疑式报告：说明背景、指出困境、引发疑问、给出答案、引发疑问、解释答案</p>
+<p>总体框架目标回顾及完成度<br>起始指标<br>实际完成度<br>总体完成情况<br>趋势</p>
+<p>数据对比 同环比</p>
+<p>如何完成<br>未达成目标设计哪些策略<br>不同职能维度&#x2F;各项目业绩贡献进展<br>完成进度</p>
+<p>标志性事件&#x2F;重点项目梳理<br>在达到目标里起到了什么作用<br>遇到了那些问题及如何解决<br>STAR原则</p>
+<p>沉淀经验和教训<br>可复用的经验&#x2F;模型<br>踩坑经验<br>可复用经验<br>提取模型<br>PDCA描述</p>
+<p>明年计划和发力点<br>明年目标依据<br>行业情况<br>公司发展<br>产品情况</p>
+<p>目标拆分<br>年度-季度-月<br>实施策略+分工<br>所需支持</p>
+<p>汇报类型项目汇报核心诉求：「问题、机会、成本、效益」</p>
+<p>问题和机会：尽量用场景化的描述和图片进行渲染，让听众一下子就进入了我们的场。比如：“目前客户对业务超时办理怨声载道，占了整体投诉类型的50%。在此摘录了一些客户的声音，他们表示对我们非常失望。”在情绪上拉近彼此，唤醒他对某些困境的情绪记忆。<br>成本和效益：如果是一个方案沟通汇报，要强调每种方案的成本和效益；如果是项目汇报，成本已经付出了，就着重展示已经取得的效益和后续想取得的效益（目标）。这样，高层能够从他的角度给予建议。<br>把操作层面尽可能地抽象，切忌在主干上堆砌操作细节。但为了防止听众突然提问，而你又不方便口头描述，那就收录在附录中。既不影响主干的表达，也体现了你准备的充分。</p>
+<p>竞品分析汇报<br>竞品为什么这么做：从视觉设计（设计成这样而不是那样）、功能范围（做什么&#x2F;不做什么）来确定核心用户和满足了哪些核心价值；从盈利模式来判断其作为一家商业公司的基本商业逻辑<br>竞品怎么做到的：从内容策略、功能迭代记录、营销活动、各类数据变化节点、融资节点、外部政策变化情况来分析公司战略以及战略取得的成果<br>竞品下一步会怎么做：在各个社交平台和app市场中看用户对其的讨论，了解真实的用户和实际玩法，辅以上述分析，预测其未来走向</p>
+<p>技法公式：<br>说明背景，指出困境，引发疑问（到底怎么解决这个困境呢？）</p>
+<p>给出答案，解释上面的疑问，但不给原因，继续引发疑问</p>
+<p>给出原因，解释上面的疑问<br>目录<br>1页：项目背景和困境（引发疑问：怎么解决困境？）<br>2<del>3页：我们做了哪些方向的改进和项目成果展示（解答上一个疑问，再引出一个疑问：为什么做这些方向？）<br>4</del>8页：依次展开原因、收益和具体路径（解答上一个疑问，并在每一页中用疑问-回答的方式做小小展开）<br>9<del>10页：复盘遇到的问题，还留了哪些困境（引发疑问：怎么解决这些困境？）<br>11</del>13页：后续如何解决以及总结的方法论（解答上一个疑问并优雅地总结）<br>14页：下半年的目标（定量）和理想态（定性）（引出疑问：怎么做才能达到这个目标？）<br>15~17页：围绕这个目标，我们应该怎么做<br>18页：小小展望作为优雅的结束</p>
+<pre><code>产品
+</code></pre>
+<p>  产品总结</p>
+<pre><code>  Please enable JavaScript to view the comments powered by Disqus.
+
+  上一篇
+
+      创建订单业务内容
+
+  下一篇
+  2021产品同学思考总结
+</code></pre>
+
       
     </div>
 
@@ -296,7 +401,7 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">21</span>
+          <span class="site-state-item-count">22</span>
           <span class="site-state-item-name">日志</span>
         </a>
       </div>
